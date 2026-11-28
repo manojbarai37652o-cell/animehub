@@ -3,13 +3,13 @@ import requests
 import libsql
 import json
 import os
-from dotenv import load_dotenv  # 🛠️ .env फाइल पढ़ने के लिए
+from dotenv import load_dotenv
 
 # .env फाइल लोड करो
 load_dotenv()
 
 # ==========================================
-# 🛠️ अब ये डिटेल्स .env फाइल से आएंगी
+# 🛠️ कॉन्फ़िगरेशन (.env फाइल से)
 # ==========================================
 BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN')
 CHANNEL_ID = '@AnimeNest_Official'
@@ -18,7 +18,6 @@ WEBSITE_URL = 'https://animenest-zmbl.onrender.com'
 TURSO_URL = "https://animenest-animenest.aws-ap-south-1.turso.io" 
 TURSO_AUTH_TOKEN = os.getenv('TURSO_AUTH_TOKEN')
 
-# अगर टोकन नहीं मिला तो स्क्रिप्ट रुक जाएगी
 if not BOT_TOKEN or not TURSO_AUTH_TOKEN:
     print("❌ Error: .env file me TELEGRAM_BOT_TOKEN ya TURSO_AUTH_TOKEN nahi mila!")
     exit(1)
@@ -162,6 +161,7 @@ def main():
 
     if start_index >= len(anime_list):
         print("🎉 सारे एनीमे पहले ही पोस्ट हो चुके हैं!")
+        print("💡 (अगर कोई पुराना एनीमे अपडेट हुआ है, तो उसे पोस्ट करने के लिए progress.json में last_index को थोड़ा कम कर दें)")
         return
 
     try:
@@ -172,6 +172,9 @@ def main():
             
             if success:
                 save_progress(i + 1)
+            else:
+                print("⚠️ Post fail hua. Agle anime par ja rahe hain...")
+                save_progress(i + 1) # Fail hone par bhi aage badho taaki loop na fase
                 
             time.sleep(5) 
             
