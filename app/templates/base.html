@@ -31,9 +31,9 @@
     <meta property="og:title" content="{% block og_title %}AnimeNest - Watch Anime Free{% endblock %}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ request.url }}">
-    <meta property="og:image" content="https://animenest-zmbl.onrender.com/static/images/logo.png">
+    <meta property="og:image" content="https://animenest.co.in/static/images/logo.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://animenest-zmbl.onrender.com/static/images/logo.png">
+    <meta name="twitter:image" content="https://animenest.co.in/static/images/logo.png">
 
     <script type="application/ld+json">
     {
@@ -41,8 +41,8 @@
       "@type": "WebSite",
       "name": "AnimeNest",
       "alternateName": ["AnimeNest", "Anime Nest", "AnimeNest Official", "AnimeNest Hindi"],
-      "url": "https://animenest-zmbl.onrender.com/",
-      "logo": "https://animenest-zmbl.onrender.com/static/images/logo.png"
+      "url": "https://animenest.co.in/",
+      "logo": "https://animenest.co.in/static/images/logo.png"
     }
     </script>
 
@@ -161,10 +161,9 @@
         .footer-links a { color: #a855f7; text-decoration: none; margin: 0 6px; transition: color 0.3s; }
         .footer-links a:hover { color: #fff; }
 
-        /* 🛠️ NEW CSS FOR LIVE SEARCH */
         .live-search-dropdown {
             position: absolute;
-            top: 60px; /* Adjust based on search bar height */
+            top: 60px;
             left: 0;
             width: 100%;
             background: #1a1a2e;
@@ -265,7 +264,6 @@
                 <input type="text" id="searchInput" placeholder="Search anime, movies, characters..." autocomplete="off">
                 <button type="button" class="close-search-btn" onclick="closeSearch()"><i class="fas fa-times"></i></button>
                 
-                <!-- 🛠️ NEW: Live Search Dropdown Container -->
                 <div id="liveSearchResults" class="live-search-dropdown"></div>
             </div>
             
@@ -431,7 +429,6 @@
 
         function clearRecentSearches() { localStorage.removeItem('recentSearches'); renderRecentSearches(); }
 
-        // 🛠️ LIVE SEARCH LOGIC
         let searchTimeout;
         const searchInput = document.getElementById('searchInput');
         const liveSearchResults = document.getElementById('liveSearchResults');
@@ -473,7 +470,7 @@
                 } catch (e) {
                     console.error("Live search error", e);
                 }
-            }, 300); // 300ms debounce
+            }, 300);
         });
 
         searchInput.addEventListener('keypress', function(e) {

@@ -23,6 +23,7 @@ if TURSO_URL and TURSO_URL.startswith("libsql://"):
     TURSO_URL = TURSO_URL.replace("libsql://", "https://", 1)
 
 COMMENTS_FILE = os.path.join(os.getcwd(), 'database', 'comments.json')
+_CACHED_SITEMAP = None
 
 def get_turso_client():
     if not TURSO_URL or not TURSO_TOKEN:
@@ -126,32 +127,38 @@ def create_app(config_class=Config):
             "Disallow: /api/",
             "Disallow: /watchlist",
             "Disallow: /history",
-            f"Sitemap: {request.url_root.rstrip('/')}/sitemap.xml"
+            "Sitemap: https://animenest.co.in/sitemap.xml"
         ]
         return Response("\n".join(lines), mimetype="text/plain")
 
-    # 🛠️ NEW ROUTE: Live Search API for Auto-Suggest
-    @app.route('/api/live_search')
-    def live_search():
-        query = request.args.get('q', '').strip()
-        if not query or len(query) < 2:
-            return jsonify([])
+    @app.route('/sitemap.xml', methods=['GET'])
+    def sitemap():
+        global _CACHED_SITEMAP
+        if _CACHED_SITEMAP is None:
+            try:
+                all_anime = get_all_anime()
+                # 🛠️ Hardcoded to new domain
+                base_url = 'https://animenest.co.in'
+                xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                
+                static_pages = ['/', '/trending', '/movies', '/cartoons', '/top-rated', '/popular', '/categories', '/about', '/contact', '/privacy', '/dmca']
+                
+                for page in static_pages:
+                    xml += f'  <url>\n    <loc>{base_url}{page}</loc>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>\n'
+                
+                for anime in all_anime:
+                    anime_id = anime.get('id')
+                    if not anime_id:
+                        continue
+                    xml += f'  <url>\n    <loc>{base_url}/watch/{anime_id}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n'
+                xml += '</urlset>'
+                
+                _CACHED_SITEMAP = xml
+            except Exception as e:
+                print(f"Sitemap Generation Error: {e}")
+                return Response("Error generating sitemap", status=500)
         
-        try:
-            results = search_anime(query)
-            formatted_results = []
-            
-            for a in results[:8]:
-                formatted_results.append({
-                    'id': a.get('id'),
-                    'title': a.get('title'),
-                    'image': a.get('image'),
-                    'rating': a.get('rating', '8.0')
-                })
-            return jsonify(formatted_results)
-        except Exception as e:
-            print(f"Live Search Error: {e}")
-            return jsonify([])
+        return Response(_CACHED_SITEMAP, mimetype='application/xml')
 
     @app.route('/api/comments/<anime_id>', methods=['GET', 'POST'])
     def handle_comments(anime_id):
@@ -189,27 +196,26 @@ def create_app(config_class=Config):
     def serve_llms_txt():
         return send_from_directory(os.getcwd(), 'llms.txt', mimetype='text/plain')
 
-    @app.route('/sitemap.xml', methods=['GET'])
-    def sitemap():
+    @app.route('/api/live_search')
+    def live_search():
+        query = request.args.get('q', '').strip()
+        if not query or len(query) < 2:
+            return jsonify([])
+        
         try:
-            all_anime = get_all_anime()
-            base_url = request.url_root.rstrip('/')
-            xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            
-            static_pages = ['/', '/trending', '/movies', '/cartoons', '/top-rated', '/popular', '/categories', '/about', '/contact', '/privacy', '/dmca']
-            
-            for page in static_pages:
-                xml += f'  <url>\n    <loc>{base_url}{page}</loc>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>\n'
-            
-            for anime in all_anime:
-                anime_id = anime.get('id')
-                if not anime_id:
-                    continue
-                xml += f'  <url>\n    <loc>{base_url}/watch/{anime_id}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n'
-            xml += '</urlset>'
-            return Response(xml, mimetype='application/xml')
+            results = search_anime(query)
+            formatted_results = []
+            for a in results[:8]:
+                formatted_results.append({
+                    'id': a.get('id'),
+                    'title': a.get('title'),
+                    'image': a.get('image'),
+                    'rating': a.get('rating', '8.0')
+                })
+            return jsonify(formatted_results)
         except Exception as e:
-            return Response("Error", status=500)
+            print(f"Live Search Error: {e}")
+            return jsonify([])
 
     _cached_filtered_data = None
     _cached_inject_data = None
