@@ -13,7 +13,7 @@ ROOT_DIR = os.getcwd()
 DB_FILE = os.path.join(ROOT_DIR, "database", "storage.json")
 STATE_FILE = os.path.join(ROOT_DIR, "database", "notified_releases.json")
 
-# लोकल पीसी पर चलाने के लिए .env लोड करो
+# Local PC par chalane ke liye .env load karo
 env_path = os.path.join(ROOT_DIR, ".env")
 if os.path.exists(env_path):
     with open(env_path, "r", encoding="utf-8") as f:
@@ -27,13 +27,67 @@ BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 ADMIN_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
 TOONSTREAM_BASE = "https://toonstream.us"
-TOTAL_DAILY_ANIME_LIMIT = 100  # हर रोज़ कुल १०० एनीमे चेक होंगे (५० ToonStream + ५० AnimeSalt)
+TOTAL_DAILY_ANIME_LIMIT = 100  # Har roz kul 100 latest anime check honge
 
 
-def clean_title(title):
+def normalize_title_variants(title):
+    """Title ke saare roop (full aur colon/bracket se pehle ka main naam) nikalta hai"""
     if not title:
+        return set()
+    # Brackets aur season tags hatao
+    cleaned = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", title.lower())
+    cleaned = re.sub(r"\b(season|part|hindi|dub|sub|dual audio|multi audio)\b.*", "", cleaned).strip()
+
+    variants = set()
+    full_alpha = re.sub(r"[^a-z0-9]", "", cleaned)
+    if len(full_alpha) >= 3:
+        variants.add(full_alpha)
+
+    # Colon (:) ya hyphen (-) se pehle ka main naam (e.g. "Mushoku Tensei: Jobless..." -> "mushokutensei")
+    primary = re.split(r"[:\-–|]", cleaned)[0].strip()
+    primary_alpha = re.sub(r"[^a-z0-9]", "", primary)
+    if len(primary_alpha) >= 4:
+        variants.add(primary_alpha)
+
+    return variants
+
+
+def extract_slug_key(url):
+    """URL se domain hata kar sirf anime/episode ka slug nikalta hai"""
+    if not url:
         return ""
-    return re.sub(r"[^a-z0-9]", "", title.lower()).strip()
+    path = urlparse(url.strip()).path.rstrip("/").lower()
+    parts = [p for p in path.split("/") if p]
+    if not parts:
+        return ""
+    return re.sub(r"[^a-z0-9]", "", parts[-1])
+
+
+def extract_url_path(url):
+    if not url:
+        return ""
+    return urlparse(url.strip()).path.rstrip("/").lower()
+
+
+def is_anime_already_in_db(raw_title, href, existing_title_keys, existing_slug_keys, existing_paths):
+    """Check karta hai ki anime kisi bhi naam ya kisi bhi site se pehle se database mein hai ya nahi"""
+    path = extract_url_path(href)
+    if path and path in existing_paths:
+        return True
+
+    slug = extract_slug_key(href)
+    if len(slug) >= 5 and slug in existing_slug_keys:
+        return True
+
+    variants = normalize_title_variants(raw_title)
+    for v in variants:
+        if v in existing_title_keys:
+            return True
+        if len(v) >= 7:
+            for db_t in existing_title_keys:
+                if len(db_t) >= 7 and (db_t.startswith(v) or v.startswith(db_t)):
+                    return True
+    return False
 
 
 def load_json(path, default):
@@ -53,7 +107,7 @@ def save_json(path, data):
 
 
 def detect_animesalt_base(anime_list):
-    """database/storage.json से AnimeSalt का चालू डोमेन निकालता है"""
+    """database/storage.json se AnimeSalt ka chalu domain nikalta hai"""
     for anime in reversed(anime_list):
         url = anime.get("url", "").strip()
         if url.startswith("http") and "toonstream" not in url.lower():
@@ -65,7 +119,7 @@ def detect_animesalt_base(anime_list):
 
 def send_telegram_alert(message_text):
     if not BOT_TOKEN or not ADMIN_CHAT_ID:
-        print("TELEGRAM_BOT_TOKEN या TELEGRAM_CHAT_ID सेट नहीं है!")
+        print("TELEGRAM_BOT_TOKEN ya TELEGRAM_CHAT_ID set nahi hai!")
         print(message_text)
         return False
 
@@ -86,7 +140,7 @@ def send_telegram_alert(message_text):
 
             retry_after = data.get("parameters", {}).get("retry_after")
             if retry_after:
-                print(f"   Telegram limit! {retry_after + 2} सेकंड रुक रहे हैं...")
+                print(f"   Telegram limit! {retry_after + 2} second ruk rahe hain...")
                 time.sleep(retry_after + 2)
                 continue
 
@@ -98,12 +152,11 @@ def send_telegram_alert(message_text):
 
 
 def send_source_alerts(alerts, source_name):
-    """एक सोर्स के सारे नए अलर्ट तुरंत Telegram पर भेजता है (बिना किसी सीमा के)"""
     if not alerts:
-        print(f"[{source_name}] कोई नया अपडेट नहीं मिला।")
+        print(f"[{source_name}] Koi naya update nahi mila.")
         return 0
 
-    print(f"\n[{source_name}] के {len(alerts)} नए अपडेट Telegram पर भेज रहे हैं...")
+    print(f"\n[{source_name}] ke {len(alerts)} naye updates Telegram par bhej rahe hain...")
     sent = 0
     for msg in alerts:
         if send_telegram_alert(msg):
@@ -122,9 +175,9 @@ def bypass_gateway_if_needed(page):
         pass
 
 
-def check_catalog_pages(page, source_name, urls_to_scan, existing_titles, existing_urls, notified_keys, alerts_out):
-    """होमपेज, सीरीज़ और मूवीज़ के पेज स्कैन करता है ताकि नया एनीमे न छूटे"""
-    print(f"\n[{source_name}] नए एनीमे और मूवीज़ के लिए कैटलॉग पेज स्कैन हो रहे हैं...")
+def check_catalog_pages(page, source_name, urls_to_scan, existing_title_keys, existing_slug_keys, existing_paths, notified_keys, alerts_out):
+    """Sirf bilkul naye anime/movie check karta hai jo database mein kisi bhi naam se nahi hain"""
+    print(f"\n[{source_name}] Naye anime aur movies ke liye catalog pages scan ho rahe hain...")
     for url in urls_to_scan:
         try:
             page.goto(url, wait_until="domcontentloaded", timeout=30000)
@@ -146,27 +199,29 @@ def check_catalog_pages(page, source_name, urls_to_scan, existing_titles, existi
                     base = urlparse(url)
                     href = f"{base.scheme}://{base.netloc}{href if href.startswith('/') else '/' + href}"
 
-                c_title = clean_title(raw_title)
-                c_url = href.rstrip("/").lower()
-                unique_key = f"new::{source_name}::{c_title}"
-
-                if not c_title or len(c_title) < 2:
+                if is_anime_already_in_db(raw_title, href, existing_title_keys, existing_slug_keys, existing_paths):
                     continue
-                if c_title in existing_titles or c_url in existing_urls or unique_key in notified_keys:
+
+                variants = normalize_title_variants(raw_title)
+                main_key = sorted(variants, key=len)[0] if variants else extract_slug_key(href)
+                if not main_key:
+                    continue
+
+                unique_key = f"new_title::{main_key}"
+                if unique_key in notified_keys:
                     continue
 
                 notified_keys.add(unique_key)
                 msg = (
-                    f"🆕 <b>नया एनीमे / मूवी आया है!</b>\n\n"
-                    f"• <b>सोर्स:</b> {source_name}\n"
-                    f"• <b>नाम:</b> {raw_title}\n"
-                    f"• <b>पेज लिंक:</b> {href}\n\n"
-                    f"💡 इसे साइट पर जोड़ने के लिए यह लिंक स्क्रैपर में डालें।"
+                    f"🆕 <b>Naya Anime / Movie aaya hai!</b>\n\n"
+                    f"• <b>Source:</b> {source_name}\n"
+                    f"• <b>Naam:</b> {raw_title}\n"
+                    f"• <b>Link:</b> {href}"
                 )
                 alerts_out.append(msg)
-                print(f"   नया मिला ({source_name}): {raw_title}")
+                print(f"   Naya mila ({source_name}): {raw_title}")
         except Exception as e:
-            print(f"   {source_name} पेज नोट ({url}): {e}")
+            print(f"   {source_name} page note ({url}): {e}")
 
 
 def parse_episodes_list(soup, base_url):
@@ -194,10 +249,55 @@ def parse_episodes_list(soup, base_url):
     return episodes
 
 
+def collect_db_episode_info(anime):
+    """Database mein pehle se save episodes ke paths aur season-wise ginti nikalta hai"""
+    ep_paths = set()
+    season_ep_counts = {}
+    total_db_eps = 0
+
+    def get_ep_link(ep_obj):
+        if not isinstance(ep_obj, dict):
+            return ""
+        for k in ("url", "link", "episode_url", "watch_url"):
+            val = ep_obj.get(k, "")
+            if isinstance(val, str) and val.strip():
+                return val.strip()
+        return ""
+
+    top_eps = anime.get("episodes", [])
+    if isinstance(top_eps, list):
+        for ep in top_eps:
+            total_db_eps += 1
+            p = extract_url_path(get_ep_link(ep))
+            if p:
+                ep_paths.add(p)
+
+    seasons = anime.get("seasons", [])
+    if isinstance(seasons, list):
+        for s in seasons:
+            if not isinstance(s, dict):
+                continue
+            sn = s.get("season_number") or s.get("season")
+            s_eps = s.get("episodes", [])
+            if isinstance(s_eps, list):
+                if sn is not None:
+                    try:
+                        season_ep_counts[int(sn)] = len(s_eps)
+                    except Exception:
+                        pass
+                for ep in s_eps:
+                    total_db_eps += 1
+                    p = extract_url_path(get_ep_link(ep))
+                    if p:
+                        ep_paths.add(p)
+
+    return ep_paths, season_ep_counts, total_db_eps
+
+
 def check_series_list_updates(page, source_name, series_list, notified_keys, alerts_out):
-    """चुनी हुई सीरीज़ के हर एक सीज़न और हर एक एपिसोड को चेक करता है"""
+    """Sirf sach-much naye season ya naye episode check karta hai aur 1 anime ka 1 clean message banata hai"""
     total = len(series_list)
-    print(f"\n[{source_name}] की {total} लेटेस्ट सीरीज़ में हर सीज़न और एपिसोड चेक हो रहे हैं...")
+    print(f"\n[{source_name}] ki {total} latest series mein naye seasons aur episodes check ho rahe hain...")
 
     for idx, anime in enumerate(series_list):
         title = anime.get("title", "Unknown")
@@ -210,20 +310,19 @@ def check_series_list_updates(page, source_name, series_list, notified_keys, ale
 
         try:
             page.goto(url, wait_until="domcontentloaded", timeout=25000)
-            page.wait_for_timeout(750)
+            page.wait_for_timeout(800)
             bypass_gateway_if_needed(page)
 
             existing_seasons = anime.get("seasons", [])
-            existing_season_nums = {s.get("season_number") for s in existing_seasons}
-            existing_ep_urls = {
-                ep.get("url", "").rstrip("/").lower()
-                for ep in anime.get("episodes", [])
-                if ep.get("url")
+            existing_season_nums = {
+                int(s.get("season_number") or s.get("season"))
+                for s in existing_seasons
+                if isinstance(s, dict) and (s.get("season_number") or s.get("season")) is not None
             }
-            for s in existing_seasons:
-                for ep in s.get("episodes", []):
-                    if ep.get("url"):
-                        existing_ep_urls.add(ep["url"].rstrip("/").lower())
+            existing_ep_paths, season_ep_counts, total_db_eps = collect_db_episode_info(anime)
+
+            new_seasons_found = []
+            new_episodes_found = []
 
             season_btns = page.query_selector_all(".season-btn")
             website_seasons = []
@@ -237,20 +336,14 @@ def check_series_list_updates(page, source_name, series_list, notified_keys, ale
 
             if website_seasons:
                 for sn in sorted(website_seasons):
+                    # 1. Naya season check karo
                     if existing_season_nums and sn not in existing_season_nums:
-                        s_key = f"season::{source_name}::{clean_title(title)}::S{sn}"
+                        s_key = f"season::{source_name}::{extract_slug_key(url)}::S{sn}"
                         if s_key not in notified_keys:
                             notified_keys.add(s_key)
-                            msg = (
-                                f"🔥 <b>नया सीज़न रिलीज़ हुआ है!</b>\n\n"
-                                f"• <b>सोर्स:</b> {source_name}\n"
-                                f"• <b>एनीमे:</b> {title}\n"
-                                f"• <b>अपडेट:</b> Season {sn} आ गया है!\n"
-                                f"• <b>लिंक:</b> {url}"
-                            )
-                            alerts_out.append(msg)
-                            print(f"   नया सीज़न मिला: {title} - Season {sn}")
+                            new_seasons_found.append(f"Season {sn}")
 
+                    # Season button click karke episodes load karo
                     try:
                         page.evaluate("""() => {
                             const ov = document.getElementById('dontfoid');
@@ -259,57 +352,84 @@ def check_series_list_updates(page, source_name, series_list, notified_keys, ale
                         btn = page.query_selector(f'.season-btn[data-season="{sn}"]')
                         if btn:
                             btn.click()
-                            page.wait_for_timeout(850)
+                            page.wait_for_timeout(1100)
                     except Exception:
                         pass
 
                     soup = BeautifulSoup(page.content(), "html.parser")
                     live_eps = parse_episodes_list(soup, base_url)
-                    for ep in live_eps:
-                        ep_clean_u = ep["url"].rstrip("/").lower()
-                        if ep_clean_u and ep_clean_u not in existing_ep_urls:
-                            ep_key = f"ep::{source_name}::{ep_clean_u}"
-                            if ep_key not in notified_keys:
-                                notified_keys.add(ep_key)
-                                msg = (
-                                    f"⚡ <b>नया एपिसोड आया है!</b>\n\n"
-                                    f"• <b>सोर्स:</b> {source_name}\n"
-                                    f"• <b>एनीमे:</b> {title} (Season {sn})\n"
-                                    f"• <b>एपिसोड:</b> {ep['title']}\n"
-                                    f"• <b>सीरीज़ लिंक:</b> {url}"
-                                )
-                                alerts_out.append(msg)
-                                print(f"   नया एपिसोड मिला: {title} S{sn} -> {ep['title']}")
+                    if not live_eps:
+                        continue
+
+                    # Agar database mein is season ke poore episodes pehle se hain toh false alert roko
+                    db_count = season_ep_counts.get(sn)
+                    if db_count is not None and len(live_eps) <= db_count:
+                        continue
+
+                    # Unmatched episodes nikalo
+                    unmatched = [
+                        ep for ep in live_eps
+                        if extract_url_path(ep["url"]) not in existing_ep_paths
+                    ]
+
+                    # Agar domain/slug format badalne se saare unmatched dikh rahe hon, toh sirf extra count wale lo
+                    if db_count is not None and len(unmatched) == len(live_eps) and db_count > 0:
+                        unmatched = live_eps[db_count:]
+
+                    for ep in unmatched:
+                        ep_path = extract_url_path(ep["url"])
+                        ep_key = f"ep::{ep_path}"
+                        if ep_key not in notified_keys:
+                            notified_keys.add(ep_key)
+                            new_episodes_found.append(f"S{sn} - {ep['title']}")
             else:
                 soup = BeautifulSoup(page.content(), "html.parser")
                 live_eps = parse_episodes_list(soup, base_url)
-                for ep in live_eps:
-                    ep_clean_u = ep["url"].rstrip("/").lower()
-                    if ep_clean_u and ep_clean_u not in existing_ep_urls:
-                        ep_key = f"ep::{source_name}::{ep_clean_u}"
+                if live_eps and (total_db_eps == 0 or len(live_eps) > total_db_eps):
+                    unmatched = [
+                        ep for ep in live_eps
+                        if extract_url_path(ep["url"]) not in existing_ep_paths
+                    ]
+                    if total_db_eps > 0 and len(unmatched) == len(live_eps):
+                        unmatched = live_eps[total_db_eps:]
+
+                    for ep in unmatched:
+                        ep_path = extract_url_path(ep["url"])
+                        ep_key = f"ep::{ep_path}"
                         if ep_key not in notified_keys:
                             notified_keys.add(ep_key)
-                            msg = (
-                                f"⚡ <b>नया एपिसोड आया है!</b>\n\n"
-                                f"• <b>सोर्स:</b> {source_name}\n"
-                                f"• <b>एनीमे:</b> {title}\n"
-                                f"• <b>एपिसोड:</b> {ep['title']}\n"
-                                f"• <b>सीरीज़ लिंक:</b> {url}"
-                            )
-                            alerts_out.append(msg)
-                            print(f"   नया एपिसोड मिला: {title} -> {ep['title']}")
+                            new_episodes_found.append(ep["title"])
+
+            # Ek anime ka sirf 1 clean summary message banao
+            if new_seasons_found or new_episodes_found:
+                lines = [
+                    f"⚡ <b>Naya Update aaya hai!</b>\n",
+                    f"• <b>Source:</b> {source_name}",
+                    f"• <b>Anime:</b> {title}"
+                ]
+                if new_seasons_found:
+                    lines.append(f"• <b>Naya Season:</b> {', '.join(new_seasons_found)}")
+                if new_episodes_found:
+                    ep_preview = ", ".join(new_episodes_found[:10])
+                    if len(new_episodes_found) > 10:
+                        ep_preview += f" (+{len(new_episodes_found) - 10} aur)"
+                    lines.append(f"• <b>Naye Episodes ({len(new_episodes_found)}):</b> {ep_preview}")
+                lines.append(f"• <b>Link:</b> {url}")
+
+                alerts_out.append("\n".join(lines))
+                print(f"   Update mila: {title} ({len(new_episodes_found)} naye ep)")
 
         except Exception as e:
-            print(f"   [{idx+1}/{total}] स्किप ({title}): {e}")
+            print(f"   [{idx+1}/{total}] Skip ({title}): {e}")
 
         if (idx + 1) % 10 == 0:
-            print(f"   प्रोग्रेस [{source_name}]: {idx+1}/{total} सीरीज़ चेक हो गईं...")
+            print(f"   Progress [{source_name}]: {idx+1}/{total} series check ho gayin...")
             gc.collect()
 
 
 def main():
     print("=" * 65)
-    print("ANIMENEST DAILY 100-ANIME RELEASE MONITOR (FAST & NO LIMIT)")
+    print("ANIMENEST SMART RELEASE MONITOR (NO FALSE DUPLICATES)")
     print("=" * 65)
 
     db_data = load_json(DB_FILE, {"anime_list": []})
@@ -318,27 +438,38 @@ def main():
     state_data = load_json(STATE_FILE, {"notified": []})
     notified_keys = set(state_data.get("notified", []))
 
-    existing_titles = {clean_title(a.get("title", "")) for a in anime_list if a.get("title")}
-    existing_urls = {a.get("url", "").rstrip("/").lower() for a in anime_list if a.get("url")}
+    existing_title_keys = set()
+    existing_slug_keys = set()
+    existing_paths = set()
+
+    for a in anime_list:
+        for v in normalize_title_variants(a.get("title", "")):
+            existing_title_keys.add(v)
+        u = a.get("url", "").strip()
+        if u:
+            p = extract_url_path(u)
+            if p:
+                existing_paths.add(p)
+            s = extract_slug_key(u)
+            if s:
+                existing_slug_keys.add(s)
 
     animesalt_base = detect_animesalt_base(anime_list)
 
-    # सबसे नए एनीमे पहले लेने के लिए reversed करो
     all_ts = list(reversed([a for a in anime_list if "toonstream" in a.get("url", "").lower()]))
     all_as = list(reversed([a for a in anime_list if a.get("url", "").startswith("http") and "toonstream" not in a.get("url", "").lower()]))
 
-    half = TOTAL_DAILY_ANIME_LIMIT // 2  # 50
+    half = TOTAL_DAILY_ANIME_LIMIT // 2
     toonstream_series = all_ts[:half]
     animesalt_series = all_as[:half]
 
-    # अगर किसी एक सोर्स में ५० से कम एनीमे हैं, तो दूसरी साइट से मिलाकर कुल १०० पूरे करो
     if len(toonstream_series) < half:
         animesalt_series = all_as[:half + (half - len(toonstream_series))]
     elif len(animesalt_series) < half:
         toonstream_series = all_ts[:half + (half - len(animesalt_series))]
 
-    print(f"डेटाबेस में कुल {len(anime_list)} एनीमे लोड हुए।")
-    print(f"आज चेक होने वाले कुल एनीमे: {len(toonstream_series) + len(animesalt_series)} (ToonStream: {len(toonstream_series)}, AnimeSalt: {len(animesalt_series)})")
+    print(f"Database mein kul {len(anime_list)} anime load hue.")
+    print(f"Aaj check hone wale anime: {len(toonstream_series) + len(animesalt_series)}")
 
     total_sent = 0
 
@@ -362,7 +493,7 @@ def main():
             page = context.new_page()
             page.set_default_timeout(25000)
 
-            # 1. ToonStream चेक करो और तुरंत Telegram पर भेजो
+            # 1. ToonStream
             ts_alerts = []
             toonstream_catalog_urls = [
                 f"{TOONSTREAM_BASE}/home",
@@ -373,12 +504,12 @@ def main():
             ]
             check_catalog_pages(
                 page, "ToonStream", toonstream_catalog_urls,
-                existing_titles, existing_urls, notified_keys, ts_alerts
+                existing_title_keys, existing_slug_keys, existing_paths, notified_keys, ts_alerts
             )
             check_series_list_updates(page, "ToonStream", toonstream_series, notified_keys, ts_alerts)
             total_sent += send_source_alerts(ts_alerts, "ToonStream")
 
-            # 2. AnimeSalt चेक करो और तुरंत Telegram पर भेजो
+            # 2. AnimeSalt
             if animesalt_base:
                 as_alerts = []
                 animesalt_catalog_urls = [
@@ -389,7 +520,7 @@ def main():
                 ]
                 check_catalog_pages(
                     page, "AnimeSalt", animesalt_catalog_urls,
-                    existing_titles, existing_urls, notified_keys, as_alerts
+                    existing_title_keys, existing_slug_keys, existing_paths, notified_keys, as_alerts
                 )
                 check_series_list_updates(page, "AnimeSalt", animesalt_series, notified_keys, as_alerts)
                 total_sent += send_source_alerts(as_alerts, "AnimeSalt")
@@ -399,16 +530,16 @@ def main():
         print(f"Browser run note: {e}")
 
     if total_sent == 0:
-        print("\nआज की १०० एनीमे चेकिंग में कोई नया अपडेट नहीं मिला।")
+        print("\nAaj koi naya update nahi mila.")
         send_telegram_alert(
-            f"✅ <b>डेली १००-एनीमे चेकिंग पूरी हुई</b>\n\n"
-            f"• <b>ToonStream चेक हुए:</b> {len(toonstream_series)} एनीमे\n"
-            f"• <b>AnimeSalt चेक हुए:</b> {len(animesalt_series)} एनीमे\n"
-            f"• <b>नया अपडेट:</b> आज कोई नया एनीमे या एपिसोड नहीं मिला।"
+            f"✅ <b>Daily Cheking Poori Hui</b>\n\n"
+            f"• <b>ToonStream check hue:</b> {len(toonstream_series)} anime\n"
+            f"• <b>AnimeSalt check hue:</b> {len(animesalt_series)} anime\n"
+            f"• <b>Naya Update:</b> Aaj koi naya anime ya episode nahi mila."
         )
 
     save_json(STATE_FILE, {"notified": list(notified_keys)[-5000:]})
-    print("notified_releases.json सेव हो गई।")
+    print("notified_releases.json save ho gayi.")
 
 
 if __name__ == "__main__":
