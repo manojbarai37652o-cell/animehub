@@ -13,7 +13,7 @@ load_dotenv()
 # ==========================================
 BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN')
 CHANNEL_ID = '@AnimeNest_Official'
-WEBSITE_URL = 'https://animenest-zmbl.onrender.com'
+WEBSITE_URL = 'https://animenest.co.in'
 
 TURSO_URL = "https://animenest-animenest.aws-ap-south-1.turso.io" 
 TURSO_AUTH_TOKEN = os.getenv('TURSO_AUTH_TOKEN')
@@ -25,7 +25,7 @@ if not BOT_TOKEN or not TURSO_AUTH_TOKEN:
 PROGRESS_FILE = 'progress.json'
 
 # ==========================================
-# 🛑 -1 का मतलब है कि यह प्रोग्रेस फाइल से खुद पढ़ेगा
+# 🛑 -1 का मतलब है कि यह प्रोग्रेस फाइल से खुद पढ़ेगा
 # ==========================================
 MANUAL_START_INDEX = -1 
 
@@ -33,75 +33,83 @@ MANUAL_START_INDEX = -1
 # टेलीग्राम पर मैसेज भेजने का फंक्शन
 # ==========================================
 def send_anime_post(anime):
-    try:
-        title = anime.get('title', 'Unknown Anime')
-        anime_id = anime.get('id', '')
-        image_url = anime.get('image', 'https://via.placeholder.com/500x700?text=AnimeNest')
-        rating = anime.get('rating', '8.0')
+    title = anime.get('title', 'Unknown Anime')
+    anime_id = anime.get('id', '')
+    image_url = anime.get('image', 'https://via.placeholder.com/500x700?text=AnimeNest')
+    rating = anime.get('rating', '8.0')
+    
+    seasons = anime.get('seasons', [])
+    
+    if seasons and len(seasons) > 0:
+        season_no = seasons[0].get('season_number', 1)
+        episodes = seasons[0].get('episodes', [])
+        total_episodes = len(episodes) if episodes else "N/A"
         
-        seasons = anime.get('seasons', [])
-        
-        if seasons and len(seasons) > 0:
-            season_no = seasons[0].get('season_number', 1)
-            episodes = seasons[0].get('episodes', [])
-            total_episodes = len(episodes) if episodes else "N/A"
-            
-            type_header = f"(S{season_no:02d})"
-            details_block = (
-                f"• <b>Episode :</b> {total_episodes}\n"
-                f"• <b>Season :</b> {season_no:02d}\n"
-            )
-        else:
-            type_header = "(Movie)"
-            details_block = ""
-
-        watch_url = f"{WEBSITE_URL}/watch/{anime_id}"
-
-        caption = (
-            f"▶️ <b>Name: {title}</b> {type_header}\n"
-            f"╭───────────────────────\n"
-            f"{details_block}"
-            f"• <b>Ratings :</b> {rating} IMDb\n"
-            f"• <b>Quality :</b> 480p, 720p, 1080p\n"
-            f"• <b>Audio :</b> Hindi\n"
-            f"╰───────────────────────\n\n"
-            f"👇 <b>Click below to watch now!</b>"
+        type_header = f"(S{season_no:02d})"
+        details_block = (
+            f"• <b>Episode :</b> {total_episodes}\n"
+            f"• <b>Season :</b> {season_no:02d}\n"
         )
+    else:
+        type_header = "(Movie)"
+        details_block = ""
 
-        reply_markup = {
-            "inline_keyboard": [
-                [
-                    {
-                        "text": "▶️ WATCH NOW ON AnimeNest",
-                        "url": watch_url
-                    }
-                ]
+    watch_url = f"{WEBSITE_URL}/watch/{anime_id}"
+
+    caption = (
+        f"▶️ <b>Name: {title}</b> {type_header}\n"
+        f"╭───────────────────────\n"
+        f"{details_block}"
+        f"• <b>Ratings :</b> {rating} IMDb\n"
+        f"• <b>Quality :</b> 480p, 720p, 1080p\n"
+        f"• <b>Audio :</b> Hindi\n"
+        f"╰───────────────────────\n\n"
+        f"👇 <b>Click below to watch now!</b>"
+    )
+
+    reply_markup = {
+        "inline_keyboard": [
+            [
+                {
+                    "text": "▶️ WATCH NOW ON AnimeNest",
+                    "url": watch_url
+                }
             ]
-        }
+        ]
+    }
 
-        url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto"
-        payload = {
-            'chat_id': CHANNEL_ID,
-            'photo': image_url,
-            'caption': caption,
-            'parse_mode': 'HTML',
-            'reply_markup': str(reply_markup).replace("'", '"')
-        }
+    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto"
+    payload = {
+        'chat_id': CHANNEL_ID,
+        'photo': image_url,
+        'caption': caption,
+        'parse_mode': 'HTML',
+        'reply_markup': json.dumps(reply_markup)
+    }
 
-        print(f"⏳ Sending: {title}...")
-        response = requests.post(url, data=payload)
-        result = response.json()
+    while True:
+        try:
+            print(f"⏳ Sending: {title}...")
+            response = requests.post(url, data=payload, timeout=30)
+            result = response.json()
 
-        if result.get('ok'):
-            print(f"✅ Successfully posted: {title}")
-            return True
-        else:
+            if result.get('ok'):
+                print(f"✅ Successfully posted: {title}")
+                return True
+
+            # अगर Telegram FloodWait दे तो उतने सेकंड रुक कर उसी पोस्ट को दोबारा भेजे
+            retry_after = result.get('parameters', {}).get('retry_after')
+            if retry_after:
+                print(f"⏳ Telegram limit! {retry_after + 2} सेकंड रुक रहे हैं...")
+                time.sleep(retry_after + 2)
+                continue
+
             print(f"❌ Failed to post {title}. Error: {result.get('description')}")
             return False
 
-    except Exception as e:
-        print(f"❌ Error processing {anime.get('title')}: {e}")
-        return False
+        except Exception as e:
+            print(f"❌ Error processing {title}: {e}")
+            return False
 
 # ==========================================
 # Turso से डेटा लाने का फंक्शन
@@ -161,7 +169,7 @@ def main():
 
     if start_index >= len(anime_list):
         print("🎉 सारे एनीमे पहले ही पोस्ट हो चुके हैं!")
-        print("💡 (अगर कोई पुराना एनीमे अपडेट हुआ है, तो उसे पोस्ट करने के लिए progress.json में last_index को थोड़ा कम कर दें)")
+        print("💡 (दोबारा शुरू से पोस्ट करने के लिए progress.json फाइल डिलीट कर दें)")
         return
 
     try:
@@ -174,7 +182,7 @@ def main():
                 save_progress(i + 1)
             else:
                 print("⚠️ Post fail hua. Agle anime par ja rahe hain...")
-                save_progress(i + 1) # Fail hone par bhi aage badho taaki loop na fase
+                save_progress(i + 1)
                 
             time.sleep(5) 
             
