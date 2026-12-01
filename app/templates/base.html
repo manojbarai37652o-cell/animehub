@@ -658,12 +658,19 @@
     </script>
 
     <script>
-        window.open = function() { return null; };
+        const originalWindowOpen = window.open;
+        window.open = function(url, target, features) {
+            const activeEl = document.activeElement;
+            if (activeEl && activeEl.closest('#videoSectionWrapper')) {
+                return null;
+            }
+            return originalWindowOpen.apply(this, arguments);
+        };
+
         setInterval(() => {
             const adSelectors = [
                 'iframe[src*="popads"]', 'iframe[src*="propellerads"]', 'iframe[src*="onclickads"]',
-                'div[id^="dontfoid"]', 'div[class*="fake-player"]', 'iframe[name="google_video_inner_static_iframe"]',
-                'div[id*="push-ad"]', 'div[class*="push-ad"]'
+                'div[id^="dontfoid"]', 'div[class*="fake-player"]', 'iframe[name="google_video_inner_static_iframe"]'
             ];
             adSelectors.forEach(selector => {
                 document.querySelectorAll(selector).forEach(el => {
