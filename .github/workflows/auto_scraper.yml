@@ -40,4 +40,4 @@ jobs:
           git add database/notified_releases.json
           git diff --quiet && git diff --staged --quiet || git commit -m "Updated release monitor memory"
           git pull --no-rebase -X ours
-          git push 
+          git push
