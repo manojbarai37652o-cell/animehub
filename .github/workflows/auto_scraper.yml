@@ -2,7 +2,7 @@ name: Auto Release Monitor
 
 on:
   schedule:
-    - cron: '30 14 * * *'
+    - cron: '17 15 * * *'
   workflow_dispatch:
 
 permissions:
@@ -11,6 +11,7 @@ permissions:
 jobs:
   monitor:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
 
     steps:
       - name: Checkout Code
