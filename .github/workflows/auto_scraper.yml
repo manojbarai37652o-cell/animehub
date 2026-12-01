@@ -1,4 +1,4 @@
-name: Auto Anime Scraper
+name: Auto Release Monitor
 
 on:
   schedule:
@@ -9,32 +9,35 @@ permissions:
   contents: write
 
 jobs:
-  scrape:
+  monitor:
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v3
-      
+        uses: actions/checkout@v4
+
       - name: Setup Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      
+
       - name: Install Dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install requests beautifulsoup4 playwright cloudscraper flask-dance
-          playwright install chromium
-      
-      - name: Run Scraper
-        run: python scraper/smart_scraper.py
-      
-      - name: Save Data to GitHub
+          pip install requests beautifulsoup4 playwright
+          playwright install chromium --with-deps
+
+      - name: Run Release Monitor
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scraper/release_monitor.py
+
+      - name: Save Notification Memory to GitHub
         run: |
           git config --local user.email "bot@animenest.com"
           git config --local user.name "AnimeNest Bot"
-          git add database/storage.json database/progress.json database/skipped.json
-          git diff --quiet && git diff --staged --quiet || git commit -m "Auto-scraped new anime"
+          git add database/notified_releases.json
+          git diff --quiet && git diff --staged --quiet || git commit -m "Updated release monitor memory"
           git pull --no-rebase -X ours
           git push
