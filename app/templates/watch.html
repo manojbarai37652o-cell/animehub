@@ -58,9 +58,13 @@
         </div>
     </div>
 
-    <!-- ⚠️ यूजर के लिए चेतावनी -->
+    <!-- ⚠️ यूजर के लिए चेतावनी + Broken Video Report -->
     <div style="text-align: center; font-size: 12px; color: #888; margin-top: 5px; margin-bottom: 15px;">
-        <p>⚠️ Note: If the video redirects you to another site, please press the <b>"Back"</b> button.</p>
+        <p style="margin-bottom: 8px;">⚠️ Note: If the video redirects you to another site, please press the <b>"Back"</b> button.</p>
+        <button id="reportBrokenBtn" type="button" onclick="window.reportBrokenVideo()" style="background: rgba(239, 68, 68, 0.12); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;">
+            <i class="fas fa-exclamation-triangle"></i> Video not working? Report
+        </button>
+        <p id="reportStatusMsg" style="display: none; font-size: 12px; margin-top: 6px; font-weight: 600;"></p>
     </div>
 
     <!-- 🟢 SERVER BUTTONS 🟢 -->
@@ -556,5 +560,62 @@
         .then(data => console.log('Progress saved:', data))
         .catch(error => console.error('Error saving progress:', error));
     }
+
+    // ⚠️ BROKEN VIDEO REPORT LOGIC ⚠️
+    window.reportBrokenVideo = async function() {
+        const btn = document.getElementById('reportBrokenBtn');
+        const statusMsg = document.getElementById('reportStatusMsg');
+        const meta = document.getElementById('animeMetaData');
+        if (!btn || !meta) return;
+
+        const cooldownKey = `report_cd_${meta.dataset.id}_${meta.dataset.season}_${meta.dataset.epNum}`;
+        const lastReport = parseInt(localStorage.getItem(cooldownKey) || '0', 10);
+        const now = Date.now();
+        const fiveMins = 5 * 60 * 1000;
+
+        if (now - lastReport < fiveMins) {
+            const minsLeft = Math.ceil((fiveMins - (now - lastReport)) / 60000);
+            statusMsg.style.display = 'block';
+            statusMsg.style.color = '#fbbf24';
+            statusMsg.textContent = `⏳ Report already sent! Please wait ${minsLeft} min(s).`;
+            return;
+        }
+
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending report...';
+
+        try {
+            const res = await fetch('/api/telegram-alert', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    type: 'broken_video',
+                    title: meta.dataset.title,
+                    season: meta.dataset.season,
+                    episode: meta.dataset.epNum,
+                    url: window.location.href
+                })
+            });
+            const data = await res.json();
+            if (data.ok) {
+                localStorage.setItem(cooldownKey, String(now));
+                btn.innerHTML = '<i class="fas fa-check"></i> Reported';
+                btn.style.background = 'rgba(34, 197, 94, 0.15)';
+                btn.style.color = '#4ade80';
+                btn.style.borderColor = 'rgba(34, 197, 94, 0.4)';
+                statusMsg.style.display = 'block';
+                statusMsg.style.color = '#4ade80';
+                statusMsg.textContent = '✅ Thanks! Report sent to Admin.';
+            } else {
+                throw new Error(data.error || 'Failed');
+            }
+        } catch (err) {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Video not working? Report';
+            statusMsg.style.display = 'block';
+            statusMsg.style.color = '#f87171';
+            statusMsg.textContent = '❌ Failed to send report. Try again.';
+        }
+    };
 </script>
 {% endblock %}

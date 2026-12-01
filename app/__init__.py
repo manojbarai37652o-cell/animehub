@@ -217,6 +217,63 @@ def create_app(config_class=Config):
             print(f"Live Search Error: {e}")
             return jsonify([])
 
+    @app.route('/api/telegram-alert', methods=['POST'])
+    @limiter.limit("10 per minute")
+    def telegram_alert():
+        bot_token = os.environ.get('TELEGRAM_BOT_TOKEN')
+        admin_chat_id = os.environ.get('ADMIN_CHAT_ID')
+
+        if not bot_token or not admin_chat_id:
+            return jsonify({'ok': False, 'error': 'Telegram config missing'}), 500
+
+        data = request.get_json(silent=True) or {}
+        alert_type = data.get('type', 'general')
+
+        def esc(val):
+            return str(val or '').replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+        if alert_type == 'broken_video':
+            title = esc(data.get('title', 'Unknown'))
+            season = esc(data.get('season', '1'))
+            episode = esc(data.get('episode', '1'))
+            page_url = esc(data.get('url', ''))
+            text = (
+                f"⚠️ <b>Broken Video Report</b>\n\n"
+                f"🎬 <b>Anime:</b> {title}\n"
+                f"📺 <b>Season:</b> {season} | <b>Episode:</b> {episode}\n"
+                f"🔗 <b>Link:</b> {page_url}"
+            )
+        elif alert_type == 'anime_request':
+            anime_name = esc(data.get('anime_name', '')).strip()
+            if not anime_name or len(anime_name) < 2:
+                return jsonify({'ok': False, 'error': 'Invalid anime name'}), 400
+            text = (
+                f"📩 <b>New Anime Request</b>\n\n"
+                f"✨ <b>Requested Anime:</b> {anime_name}"
+            )
+        else:
+            return jsonify({'ok': False, 'error': 'Invalid request type'}), 400
+
+        try:
+            tg_url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
+            resp = requests.post(
+                tg_url,
+                json={
+                    'chat_id': admin_chat_id,
+                    'text': text,
+                    'parse_mode': 'HTML',
+                    'disable_web_page_preview': True
+                },
+                timeout=10
+            )
+            res_json = resp.json()
+            if res_json.get('ok'):
+                return jsonify({'ok': True})
+            return jsonify({'ok': False, 'error': res_json.get('description', 'Telegram error')}), 500
+        except Exception as e:
+            print(f"Telegram Alert Error: {e}")
+            return jsonify({'ok': False, 'error': 'Failed to send alert'}), 500
+
     _cached_filtered_data = None
     _cached_inject_data = None
 

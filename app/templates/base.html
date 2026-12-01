@@ -269,6 +269,18 @@
             
             <div id="searchResultsContainer" style="display: none;"></div>
             <div id="defaultSearchContent">
+                <!-- 📩 ANIME REQUEST BOX -->
+                <div class="search-section" style="background: rgba(168, 85, 247, 0.08); border: 1px solid rgba(168, 85, 247, 0.25); border-radius: 12px; padding: 12px; margin-bottom: 16px;">
+                    <div class="search-section-header" style="margin-bottom: 8px;">
+                        <h3 style="font-size: 14px; margin: 0;"><i class="fas fa-paper-plane" style="color: #a855f7;"></i> Request an Anime</h3>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="animeRequestInput" placeholder="Enter anime name..." style="flex: 1; background: rgba(15, 15, 25, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; padding: 8px 12px; color: #fff; font-size: 13px; outline: none;">
+                        <button type="button" id="animeRequestBtn" onclick="window.submitAnimeRequest()" style="background: #a855f7; color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;">Request</button>
+                    </div>
+                    <p id="animeRequestStatus" style="display: none; font-size: 12px; margin: 6px 0 0 0; font-weight: 600;"></p>
+                </div>
+
                 <div class="search-section">
                     <div class="search-section-header">
                         <h3><i class="fas fa-history"></i> Recent Searches</h3>
@@ -463,7 +475,15 @@
                         liveSearchResults.style.display = 'block';
                         if (defaultContent) defaultContent.style.display = 'none';
                     } else {
-                        liveSearchResults.innerHTML = '<p style="color: #888; text-align: center; padding: 10px;">No anime found</p>';
+                        liveSearchResults.innerHTML = `
+                            <div style="text-align: center; padding: 12px;">
+                                <p style="color: #888; margin: 0 0 8px 0; font-size: 13px;">No anime found</p>
+                                <button type="button" onclick="window.requestFromSearchQuery()" style="background: #a855f7; color: #fff; border: none; border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: 600; cursor: pointer;">
+                                    <i class="fas fa-paper-plane"></i> Request this Anime
+                                </button>
+                                <p id="searchReqStatus" style="display: none; font-size: 12px; margin: 6px 0 0 0; font-weight: 600;"></p>
+                            </div>
+                        `;
                         liveSearchResults.style.display = 'block';
                         if (defaultContent) defaultContent.style.display = 'none';
                     }
@@ -483,6 +503,91 @@
                 }
             }
         });
+
+        // 📩 ANIME REQUEST LOGIC 📩
+        window.submitAnimeRequest = async function(customName = null, statusElId = 'animeRequestStatus', btnEl = null) {
+            const input = document.getElementById('animeRequestInput');
+            const btn = btnEl || document.getElementById('animeRequestBtn');
+            const statusEl = document.getElementById(statusElId);
+            const animeName = (customName !== null ? customName : (input ? input.value : '')).trim();
+
+            if (!animeName || animeName.length < 2) {
+                if (statusEl) {
+                    statusEl.style.display = 'block';
+                    statusEl.style.color = '#f87171';
+                    statusEl.textContent = '⚠️ Please enter a valid anime name.';
+                }
+                return;
+            }
+
+            const now = Date.now();
+            const lastReq = parseInt(localStorage.getItem('anime_req_cd') || '0', 10);
+            const fiveMins = 5 * 60 * 1000;
+
+            if (now - lastReq < fiveMins) {
+                const minsLeft = Math.ceil((fiveMins - (now - lastReq)) / 60000);
+                if (statusEl) {
+                    statusEl.style.display = 'block';
+                    statusEl.style.color = '#fbbf24';
+                    statusEl.textContent = `⏳ Please wait ${minsLeft} min(s) before sending another request.`;
+                }
+                return;
+            }
+
+            if (btn && customName === null) {
+                btn.disabled = true;
+                btn.textContent = 'Sending...';
+            }
+
+            try {
+                const res = await fetch('/api/telegram-alert', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        type: 'anime_request',
+                        anime_name: animeName
+                    })
+                });
+                const data = await res.json();
+                if (data.ok) {
+                    localStorage.setItem('anime_req_cd', String(now));
+                    if (input && customName === null) input.value = '';
+                    if (statusEl) {
+                        statusEl.style.display = 'block';
+                        statusEl.style.color = '#4ade80';
+                        statusEl.textContent = `✅ Thanks! "${animeName}" request sent to Admin.`;
+                    }
+                } else {
+                    throw new Error(data.error || 'Failed');
+                }
+            } catch (err) {
+                if (statusEl) {
+                    statusEl.style.display = 'block';
+                    statusEl.style.color = '#f87171';
+                    statusEl.textContent = '❌ Failed to send request. Try again.';
+                }
+            } finally {
+                if (btn && customName === null) {
+                    btn.disabled = false;
+                    btn.textContent = 'Request';
+                }
+            }
+        };
+
+        window.requestFromSearchQuery = function() {
+            const q = document.getElementById('searchInput').value.trim();
+            window.submitAnimeRequest(q, 'searchReqStatus', null);
+        };
+
+        const reqInputEl = document.getElementById('animeRequestInput');
+        if (reqInputEl) {
+            reqInputEl.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    window.submitAnimeRequest();
+                }
+            });
+        }
 
         function showSpaLoader() {
             const loader = document.getElementById('spaLoader');
