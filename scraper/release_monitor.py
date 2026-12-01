@@ -27,6 +27,7 @@ BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 ADMIN_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
 TOONSTREAM_BASE = "https://toonstream.us"
+TOTAL_DAILY_ANIME_LIMIT = 100  # हर रोज़ कुल १०० एनीमे चेक होंगे (५० ToonStream + ५० AnimeSalt)
 
 
 def clean_title(title):
@@ -96,23 +97,38 @@ def send_telegram_alert(message_text):
             return False
 
 
+def send_source_alerts(alerts, source_name):
+    """एक सोर्स के सारे नए अलर्ट तुरंत Telegram पर भेजता है (बिना किसी सीमा के)"""
+    if not alerts:
+        print(f"[{source_name}] कोई नया अपडेट नहीं मिला।")
+        return 0
+
+    print(f"\n[{source_name}] के {len(alerts)} नए अपडेट Telegram पर भेज रहे हैं...")
+    sent = 0
+    for msg in alerts:
+        if send_telegram_alert(msg):
+            sent += 1
+        time.sleep(1.3)
+    return sent
+
+
 def bypass_gateway_if_needed(page):
     try:
-        page.wait_for_timeout(800)
+        page.wait_for_timeout(600)
         if page.query_selector("#continueGo"):
             page.evaluate("document.getElementById('continueGo').click()")
-            page.wait_for_timeout(2500)
+            page.wait_for_timeout(2000)
     except Exception:
         pass
 
 
-def check_catalog_pages(page, source_name, urls_to_scan, existing_titles, existing_urls, notified_keys, new_alerts):
-    """होमपेज, सीरीज़ और मूवीज़ के पहले ३ पेज स्कैन करता है ताकि एक भी नया एनीमे न छूटे"""
+def check_catalog_pages(page, source_name, urls_to_scan, existing_titles, existing_urls, notified_keys, alerts_out):
+    """होमपेज, सीरीज़ और मूवीज़ के पेज स्कैन करता है ताकि नया एनीमे न छूटे"""
     print(f"\n[{source_name}] नए एनीमे और मूवीज़ के लिए कैटलॉग पेज स्कैन हो रहे हैं...")
     for url in urls_to_scan:
         try:
-            page.goto(url, wait_until="domcontentloaded", timeout=40000)
-            page.wait_for_timeout(1500)
+            page.goto(url, wait_until="domcontentloaded", timeout=30000)
+            page.wait_for_timeout(1100)
             bypass_gateway_if_needed(page)
 
             soup = BeautifulSoup(page.content(), "html.parser")
@@ -147,7 +163,7 @@ def check_catalog_pages(page, source_name, urls_to_scan, existing_titles, existi
                     f"• <b>पेज लिंक:</b> {href}\n\n"
                     f"💡 इसे साइट पर जोड़ने के लिए यह लिंक स्क्रैपर में डालें।"
                 )
-                new_alerts.append(msg)
+                alerts_out.append(msg)
                 print(f"   नया मिला ({source_name}): {raw_title}")
         except Exception as e:
             print(f"   {source_name} पेज नोट ({url}): {e}")
@@ -178,10 +194,10 @@ def parse_episodes_list(soup, base_url):
     return episodes
 
 
-def check_all_series_updates(page, source_name, series_list, notified_keys, new_alerts):
-    """डेटाबेस की १००% सीरीज़ के हर एक सीज़न और हर एक एपिसोड को चेक करता है"""
+def check_series_list_updates(page, source_name, series_list, notified_keys, alerts_out):
+    """चुनी हुई सीरीज़ के हर एक सीज़न और हर एक एपिसोड को चेक करता है"""
     total = len(series_list)
-    print(f"\n[{source_name}] की सभी {total} सीरीज़ में हर सीज़न और एपिसोड चेक हो रहे हैं...")
+    print(f"\n[{source_name}] की {total} लेटेस्ट सीरीज़ में हर सीज़न और एपिसोड चेक हो रहे हैं...")
 
     for idx, anime in enumerate(series_list):
         title = anime.get("title", "Unknown")
@@ -193,8 +209,8 @@ def check_all_series_updates(page, source_name, series_list, notified_keys, new_
         base_url = f"{parsed.scheme}://{parsed.netloc}"
 
         try:
-            page.goto(url, wait_until="domcontentloaded", timeout=35000)
-            page.wait_for_timeout(1000)
+            page.goto(url, wait_until="domcontentloaded", timeout=25000)
+            page.wait_for_timeout(750)
             bypass_gateway_if_needed(page)
 
             existing_seasons = anime.get("seasons", [])
@@ -209,7 +225,6 @@ def check_all_series_updates(page, source_name, series_list, notified_keys, new_
                     if ep.get("url"):
                         existing_ep_urls.add(ep["url"].rstrip("/").lower())
 
-            # सभी सीज़न बटन निकालो
             season_btns = page.query_selector_all(".season-btn")
             website_seasons = []
             for btn in season_btns:
@@ -222,7 +237,6 @@ def check_all_series_updates(page, source_name, series_list, notified_keys, new_
 
             if website_seasons:
                 for sn in sorted(website_seasons):
-                    # नया सीज़न चेक करो
                     if existing_season_nums and sn not in existing_season_nums:
                         s_key = f"season::{source_name}::{clean_title(title)}::S{sn}"
                         if s_key not in notified_keys:
@@ -234,10 +248,9 @@ def check_all_series_updates(page, source_name, series_list, notified_keys, new_
                                 f"• <b>अपडेट:</b> Season {sn} आ गया है!\n"
                                 f"• <b>लिंक:</b> {url}"
                             )
-                            new_alerts.append(msg)
+                            alerts_out.append(msg)
                             print(f"   नया सीज़न मिला: {title} - Season {sn}")
 
-                    # हर सीज़न पर क्लिक करके उसके अंदर के सारे एपिसोड चेक करो
                     try:
                         page.evaluate("""() => {
                             const ov = document.getElementById('dontfoid');
@@ -246,7 +259,7 @@ def check_all_series_updates(page, source_name, series_list, notified_keys, new_
                         btn = page.query_selector(f'.season-btn[data-season="{sn}"]')
                         if btn:
                             btn.click()
-                            page.wait_for_timeout(1100)
+                            page.wait_for_timeout(850)
                     except Exception:
                         pass
 
@@ -265,10 +278,9 @@ def check_all_series_updates(page, source_name, series_list, notified_keys, new_
                                     f"• <b>एपिसोड:</b> {ep['title']}\n"
                                     f"• <b>सीरीज़ लिंक:</b> {url}"
                                 )
-                                new_alerts.append(msg)
+                                alerts_out.append(msg)
                                 print(f"   नया एपिसोड मिला: {title} S{sn} -> {ep['title']}")
             else:
-                # बिना सीज़न बटन वाली सीरीज़ के सारे एपिसोड चेक करो
                 soup = BeautifulSoup(page.content(), "html.parser")
                 live_eps = parse_episodes_list(soup, base_url)
                 for ep in live_eps:
@@ -284,20 +296,20 @@ def check_all_series_updates(page, source_name, series_list, notified_keys, new_
                                 f"• <b>एपिसोड:</b> {ep['title']}\n"
                                 f"• <b>सीरीज़ लिंक:</b> {url}"
                             )
-                            new_alerts.append(msg)
+                            alerts_out.append(msg)
                             print(f"   नया एपिसोड मिला: {title} -> {ep['title']}")
 
         except Exception as e:
             print(f"   [{idx+1}/{total}] स्किप ({title}): {e}")
 
-        if (idx + 1) % 15 == 0:
+        if (idx + 1) % 10 == 0:
             print(f"   प्रोग्रेस [{source_name}]: {idx+1}/{total} सीरीज़ चेक हो गईं...")
             gc.collect()
 
 
 def main():
     print("=" * 65)
-    print("ANIMENEST FULL RELEASE MONITOR (100% ANIME, SEASONS & EPISODES)")
+    print("ANIMENEST DAILY 100-ANIME RELEASE MONITOR (FAST & NO LIMIT)")
     print("=" * 65)
 
     db_data = load_json(DB_FILE, {"anime_list": []})
@@ -310,19 +322,25 @@ def main():
     existing_urls = {a.get("url", "").rstrip("/").lower() for a in anime_list if a.get("url")}
 
     animesalt_base = detect_animesalt_base(anime_list)
+
+    # सबसे नए एनीमे पहले लेने के लिए reversed करो
+    all_ts = list(reversed([a for a in anime_list if "toonstream" in a.get("url", "").lower()]))
+    all_as = list(reversed([a for a in anime_list if a.get("url", "").startswith("http") and "toonstream" not in a.get("url", "").lower()]))
+
+    half = TOTAL_DAILY_ANIME_LIMIT // 2  # 50
+    toonstream_series = all_ts[:half]
+    animesalt_series = all_as[:half]
+
+    # अगर किसी एक सोर्स में ५० से कम एनीमे हैं, तो दूसरी साइट से मिलाकर कुल १०० पूरे करो
+    if len(toonstream_series) < half:
+        animesalt_series = all_as[:half + (half - len(toonstream_series))]
+    elif len(animesalt_series) < half:
+        toonstream_series = all_ts[:half + (half - len(animesalt_series))]
+
     print(f"डेटाबेस में कुल {len(anime_list)} एनीमे लोड हुए।")
-    print(f"ToonStream: {TOONSTREAM_BASE}")
-    print(f"AnimeSalt: {animesalt_base if animesalt_base else 'डेटाबेस में लिंक नहीं मिला'}")
+    print(f"आज चेक होने वाले कुल एनीमे: {len(toonstream_series) + len(animesalt_series)} (ToonStream: {len(toonstream_series)}, AnimeSalt: {len(animesalt_series)})")
 
-    # कोई सीमा नहीं — 100% सीरीज़ चेक होंगी (नए एनीमे पहले चेक करने के लिए reversed)
-    toonstream_series = list(reversed([
-        a for a in anime_list if "toonstream" in a.get("url", "").lower()
-    ]))
-    animesalt_series = list(reversed([
-        a for a in anime_list if a.get("url", "").startswith("http") and "toonstream" not in a.get("url", "").lower()
-    ]))
-
-    new_alerts = []
+    total_sent = 0
 
     try:
         with sync_playwright() as p:
@@ -334,7 +352,6 @@ def main():
                 user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
             )
 
-            # इमेज, CSS और फ़ॉन्ट ब्लॉक करो ताकि ५ गुना तेज़ चेकिंग हो
             def block_heavy_assets(route):
                 if route.request.resource_type in ["image", "stylesheet", "font", "media"]:
                     route.abort()
@@ -343,56 +360,50 @@ def main():
 
             context.route("**/*", block_heavy_assets)
             page = context.new_page()
-            page.set_default_timeout(35000)
+            page.set_default_timeout(25000)
 
-            # 1. ToonStream के नए एनीमे/मूवीज़ (Pages 1-3) + 100% सीरीज़
+            # 1. ToonStream चेक करो और तुरंत Telegram पर भेजो
+            ts_alerts = []
             toonstream_catalog_urls = [
                 f"{TOONSTREAM_BASE}/home",
                 TOONSTREAM_BASE,
                 f"{TOONSTREAM_BASE}/series/",
                 f"{TOONSTREAM_BASE}/series/page/2/",
-                f"{TOONSTREAM_BASE}/series/page/3/",
                 f"{TOONSTREAM_BASE}/movies/",
-                f"{TOONSTREAM_BASE}/movies/page/2/",
             ]
             check_catalog_pages(
                 page, "ToonStream", toonstream_catalog_urls,
-                existing_titles, existing_urls, notified_keys, new_alerts
+                existing_titles, existing_urls, notified_keys, ts_alerts
             )
-            check_all_series_updates(page, "ToonStream", toonstream_series, notified_keys, new_alerts)
+            check_series_list_updates(page, "ToonStream", toonstream_series, notified_keys, ts_alerts)
+            total_sent += send_source_alerts(ts_alerts, "ToonStream")
 
-            # 2. AnimeSalt के नए एनीमे/मूवीज़ (Pages 1-3) + 100% सीरीज़
+            # 2. AnimeSalt चेक करो और तुरंत Telegram पर भेजो
             if animesalt_base:
+                as_alerts = []
                 animesalt_catalog_urls = [
                     animesalt_base,
                     f"{animesalt_base}/series/",
                     f"{animesalt_base}/series/page/2/",
-                    f"{animesalt_base}/series/page/3/",
                     f"{animesalt_base}/movies/",
-                    f"{animesalt_base}/movies/page/2/",
                 ]
                 check_catalog_pages(
                     page, "AnimeSalt", animesalt_catalog_urls,
-                    existing_titles, existing_urls, notified_keys, new_alerts
+                    existing_titles, existing_urls, notified_keys, as_alerts
                 )
-                check_all_series_updates(page, "AnimeSalt", animesalt_series, notified_keys, new_alerts)
+                check_series_list_updates(page, "AnimeSalt", animesalt_series, notified_keys, as_alerts)
+                total_sent += send_source_alerts(as_alerts, "AnimeSalt")
 
             browser.close()
     except Exception as e:
         print(f"Browser run note: {e}")
 
-    # Telegram पर सारे नए अलर्ट भेजो (कोई सीमा नहीं)
-    if new_alerts:
-        print(f"\nकुल {len(new_alerts)} नए अपडेट मिले! सभी Telegram पर भेज रहे हैं...")
-        for alert in new_alerts:
-            send_telegram_alert(alert)
-            time.sleep(1.5)
-    else:
-        print("\nआज की पूरी चेकिंग में कोई नया अपडेट नहीं मिला।")
+    if total_sent == 0:
+        print("\nआज की १०० एनीमे चेकिंग में कोई नया अपडेट नहीं मिला।")
         send_telegram_alert(
-            f"✅ <b>डेली चेकिंग रिपोर्ट पूरी हुई</b>\n\n"
-            f"• <b>ToonStream सीरीज़ चेक हुईं:</b> {len(toonstream_series)}\n"
-            f"• <b>AnimeSalt सीरीज़ चेक हुईं:</b> {len(animesalt_series)}\n"
+            f"✅ <b>डेली १००-एनीमे चेकिंग पूरी हुई</b>\n\n"
+            f"• <b>ToonStream चेक हुए:</b> {len(toonstream_series)} एनीमे\n"
+            f"• <b>AnimeSalt चेक हुए:</b> {len(animesalt_series)} एनीमे\n"
             f"• <b>नया अपडेट:</b> आज कोई नया एनीमे या एपिसोड नहीं मिला।"
         )
 
