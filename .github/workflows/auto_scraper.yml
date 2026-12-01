@@ -2,7 +2,7 @@ name: Auto Release Monitor
 
 on:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '30 14 * * *'
   workflow_dispatch:
 
 permissions:
