@@ -2,18 +2,18 @@ import os
 import sys
 import time
 import json
-import re
-import gc
-from urllib.parse import urlparse
+import html
+from datetime import datetime, timezone, timedelta
+from urllib.parse import urlparse, urljoin
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import requests
+from requests.adapters import HTTPAdapter
 from bs4 import BeautifulSoup
-from playwright.sync_api import sync_playwright
 
 ROOT_DIR = os.getcwd()
 DB_FILE = os.path.join(ROOT_DIR, "database", "storage.json")
-STATE_FILE = os.path.join(ROOT_DIR, "database", "notified_releases.json")
 
-# Local PC par chalane ke liye .env load karo
+# लोकल पीसी पर टेस्ट करने के लिए .env लोड करो
 env_path = os.path.join(ROOT_DIR, ".env")
 if os.path.exists(env_path):
     with open(env_path, "r", encoding="utf-8") as f:
@@ -26,520 +26,340 @@ if os.path.exists(env_path):
 BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 ADMIN_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
-TOONSTREAM_BASE = "https://toonstream.us"
-TOTAL_DAILY_ANIME_LIMIT = 100  # Har roz kul 100 latest anime check honge
+SITE_URL = "https://animenest.co.in"
+SITE_DOMAIN = urlparse(SITE_URL).netloc.lower()
+MAX_WORKERS = 10  # एक साथ १० पेज चेक होंगे ताकि Render सर्वर पर लोड न पड़े और २-३ मिनट में पूरा हो जाए
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
+}
 
 
-def normalize_title_variants(title):
-    """Title ke saare roop (full aur colon/bracket se pehle ka main naam) nikalta hai"""
-    if not title:
-        return set()
-    # Brackets aur season tags hatao
-    cleaned = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", title.lower())
-    cleaned = re.sub(r"\b(season|part|hindi|dub|sub|dual audio|multi audio)\b.*", "", cleaned).strip()
-
-    variants = set()
-    full_alpha = re.sub(r"[^a-z0-9]", "", cleaned)
-    if len(full_alpha) >= 3:
-        variants.add(full_alpha)
-
-    # Colon (:) ya hyphen (-) se pehle ka main naam (e.g. "Mushoku Tensei: Jobless..." -> "mushokutensei")
-    primary = re.split(r"[:\-–|]", cleaned)[0].strip()
-    primary_alpha = re.sub(r"[^a-z0-9]", "", primary)
-    if len(primary_alpha) >= 4:
-        variants.add(primary_alpha)
-
-    return variants
+def get_ist_time_str():
+    ist = timezone(timedelta(hours=5, minutes=30))
+    return datetime.now(ist).strftime("%d %b %Y, %I:%M %p IST")
 
 
-def extract_slug_key(url):
-    """URL se domain hata kar sirf anime/episode ka slug nikalta hai"""
-    if not url:
+def create_http_session():
+    session = requests.Session()
+    adapter = HTTPAdapter(pool_connections=MAX_WORKERS + 5, pool_maxsize=MAX_WORKERS + 5)
+    session.mount("http://", adapter)
+    session.mount("https://", adapter)
+    session.headers.update(HEADERS)
+    return session
+
+
+def normalize_internal_url(href, base_url=SITE_URL):
+    if not href:
         return ""
-    path = urlparse(url.strip()).path.rstrip("/").lower()
-    parts = [p for p in path.split("/") if p]
-    if not parts:
+    href = href.strip()
+    if href.startswith(("#", "mailto:", "tel:", "javascript:")):
         return ""
-    return re.sub(r"[^a-z0-9]", "", parts[-1])
-
-
-def extract_url_path(url):
-    if not url:
+    full = urljoin(base_url, href)
+    parsed = urlparse(full)
+    if parsed.scheme not in ("http", "https"):
         return ""
-    return urlparse(url.strip()).path.rstrip("/").lower()
+    if parsed.netloc.lower() != SITE_DOMAIN:
+        return ""
+    # HTTPS और बिना #fragment वाला साफ़ URL बनाओ
+    clean = f"https://{SITE_DOMAIN}{parsed.path}"
+    if parsed.query:
+        clean += f"?{parsed.query}"
+    return clean.rstrip("/") if parsed.path != "/" else f"https://{SITE_DOMAIN}/"
 
 
-def is_anime_already_in_db(raw_title, href, existing_title_keys, existing_slug_keys, existing_paths):
-    """Check karta hai ki anime kisi bhi naam ya kisi bhi site se pehle se database mein hai ya nahi"""
-    path = extract_url_path(href)
-    if path and path in existing_paths:
-        return True
+def load_db_stats():
+    """database/storage.json से कुल एनीमे, सीज़न और एपिसोड्स गिनता है"""
+    if not os.path.exists(DB_FILE):
+        return 0, 0, 0
+    try:
+        with open(DB_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        anime_list = data.get("anime_list", [])
+        total_anime = len(anime_list)
+        total_seasons = 0
+        total_eps = 0
 
-    slug = extract_slug_key(href)
-    if len(slug) >= 5 and slug in existing_slug_keys:
-        return True
+        for a in anime_list:
+            eps = a.get("episodes", [])
+            if isinstance(eps, list):
+                total_eps += len(eps)
+            seasons = a.get("seasons", [])
+            if isinstance(seasons, list):
+                total_seasons += len(seasons)
+                for s in seasons:
+                    if isinstance(s, dict) and isinstance(s.get("episodes"), list):
+                        total_eps += len(s["episodes"])
 
-    variants = normalize_title_variants(raw_title)
-    for v in variants:
-        if v in existing_title_keys:
-            return True
-        if len(v) >= 7:
-            for db_t in existing_title_keys:
-                if len(db_t) >= 7 and (db_t.startswith(v) or v.startswith(db_t)):
-                    return True
-    return False
+        return total_anime, total_seasons, total_eps
+    except Exception:
+        return 0, 0, 0
 
 
-def load_json(path, default):
-    if os.path.exists(path):
+def check_homepage_and_links(session):
+    """होमपेज की स्पीड, स्टेटस और होमपेज पर मौजूद सभी अंदरूनी लिंक्स निकालता है"""
+    for attempt in range(2):
+        start = time.time()
         try:
-            with open(path, "r", encoding="utf-8") as f:
-                return json.load(f)
+            res = session.get(SITE_URL, timeout=35)
+            elapsed = round(time.time() - start, 2)
+            if res.status_code == 200:
+                soup = BeautifulSoup(res.text, "html.parser")
+                internal_links = set()
+                visible_titles = []
+
+                for a in soup.find_all("a", href=True):
+                    norm = normalize_internal_url(a["href"], SITE_URL)
+                    if norm and not norm.endswith((".jpg", ".png", ".webp", ".css", ".js", ".xml")):
+                        internal_links.add(norm)
+                        if any(k in norm.lower() for k in ["/anime/", "/series/", "/watch/", "/movie/"]):
+                            t = a.get_text(" ", strip=True)
+                            if t and 2 < len(t) < 85 and t not in visible_titles:
+                                visible_titles.append(t)
+
+                return {
+                    "ok": True,
+                    "status": res.status_code,
+                    "time": elapsed,
+                    "internal_links": internal_links,
+                    "top_titles": visible_titles[:5],
+                    "error": ""
+                }
+            elif attempt == 1:
+                return {
+                    "ok": False,
+                    "status": res.status_code,
+                    "time": elapsed,
+                    "internal_links": set(),
+                    "top_titles": [],
+                    "error": f"HTTP {res.status_code}"
+                }
+        except Exception as e:
+            if attempt == 1:
+                return {
+                    "ok": False,
+                    "status": 0,
+                    "time": round(time.time() - start, 2),
+                    "internal_links": set(),
+                    "top_titles": [],
+                    "error": str(e)[:120]
+                }
+        time.sleep(3)
+
+
+def collect_all_website_urls(session, homepage_links):
+    """sitemap.xml, सभी चाइल्ड साइटमैप्स और होमपेज लिंक्स से वेबसाइट के १००% URL इकट्ठा करता है"""
+    all_urls = set()
+    all_urls.add(f"https://{SITE_DOMAIN}/")
+    all_urls.update(homepage_links)
+
+    sitemap_ok = False
+    sitemap_url = f"{SITE_URL}/sitemap.xml"
+
+    try:
+        res = session.get(sitemap_url, timeout=30)
+        if res.status_code == 200:
+            sitemap_ok = True
+            soup = BeautifulSoup(res.text, "html.parser")
+            locs = [loc.get_text(strip=True) for loc in soup.find_all("loc") if loc.get_text(strip=True)]
+
+            child_sitemaps = [u for u in locs if u.endswith(".xml")]
+            if child_sitemaps:
+                print(f"कुल {len(child_sitemaps)} चाइल्ड साइटमैप मिले, सभी को पढ़ा जा रहा है...")
+                for sm in child_sitemaps:
+                    try:
+                        c_res = session.get(sm, timeout=25)
+                        if c_res.status_code == 200:
+                            c_soup = BeautifulSoup(c_res.text, "html.parser")
+                            for l in c_soup.find_all("loc"):
+                                norm = normalize_internal_url(l.get_text(strip=True), SITE_URL)
+                                if norm:
+                                    all_urls.add(norm)
+                    except Exception as e:
+                        print(f"चाइल्ड साइटमैप नोट ({sm}): {e}")
+            else:
+                for u in locs:
+                    norm = normalize_internal_url(u, SITE_URL)
+                    if norm:
+                        all_urls.add(norm)
+    except Exception as e:
+        print(f"Sitemap लोड नोट: {e}")
+
+    # मुख्य कैटेगरी पेजों से भी अतिरिक्त अंदरूनी लिंक्स निकालो
+    category_candidates = [
+        u for u in list(homepage_links)
+        if any(k in u.lower() for k in ["/series", "/movies", "/anime", "/hindi", "/dub", "/page/"])
+    ][:15]
+
+    for cat_url in category_candidates:
+        try:
+            r = session.get(cat_url, timeout=20)
+            if r.status_code == 200:
+                s = BeautifulSoup(r.text, "html.parser")
+                for a in s.find_all("a", href=True):
+                    norm = normalize_internal_url(a["href"], cat_url)
+                    if norm and not norm.endswith((".jpg", ".png", ".webp", ".css", ".js", ".xml")):
+                        all_urls.add(norm)
         except Exception:
             pass
-    return default
+
+    return sitemap_ok, sorted(all_urls)
 
 
-def save_json(path, data):
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=4, ensure_ascii=False)
+def check_single_url(session, url):
+    """एक पेज का लाइव स्टेटस चेक करता है (एरर आने पर १ बार री-चेक के साथ)"""
+    for attempt in range(2):
+        try:
+            with session.get(url, timeout=20, allow_redirects=True, stream=True) as r:
+                code = r.status_code
+                if code == 200:
+                    return url, True, 200
+                if attempt == 1:
+                    return url, False, f"HTTP {code}"
+        except Exception:
+            if attempt == 1:
+                return url, False, "Timeout/Error"
+        time.sleep(1)
 
 
-def detect_animesalt_base(anime_list):
-    """database/storage.json se AnimeSalt ka chalu domain nikalta hai"""
-    for anime in reversed(anime_list):
-        url = anime.get("url", "").strip()
-        if url.startswith("http") and "toonstream" not in url.lower():
-            parsed = urlparse(url)
-            if parsed.scheme and parsed.netloc:
-                return f"{parsed.scheme}://{parsed.netloc}"
-    return ""
+def check_entire_website(session, all_urls):
+    """वेबसाइट के १००% सभी पेजों को चेक करता है"""
+    total = len(all_urls)
+    print(f"\nपूरी वेबसाइट के सभी {total} पेजों की चेकिंग शुरू हो रही है...")
+    start_time = time.time()
+
+    ok_count = 0
+    broken_pages = []
+    anime_pages = 0
+    episode_pages = 0
+
+    for u in all_urls:
+        low = u.lower()
+        if "/episode" in low or "/watch" in low:
+            episode_pages += 1
+        else:
+            anime_pages += 1
+
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+        futures = {executor.submit(check_single_url, session, u): u for u in all_urls}
+        done = 0
+        for future in as_completed(futures):
+            done += 1
+            url, is_ok, status_info = future.result()
+            if is_ok:
+                ok_count += 1
+            else:
+                broken_pages.append((url, status_info))
+
+            if done % 250 == 0 or done == total:
+                print(f"   प्रोग्रेस: {done}/{total} पेज चेक हुए (सही: {ok_count}, एरर: {len(broken_pages)})")
+
+    duration = round(time.time() - start_time, 1)
+    return {
+        "total": total,
+        "ok_count": ok_count,
+        "broken": sorted(broken_pages),
+        "anime_pages": anime_pages,
+        "episode_pages": episode_pages,
+        "duration": duration
+    }
 
 
-def send_telegram_alert(message_text):
+def send_telegram_message(text):
     if not BOT_TOKEN or not ADMIN_CHAT_ID:
-        print("TELEGRAM_BOT_TOKEN ya TELEGRAM_CHAT_ID set nahi hai!")
-        print(message_text)
+        print("TELEGRAM_BOT_TOKEN या TELEGRAM_CHAT_ID सेट नहीं है!")
+        print(text)
         return False
 
     api_url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
     payload = {
         "chat_id": ADMIN_CHAT_ID,
-        "text": message_text,
+        "text": text[:4000],
         "parse_mode": "HTML",
-        "disable_web_page_preview": False
+        "disable_web_page_preview": True
     }
-
-    while True:
-        try:
-            res = requests.post(api_url, data=payload, timeout=25)
-            data = res.json()
-            if data.get("ok"):
-                return True
-
-            retry_after = data.get("parameters", {}).get("retry_after")
-            if retry_after:
-                print(f"   Telegram limit! {retry_after + 2} second ruk rahe hain...")
-                time.sleep(retry_after + 2)
-                continue
-
-            print(f"   Telegram error: {data.get('description')}")
-            return False
-        except Exception as e:
-            print(f"   Telegram request fail: {e}")
-            return False
-
-
-def send_source_alerts(alerts, source_name):
-    if not alerts:
-        print(f"[{source_name}] Koi naya update nahi mila.")
-        return 0
-
-    print(f"\n[{source_name}] ke {len(alerts)} naye updates Telegram par bhej rahe hain...")
-    sent = 0
-    for msg in alerts:
-        if send_telegram_alert(msg):
-            sent += 1
-        time.sleep(1.3)
-    return sent
-
-
-def bypass_gateway_if_needed(page):
     try:
-        page.wait_for_timeout(600)
-        if page.query_selector("#continueGo"):
-            page.evaluate("document.getElementById('continueGo').click()")
-            page.wait_for_timeout(2000)
-    except Exception:
-        pass
-
-
-def check_catalog_pages(page, source_name, urls_to_scan, existing_title_keys, existing_slug_keys, existing_paths, notified_keys, alerts_out):
-    """Sirf bilkul naye anime/movie check karta hai jo database mein kisi bhi naam se nahi hain"""
-    print(f"\n[{source_name}] Naye anime aur movies ke liye catalog pages scan ho rahe hain...")
-    for url in urls_to_scan:
-        try:
-            page.goto(url, wait_until="domcontentloaded", timeout=30000)
-            page.wait_for_timeout(1100)
-            bypass_gateway_if_needed(page)
-
-            soup = BeautifulSoup(page.content(), "html.parser")
-            cards = soup.find_all("article", class_="post") or soup.find_all("li", id=re.compile(r"^post-\d+"))
-
-            for card in cards:
-                title_tag = card.find("h2", class_="entry-title") or card.find("h2") or card.find("h3")
-                link_tag = card.find("a", class_="lnk-blk") or card.find("a", href=True)
-                if not title_tag or not link_tag:
-                    continue
-
-                raw_title = title_tag.get_text(strip=True)
-                href = link_tag["href"].strip()
-                if not href.startswith("http"):
-                    base = urlparse(url)
-                    href = f"{base.scheme}://{base.netloc}{href if href.startswith('/') else '/' + href}"
-
-                if is_anime_already_in_db(raw_title, href, existing_title_keys, existing_slug_keys, existing_paths):
-                    continue
-
-                variants = normalize_title_variants(raw_title)
-                main_key = sorted(variants, key=len)[0] if variants else extract_slug_key(href)
-                if not main_key:
-                    continue
-
-                unique_key = f"new_title::{main_key}"
-                if unique_key in notified_keys:
-                    continue
-
-                notified_keys.add(unique_key)
-                msg = (
-                    f"🆕 <b>Naya Anime / Movie aaya hai!</b>\n\n"
-                    f"• <b>Source:</b> {source_name}\n"
-                    f"• <b>Naam:</b> {raw_title}\n"
-                    f"• <b>Link:</b> {href}"
-                )
-                alerts_out.append(msg)
-                print(f"   Naya mila ({source_name}): {raw_title}")
-        except Exception as e:
-            print(f"   {source_name} page note ({url}): {e}")
-
-
-def parse_episodes_list(soup, base_url):
-    episodes = []
-    ep_container = soup.find("ul", id="episode_by_temp")
-    if ep_container:
-        for li in ep_container.find_all("li"):
-            a_tag = li.find("a", class_="lnk-blk") or li.find("a", href=True)
-            if a_tag:
-                t_tag = li.find("h2", class_="entry-title") or li.find("span", class_="num-epi")
-                ep_title = t_tag.get_text(strip=True) if t_tag else "Episode"
-                ep_url = a_tag["href"] if a_tag["href"].startswith("http") else base_url + a_tag["href"]
-                clean_u = ep_url.rstrip("/")
-                if not any(e["url"] == clean_u for e in episodes):
-                    episodes.append({"title": ep_title, "url": clean_u})
-
-    if not episodes:
-        for a_tag in soup.find_all("a", href=True):
-            if "/episode/" in a_tag["href"]:
-                ep_title = a_tag.get_text(strip=True) or a_tag["href"].split("/")[-2]
-                ep_url = a_tag["href"] if a_tag["href"].startswith("http") else base_url + a_tag["href"]
-                clean_u = ep_url.rstrip("/")
-                if not any(e["url"] == clean_u for e in episodes):
-                    episodes.append({"title": ep_title, "url": clean_u})
-    return episodes
-
-
-def collect_db_episode_info(anime):
-    """Database mein pehle se save episodes ke paths aur season-wise ginti nikalta hai"""
-    ep_paths = set()
-    season_ep_counts = {}
-    total_db_eps = 0
-
-    def get_ep_link(ep_obj):
-        if not isinstance(ep_obj, dict):
-            return ""
-        for k in ("url", "link", "episode_url", "watch_url"):
-            val = ep_obj.get(k, "")
-            if isinstance(val, str) and val.strip():
-                return val.strip()
-        return ""
-
-    top_eps = anime.get("episodes", [])
-    if isinstance(top_eps, list):
-        for ep in top_eps:
-            total_db_eps += 1
-            p = extract_url_path(get_ep_link(ep))
-            if p:
-                ep_paths.add(p)
-
-    seasons = anime.get("seasons", [])
-    if isinstance(seasons, list):
-        for s in seasons:
-            if not isinstance(s, dict):
-                continue
-            sn = s.get("season_number") or s.get("season")
-            s_eps = s.get("episodes", [])
-            if isinstance(s_eps, list):
-                if sn is not None:
-                    try:
-                        season_ep_counts[int(sn)] = len(s_eps)
-                    except Exception:
-                        pass
-                for ep in s_eps:
-                    total_db_eps += 1
-                    p = extract_url_path(get_ep_link(ep))
-                    if p:
-                        ep_paths.add(p)
-
-    return ep_paths, season_ep_counts, total_db_eps
-
-
-def check_series_list_updates(page, source_name, series_list, notified_keys, alerts_out):
-    """Sirf sach-much naye season ya naye episode check karta hai aur 1 anime ka 1 clean message banata hai"""
-    total = len(series_list)
-    print(f"\n[{source_name}] ki {total} latest series mein naye seasons aur episodes check ho rahe hain...")
-
-    for idx, anime in enumerate(series_list):
-        title = anime.get("title", "Unknown")
-        url = anime.get("url", "").strip()
-        if not url or "/movies/" in url or "/movie/" in url:
-            continue
-
-        parsed = urlparse(url)
-        base_url = f"{parsed.scheme}://{parsed.netloc}"
-
-        try:
-            page.goto(url, wait_until="domcontentloaded", timeout=25000)
-            page.wait_for_timeout(800)
-            bypass_gateway_if_needed(page)
-
-            existing_seasons = anime.get("seasons", [])
-            existing_season_nums = {
-                int(s.get("season_number") or s.get("season"))
-                for s in existing_seasons
-                if isinstance(s, dict) and (s.get("season_number") or s.get("season")) is not None
-            }
-            existing_ep_paths, season_ep_counts, total_db_eps = collect_db_episode_info(anime)
-
-            new_seasons_found = []
-            new_episodes_found = []
-
-            season_btns = page.query_selector_all(".season-btn")
-            website_seasons = []
-            for btn in season_btns:
-                try:
-                    sn = int(btn.get_attribute("data-season"))
-                    if sn not in website_seasons:
-                        website_seasons.append(sn)
-                except Exception:
-                    pass
-
-            if website_seasons:
-                for sn in sorted(website_seasons):
-                    # 1. Naya season check karo
-                    if existing_season_nums and sn not in existing_season_nums:
-                        s_key = f"season::{source_name}::{extract_slug_key(url)}::S{sn}"
-                        if s_key not in notified_keys:
-                            notified_keys.add(s_key)
-                            new_seasons_found.append(f"Season {sn}")
-
-                    # Season button click karke episodes load karo
-                    try:
-                        page.evaluate("""() => {
-                            const ov = document.getElementById('dontfoid');
-                            if (ov) ov.remove();
-                        }""")
-                        btn = page.query_selector(f'.season-btn[data-season="{sn}"]')
-                        if btn:
-                            btn.click()
-                            page.wait_for_timeout(1100)
-                    except Exception:
-                        pass
-
-                    soup = BeautifulSoup(page.content(), "html.parser")
-                    live_eps = parse_episodes_list(soup, base_url)
-                    if not live_eps:
-                        continue
-
-                    # Agar database mein is season ke poore episodes pehle se hain toh false alert roko
-                    db_count = season_ep_counts.get(sn)
-                    if db_count is not None and len(live_eps) <= db_count:
-                        continue
-
-                    # Unmatched episodes nikalo
-                    unmatched = [
-                        ep for ep in live_eps
-                        if extract_url_path(ep["url"]) not in existing_ep_paths
-                    ]
-
-                    # Agar domain/slug format badalne se saare unmatched dikh rahe hon, toh sirf extra count wale lo
-                    if db_count is not None and len(unmatched) == len(live_eps) and db_count > 0:
-                        unmatched = live_eps[db_count:]
-
-                    for ep in unmatched:
-                        ep_path = extract_url_path(ep["url"])
-                        ep_key = f"ep::{ep_path}"
-                        if ep_key not in notified_keys:
-                            notified_keys.add(ep_key)
-                            new_episodes_found.append(f"S{sn} - {ep['title']}")
-            else:
-                soup = BeautifulSoup(page.content(), "html.parser")
-                live_eps = parse_episodes_list(soup, base_url)
-                if live_eps and (total_db_eps == 0 or len(live_eps) > total_db_eps):
-                    unmatched = [
-                        ep for ep in live_eps
-                        if extract_url_path(ep["url"]) not in existing_ep_paths
-                    ]
-                    if total_db_eps > 0 and len(unmatched) == len(live_eps):
-                        unmatched = live_eps[total_db_eps:]
-
-                    for ep in unmatched:
-                        ep_path = extract_url_path(ep["url"])
-                        ep_key = f"ep::{ep_path}"
-                        if ep_key not in notified_keys:
-                            notified_keys.add(ep_key)
-                            new_episodes_found.append(ep["title"])
-
-            # Ek anime ka sirf 1 clean summary message banao
-            if new_seasons_found or new_episodes_found:
-                lines = [
-                    f"⚡ <b>Naya Update aaya hai!</b>\n",
-                    f"• <b>Source:</b> {source_name}",
-                    f"• <b>Anime:</b> {title}"
-                ]
-                if new_seasons_found:
-                    lines.append(f"• <b>Naya Season:</b> {', '.join(new_seasons_found)}")
-                if new_episodes_found:
-                    ep_preview = ", ".join(new_episodes_found[:10])
-                    if len(new_episodes_found) > 10:
-                        ep_preview += f" (+{len(new_episodes_found) - 10} aur)"
-                    lines.append(f"• <b>Naye Episodes ({len(new_episodes_found)}):</b> {ep_preview}")
-                lines.append(f"• <b>Link:</b> {url}")
-
-                alerts_out.append("\n".join(lines))
-                print(f"   Update mila: {title} ({len(new_episodes_found)} naye ep)")
-
-        except Exception as e:
-            print(f"   [{idx+1}/{total}] Skip ({title}): {e}")
-
-        if (idx + 1) % 10 == 0:
-            print(f"   Progress [{source_name}]: {idx+1}/{total} series check ho gayin...")
-            gc.collect()
+        res = requests.post(api_url, data=payload, timeout=25)
+        data = res.json()
+        if data.get("ok"):
+            return True
+        print(f"Telegram error: {data.get('description')}")
+        return False
+    except Exception as e:
+        print(f"Telegram request failed: {e}")
+        return False
 
 
 def main():
     print("=" * 65)
-    print("ANIMENEST SMART RELEASE MONITOR (NO FALSE DUPLICATES)")
+    print(f"ANIMENEST 100% FULL WEBSITE SCANNER ({SITE_URL})")
     print("=" * 65)
 
-    db_data = load_json(DB_FILE, {"anime_list": []})
-    anime_list = db_data.get("anime_list", [])
+    session = create_http_session()
+    home = check_homepage_and_links(session)
+    sitemap_ok, all_urls = collect_all_website_urls(session, home["internal_links"])
+    scan_stats = check_entire_website(session, all_urls)
+    db_anime, db_seasons, db_eps = load_db_stats()
+    now_ist = get_ist_time_str()
 
-    state_data = load_json(STATE_FILE, {"notified": []})
-    notified_keys = set(state_data.get("notified", []))
+    if home["ok"]:
+        status_line = f"🟢 <b>लाइव और चालू (HTTP {home['status']})</b>"
+        speed_line = f"⚡ <b>होमपेज लोड स्पीड:</b> {home['time']} सेकंड"
+    else:
+        status_line = f"🔴 <b>डाउन / एरर ({html.escape(home['error'])})</b>"
+        speed_line = f"⏱ <b>रिस्पॉन्स टाइम:</b> {home['time']} सेकंड"
 
-    existing_title_keys = set()
-    existing_slug_keys = set()
-    existing_paths = set()
+    broken_list = scan_stats["broken"]
 
-    for a in anime_list:
-        for v in normalize_title_variants(a.get("title", "")):
-            existing_title_keys.add(v)
-        u = a.get("url", "").strip()
-        if u:
-            p = extract_url_path(u)
-            if p:
-                existing_paths.add(p)
-            s = extract_slug_key(u)
-            if s:
-                existing_slug_keys.add(s)
+    lines = [
+        f"🌐 <b>AnimeNest १००% फुल वेबसाइट रिपोर्ट (हर १ घंटा)</b>",
+        f"🕒 <i>{now_ist}</i>\n",
+        f"• <b>वेबसाइट:</b> {SITE_URL}",
+        f"• <b>स्टेटस:</b> {status_line}",
+        f"• {speed_line}",
+    ]
 
-    animesalt_base = detect_animesalt_base(anime_list)
+    if home["ok"] and home["top_titles"]:
+        safe_titles = ", ".join(html.escape(t) for t in home["top_titles"][:4])
+        lines.append(f"• <b>होमपेज टॉप टाइटल्स:</b> {safe_titles}")
 
-    all_ts = list(reversed([a for a in anime_list if "toonstream" in a.get("url", "").lower()]))
-    all_as = list(reversed([a for a in anime_list if a.get("url", "").startswith("http") and "toonstream" not in a.get("url", "").lower()]))
+    lines.append("\n📊 <b>पूरी वेबसाइट स्कैन रिपोर्ट (१००% पेजों की जाँच):</b>")
+    lines.append(f"• <b>कुल पेज चेक हुए:</b> {scan_stats['total']} पेज (पूरा स्कैन {scan_stats['duration']} सेकंड में)")
+    lines.append(f"• ✅ <b>सही चल रहे पेज (200 OK):</b> {scan_stats['ok_count']} पेज")
+    lines.append(f"• ❌ <b>एरर वाले खराब पेज:</b> {len(broken_list)} पेज")
+    lines.append(f"• <b>एनीमे / कैटेगरी पेज:</b> {scan_stats['anime_pages']}")
+    lines.append(f"• <b>एपिसोड / वॉच पेज:</b> {scan_stats['episode_pages']}")
+    lines.append(f"• <b>साइटमैप स्टेटस:</b> {'✅ लोड हुई' if sitemap_ok else '⚠️ लोड नहीं हुई'}")
 
-    half = TOTAL_DAILY_ANIME_LIMIT // 2
-    toonstream_series = all_ts[:half]
-    animesalt_series = all_as[:half]
+    lines.append("\n🗄️ <b>GitHub डेटाबेस (storage.json) डेटा:</b>")
+    lines.append(f"• <b>कुल एनीमे:</b> {db_anime} | <b>सीज़न:</b> {db_seasons} | <b>एपिसोड:</b> {db_eps}")
 
-    if len(toonstream_series) < half:
-        animesalt_series = all_as[:half + (half - len(toonstream_series))]
-    elif len(animesalt_series) < half:
-        toonstream_series = all_ts[:half + (half - len(animesalt_series))]
+    if not broken_list:
+        lines.append("\n🎉 <b>निष्कर्ष:</b> पूरी वेबसाइट के १००% सभी पेज बिना किसी एरर के सही काम कर रहे हैं!")
+    else:
+        lines.append(f"\n⚠️ <b>चेतावनी:</b> नीचे दिए गए {len(broken_list)} पेजों में एरर मिला है:")
+        for bad_url, err_code in broken_list[:15]:
+            lines.append(f"• {html.escape(bad_url)} — <b>{html.escape(str(err_code))}</b>")
+        if len(broken_list) > 15:
+            lines.append(f"<i>...और {len(broken_list) - 15} अन्य खराब पेज अगले मैसेज में भेजे जा रहे हैं।</i>")
 
-    print(f"Database mein kul {len(anime_list)} anime load hue.")
-    print(f"Aaj check hone wale anime: {len(toonstream_series) + len(animesalt_series)}")
+    main_report = "\n".join(lines)
+    print("\n" + main_report)
+    send_telegram_message(main_report)
 
-    total_sent = 0
-
-    try:
-        with sync_playwright() as p:
-            browser = p.chromium.launch(
-                headless=True,
-                args=["--disable-ipv6", "--no-sandbox", "--disable-dev-shm-usage"]
-            )
-            context = browser.new_context(
-                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
-            )
-
-            def block_heavy_assets(route):
-                if route.request.resource_type in ["image", "stylesheet", "font", "media"]:
-                    route.abort()
-                else:
-                    route.continue_()
-
-            context.route("**/*", block_heavy_assets)
-            page = context.new_page()
-            page.set_default_timeout(25000)
-
-            # 1. ToonStream
-            ts_alerts = []
-            toonstream_catalog_urls = [
-                f"{TOONSTREAM_BASE}/home",
-                TOONSTREAM_BASE,
-                f"{TOONSTREAM_BASE}/series/",
-                f"{TOONSTREAM_BASE}/series/page/2/",
-                f"{TOONSTREAM_BASE}/movies/",
-            ]
-            check_catalog_pages(
-                page, "ToonStream", toonstream_catalog_urls,
-                existing_title_keys, existing_slug_keys, existing_paths, notified_keys, ts_alerts
-            )
-            check_series_list_updates(page, "ToonStream", toonstream_series, notified_keys, ts_alerts)
-            total_sent += send_source_alerts(ts_alerts, "ToonStream")
-
-            # 2. AnimeSalt
-            if animesalt_base:
-                as_alerts = []
-                animesalt_catalog_urls = [
-                    animesalt_base,
-                    f"{animesalt_base}/series/",
-                    f"{animesalt_base}/series/page/2/",
-                    f"{animesalt_base}/movies/",
-                ]
-                check_catalog_pages(
-                    page, "AnimeSalt", animesalt_catalog_urls,
-                    existing_title_keys, existing_slug_keys, existing_paths, notified_keys, as_alerts
-                )
-                check_series_list_updates(page, "AnimeSalt", animesalt_series, notified_keys, as_alerts)
-                total_sent += send_source_alerts(as_alerts, "AnimeSalt")
-
-            browser.close()
-    except Exception as e:
-        print(f"Browser run note: {e}")
-
-    if total_sent == 0:
-        print("\nAaj koi naya update nahi mila.")
-        send_telegram_alert(
-            f"✅ <b>Daily Cheking Poori Hui</b>\n\n"
-            f"• <b>ToonStream check hue:</b> {len(toonstream_series)} anime\n"
-            f"• <b>AnimeSalt check hue:</b> {len(animesalt_series)} anime\n"
-            f"• <b>Naya Update:</b> Aaj koi naya anime ya episode nahi mila."
-        )
-
-    save_json(STATE_FILE, {"notified": list(notified_keys)[-5000:]})
-    print("notified_releases.json save ho gayi.")
+    # अगर १५ से ज़्यादा खराब पेज हैं, तो बाकी की पूरी लिस्ट भी भेज दो
+    if len(broken_list) > 15:
+        extra_lines = ["📋 <b>बाकी खराब पेजों की पूरी लिस्ट:</b>\n"]
+        for bad_url, err_code in broken_list[15:]:
+            line = f"• {html.escape(bad_url)} — <b>{html.escape(str(err_code))}</b>"
+            if sum(len(x) + 1 for x in extra_lines) + len(line) > 3700:
+                send_telegram_message("\n".join(extra_lines))
+                time.sleep(1.2)
+                extra_lines = [line]
+            else:
+                extra_lines.append(line)
+        if extra_lines:
+            send_telegram_message("\n".join(extra_lines))
 
 
 if __name__ == "__main__":
