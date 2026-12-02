@@ -2,11 +2,13 @@ name: AnimeNest Hourly Full Website Monitor
 
 on:
   schedule:
-    # 🛠️ हर घंटे के 23वें मिनट पर चलेगा (भीड़ से बचने के लिए)
+    # 🛠️ हर घंटे के 23वें मिनट पर चलेगा
     - cron: '23 * * * *'
-  workflow_dispatch: # मैन्युअल रूप से रन करने के लिए
+  workflow_dispatch: # मैन्युअल रन के लिए
+  push:              # 🛠️ यह नया ट्रिगर है (सबसे ज़रूरी)
+    branches:
+      - main
 
-# 🛡️ Permissions जोड़ना ज़रूरी है, वरना कभी-कभी एक्शन फेल हो जाता है
 permissions:
   contents: read
 
@@ -34,5 +36,4 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          # 🛠️ यहाँ अपनी स्क्रिप्ट का सही पाथ डालो
           python scraper/release_monitor.py
