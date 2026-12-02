@@ -5,6 +5,7 @@ import re
 import json
 import requests
 import math
+import urllib.parse  # 🛠️ URL encoding/decoding ke liye naya import
 from datetime import datetime
 from config import Config
 from flask_limiter import Limiter
@@ -137,7 +138,6 @@ def create_app(config_class=Config):
         if _CACHED_SITEMAP is None:
             try:
                 all_anime = get_all_anime()
-                # 🛠️ Hardcoded to new domain
                 base_url = 'https://animenest.co.in'
                 xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 
@@ -150,7 +150,9 @@ def create_app(config_class=Config):
                     anime_id = anime.get('id')
                     if not anime_id:
                         continue
-                    xml += f'  <url>\n    <loc>{base_url}/watch/{anime_id}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n'
+                    # 🛠️ FIX: URL Encode the ID properly for sitemap
+                    safe_id = urllib.parse.quote(str(anime_id))
+                    xml += f'  <url>\n    <loc>{base_url}/watch/{safe_id}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n'
                 xml += '</urlset>'
                 
                 _CACHED_SITEMAP = xml
@@ -415,6 +417,11 @@ def create_app(config_class=Config):
         _, _, popular_full, _, _, _ = get_filtered_anime()
         return render_template('index.html', anime_list=popular_full, page_title="Popular Anime")
 
+    # 🛠️ FIX 1: Redirect bare /az to /categories
+    @app.route('/az')
+    def az_redirect():
+        return redirect('/categories')
+
     @app.route('/az/<letter>')
     def az_page(letter):
         letter = letter.upper()
@@ -480,12 +487,21 @@ def create_app(config_class=Config):
     def dmca_page():
         return render_template('dmca.html', page_title='DMCA / Disclaimer')
 
-    @app.route('/watch/<anime_id>')
-    @app.route('/watch/<anime_id>/<int:season_number>')
-    @app.route('/watch/<anime_id>/<int:season_number>/<ep_number>')
+    # 🛠️ FIX 2 & 3: Use <path:anime_id> to handle special characters like '½' and slashes
+    @app.route('/watch/<path:anime_id>')
+    @app.route('/watch/<path:anime_id>/<int:season_number>')
+    @app.route('/watch/<path:anime_id>/<int:season_number>/<path:ep_number>')
     def watch(anime_id, season_number=1, ep_number=None):
-        anime = get_anime_by_id(anime_id)
+        # Decode URL-encoded strings (e.g., %c2%bd back to ½)
+        decoded_anime_id = urllib.parse.unquote(anime_id)
+        
+        # Try finding with decoded ID first, then fallback to raw
+        anime = get_anime_by_id(decoded_anime_id)
+        if not anime and decoded_anime_id != anime_id:
+            anime = get_anime_by_id(anime_id)
+            
         if not anime: abort(404)
+        
         if 'rating' not in anime or anime['rating'] == '8.0' or not anime['rating']:
             anime['rating'] = generate_smart_rating(anime.get('title', ''))
 
