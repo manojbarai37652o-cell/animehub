@@ -29,7 +29,7 @@ ADMIN_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
 SITE_URL = "https://animenest.co.in"
 SITE_DOMAIN = urlparse(SITE_URL).netloc.lower()
-MAX_WORKERS = 3  # Render सर्वर पर लोड और झूठे 429 एरर से बचने के लिए सुरक्षित स्पीड
+MAX_WORKERS = 1  # Render सर्वर पर HTTP 429 रेट-लिमिट से बचने के लिए सुरक्षित सिंगल-थ्रेड स्पीड
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
@@ -189,20 +189,20 @@ def collect_all_website_urls(session, homepage_links):
 
 def check_single_url(session, url):
     """एक पेज का लाइव स्टेटस चेक करता है (429 या सर्वर व्यस्त होने पर स्मार्ट री-ट्राई के साथ)"""
-    for attempt in range(3):
+    for attempt in range(4):
         try:
-            time.sleep(0.15)
+            time.sleep(0.45)
             with session.get(url, timeout=25, allow_redirects=True, stream=True) as r:
                 code = r.status_code
                 if code == 200:
                     return url, True, "200"
-                if code in (429, 502, 503, 504) and attempt < 2:
-                    time.sleep(2.5 * (attempt + 1))
+                if code in (429, 502, 503, 504) and attempt < 3:
+                    time.sleep(4 * (attempt + 1))
                     continue
                 return url, False, f"HTTP {code}"
         except Exception:
-            if attempt < 2:
-                time.sleep(2.5 * (attempt + 1))
+            if attempt < 3:
+                time.sleep(4 * (attempt + 1))
                 continue
             return url, False, "Timeout"
 
@@ -345,12 +345,10 @@ def main():
         if len(broken_list) > 5:
             lines.append(f"<i>📎 सभी {len(broken_list)} खराब लिंक्स की पूरी लिस्ट नीचे फाइल में भेजी गई है।</i>")
 
-    # चैट में सिर्फ़ १ साफ़ मैसेज भेजो
     main_report = "\n".join(lines)
     print("\n" + main_report)
     send_telegram_message(main_report)
 
-    # ५ से ज़्यादा खराब लिंक होने पर चैट भरने की बजाय एक छोटी .txt फाइल भेजो
     if len(broken_list) > 5:
         report_file = os.path.join(ROOT_DIR, "broken_links.txt")
         try:
