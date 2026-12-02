@@ -14,7 +14,7 @@ from bs4 import BeautifulSoup
 ROOT_DIR = os.getcwd()
 DB_FILE = os.path.join(ROOT_DIR, "database", "storage.json")
 
-# लोकल पीसी पर टेस्ट करने के लिए .env लोड करो
+# লোকাল পিসিতে টেস্ট করার জন্য .env লোড করা হচ্ছে
 env_path = os.path.join(ROOT_DIR, ".env")
 if os.path.exists(env_path):
     with open(env_path, "r", encoding="utf-8") as f:
@@ -29,7 +29,7 @@ ADMIN_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
 SITE_URL = "https://animenest.co.in"
 SITE_DOMAIN = urlparse(SITE_URL).netloc.lower()
-MAX_WORKERS = 1  # Render सर्वर पर HTTP 429 रेट-लिमिट से बचने के लिए सुरक्षित सिंगल-थ्रेड स्पीड
+MAX_WORKERS = 1  # Render সার্ভারে HTTP 429 রেট-লিমিট এড়াতে নিরাপদ সিঙ্গেল-থ্রেড স্পিড
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
@@ -69,7 +69,7 @@ def normalize_internal_url(href, base_url=SITE_URL):
 
 
 def load_db_stats():
-    """database/storage.json से कुल एनीमे, सीज़न और एपिसोड्स गिनता है"""
+    """database/storage.json থেকে মোট অ্যানিমে, সিজন এবং এপিসোড গণনা করে"""
     if not os.path.exists(DB_FILE):
         return 0, 0, 0
     try:
@@ -97,7 +97,7 @@ def load_db_stats():
 
 
 def check_homepage_and_links(session):
-    """होमपेज की स्पीड, स्टेटस और होमपेज पर मौजूद सभी अंदरूनी लिंक्स निकालता है"""
+    """হোমপেজের স্পিড, স্ট্যাটাস এবং হোমপেজে থাকা সব ইন্টারনাল লিংক সংগ্রহ করে"""
     for attempt in range(3):
         start = time.time()
         try:
@@ -148,7 +148,7 @@ def check_homepage_and_links(session):
 
 
 def collect_all_website_urls(session, homepage_links):
-    """sitemap.xml और अंदरूनी लिंक्स से वेबसाइट के १००% URL इकट्ठा करता है"""
+    """sitemap.xml এবং ইন্টারনাল লিংক থেকে ওয়েবসাইটের ১০০% URL সংগ্রহ করে"""
     all_urls = set()
     all_urls.add(f"https://{SITE_DOMAIN}/")
     all_urls.update(homepage_links)
@@ -182,13 +182,13 @@ def collect_all_website_urls(session, homepage_links):
                     if norm:
                         all_urls.add(norm)
     except Exception as e:
-        print(f"Sitemap लोड नोट: {e}")
+        print(f"Sitemap লোড নোট: {e}")
 
     return sitemap_ok, sorted(all_urls)
 
 
 def check_single_url(session, url):
-    """एक पेज का लाइव स्टेटस चेक करता है (429 या सर्वर व्यस्त होने पर स्मार्ट री-ट्राई के साथ)"""
+    """একটি পেজের লাইভ স্ট্যাটাস চেক করে (429 বা সার্ভার ব্যস্ত থাকলে স্মার্ট রিট্রাই সহ)"""
     for attempt in range(4):
         try:
             time.sleep(0.45)
@@ -208,9 +208,9 @@ def check_single_url(session, url):
 
 
 def check_entire_website(session, all_urls):
-    """वेबसाइट के १००% सभी पेजों को सुरक्षित गति से चेक करता है"""
+    """ওয়েবসাইটের ১০০% সব পেজ নিরাপদ গতিতে চেক করে"""
     total = len(all_urls)
-    print(f"\nपूरी वेबसाइट के सभी {total} पेजों की चेकिंग शुरू हो रही है...")
+    print(f"\nপুরো ওয়েবসাইটের সব {total}টি পেজ চেক করা শুরু হচ্ছে...")
     start_time = time.time()
 
     ok_count = 0
@@ -237,7 +237,7 @@ def check_entire_website(session, all_urls):
                 broken_pages.append((url, status_info))
 
             if done % 250 == 0 or done == total:
-                print(f"   प्रोग्रेस: {done}/{total} पेज चेक हुए (सही: {ok_count}, एरर: {len(broken_pages)})")
+                print(f"   প্রোগ্রেস: {done}/{total} পেজ চেক হয়েছে (সঠিক: {ok_count}, এরর: {len(broken_pages)})")
 
     duration = round(time.time() - start_time, 1)
     return {
@@ -252,7 +252,7 @@ def check_entire_website(session, all_urls):
 
 def send_telegram_message(text):
     if not BOT_TOKEN or not ADMIN_CHAT_ID:
-        print("TELEGRAM_BOT_TOKEN या TELEGRAM_CHAT_ID सेट नहीं है!")
+        print("TELEGRAM_BOT_TOKEN বা TELEGRAM_CHAT_ID সেট করা নেই!")
         print(text)
         return False
 
@@ -303,47 +303,52 @@ def main():
     now_ist = get_ist_time_str()
 
     if home["ok"]:
-        status_line = f"🟢 <b>लाइव और चालू (HTTP {home['status']})</b>"
-        speed_line = f"⚡ <b>होमपेज स्पीड:</b> {home['time']} सेकंड"
+        status_line = f"🟢 <b>লাইভ এবং চালু (HTTP {home['status']})</b>"
+        speed_line = f"⚡ <b>হোমপেজ স্পিড:</b> {home['time']} সেকেন্ড"
     else:
-        status_line = f"🔴 <b>डाउन / एरर ({html.escape(home['error'])})</b>"
-        speed_line = f"⏱ <b>रिस्पॉन्स टाइम:</b> {home['time']} सेकंड"
+        status_line = f"🔴 <b>ডাউন / এরর ({html.escape(home['error'])})</b>"
+        speed_line = f"⏱ <b>রেসপন্স টাইম:</b> {home['time']} সেকেন্ড"
 
     broken_list = scan_stats["broken"]
 
     lines = [
-        f"🌐 <b>AnimeNest वेबसाइट रिपोर्ट (हर १ घंटा)</b>",
+        f"🌐 <b>AnimeNest ওয়েবসাইট রিপোর্ট (প্রতি ১ ঘণ্টা)</b>",
         f"🕒 <i>{now_ist}</i>\n",
-        f"• <b>वेबसाइट:</b> {SITE_URL}",
-        f"• <b>स्टेटस:</b> {status_line}",
+        f"• <b>ওয়েবসাইট:</b> {SITE_URL}",
+        f"• <b>স্ট্যাটাস:</b> {status_line}",
         f"• {speed_line}",
     ]
 
     if home["ok"] and home["top_titles"]:
         safe_titles = ", ".join(html.escape(t) for t in home["top_titles"][:3])
-        lines.append(f"• <b>टॉप लाइव टाइटल्स:</b> {safe_titles}")
+        lines.append(f"• <b>টপ লাইভ টাইটেলস:</b> {safe_titles}")
 
-    lines.append("\n📊 <b>१००% फुल वेबसाइट स्कैन:</b>")
-    lines.append(f"• <b>कुल पेज चेक हुए:</b> {scan_stats['total']} ({scan_stats['duration']} सेकंड में)")
-    lines.append(f"• ✅ <b>सही चल रहे पेज:</b> {scan_stats['ok_count']} पेज")
-    lines.append(f"• ❌ <b>एरर वाले पेज:</b> {len(broken_list)} पेज")
-    lines.append(f"• <b>एनीमे पेज:</b> {scan_stats['anime_pages']} | <b>एपिसोड पेज:</b> {scan_stats['episode_pages']}")
-    lines.append(f"• <b>साइटमैप:</b> {'✅ सक्रिय' if sitemap_ok else '⚠️ त्रुटि'}")
-
-    lines.append("\n🗄️ <b>GitHub डेटाबेस:</b>")
-    lines.append(f"• <b>एनीमे:</b> {db_anime} | <b>सीज़न:</b> {db_seasons} | <b>एपिसोड:</b> {db_eps}")
+    lines.append("\n📊 <b>১০০% ফুল ওয়েবসাইট স্ক্যান:</b>")
+    lines.append(f"• <b>মোট পেজ চেক হয়েছে:</b> {scan_stats['total']}টি ({scan_stats['duration']} সেকেন্ডে)")
+    lines.append(f"• ✅ <b>সঠিক চলছে:</b> {scan_stats['ok_count']}টি পেজ")
 
     if not broken_list:
-        lines.append("\n🎉 <b>निष्कर्ष:</b> पूरी वेबसाइट के १००% सभी पेज बिना किसी एरर के सही काम कर रहे हैं!")
+        lines.append("• ❌ <b>এরর পাওয়া গেছে:</b> ০টি পেজ (0% এরর)")
+    else:
+        lines.append(f"• ❌ <b>এরর পাওয়া গেছে:</b> {len(broken_list)}টি পেজ")
+
+    lines.append(f"• <b>অ্যানিমে পেজ:</b> {scan_stats['anime_pages']} | <b>এপিসোড পেজ:</b> {scan_stats['episode_pages']}")
+    lines.append(f"• <b>সাইটম্যাপ:</b> {'✅ সক্রিয়' if sitemap_ok else '⚠️ সমস্যা আছে'}")
+
+    lines.append("\n🗄️ <b>GitHub ডেটাবেস:</b>")
+    lines.append(f"• <b>অ্যানিমে:</b> {db_anime} | <b>সিজন:</b> {db_seasons} | <b>এপিসোড:</b> {db_eps}")
+
+    if not broken_list:
+        lines.append("\n🎉 <b>ফলাফল:</b> পুরো ওয়েবসাইটের ১০০% সব পেজ কোনো এরর ছাড়াই (0% এরর) একদম ঠিকঠাক চলছে!")
     else:
         err_counts = Counter(code for _, code in broken_list)
         summary_err = ", ".join(f"{k}: {v}" for k, v in err_counts.items())
-        lines.append(f"\n⚠️ <b>एरर विवरण:</b> {html.escape(summary_err)}")
-        lines.append("<b>सैंपल खराब लिंक्स (सिर्फ़ ५):</b>")
+        lines.append(f"\n⚠️ <b>এররের বিবরণ:</b> {html.escape(summary_err)}")
+        lines.append("<b>স্যাম্পল খারাপ লিংক (মাত্র ৫টি):</b>")
         for bad_url, err_code in broken_list[:5]:
             lines.append(f"• {html.escape(bad_url)} ({html.escape(str(err_code))})")
         if len(broken_list) > 5:
-            lines.append(f"<i>📎 सभी {len(broken_list)} खराब लिंक्स की पूरी लिस्ट नीचे फाइल में भेजी गई है।</i>")
+            lines.append(f"<i>📎 সব {len(broken_list)}টি খারাপ লিংকের পুরো তালিকা নিচের ফাইলে পাঠানো হয়েছে।</i>")
 
     main_report = "\n".join(lines)
     print("\n" + main_report)
@@ -358,7 +363,7 @@ def main():
                 f.write("=" * 60 + "\n\n")
                 for bad_url, err_code in broken_list:
                     f.write(f"[{err_code}] {bad_url}\n")
-            send_telegram_document(report_file, caption=f"📋 कुल {len(broken_list)} खराब पेजों की पूरी लिस्ट")
+            send_telegram_document(report_file, caption=f"📋 মোট {len(broken_list)}টি খারাপ পেজের পুরো তালিকা")
         finally:
             if os.path.exists(report_file):
                 os.remove(report_file)
