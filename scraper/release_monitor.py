@@ -69,7 +69,7 @@ def normalize_internal_url(href, base_url=SITE_URL):
 
 
 def load_db_stats():
-    """database/storage.json থেকে মোট অ্যানিমে, সিজন এবং এপিসোড গণনা করে"""
+    """database/storage.json থেকে মোট অ্যানিমে, সিজন এবং এপিসোড গণনা করে (Double counting bug fixed)"""
     if not os.path.exists(DB_FILE):
         return 0, 0, 0
     try:
@@ -81,15 +81,19 @@ def load_db_stats():
         total_eps = 0
 
         for a in anime_list:
-            eps = a.get("episodes", [])
-            if isinstance(eps, list):
-                total_eps += len(eps)
             seasons = a.get("seasons", [])
-            if isinstance(seasons, list):
+            
+            # 🛠️ FIX: Agar seasons hain toh unhe gino, warna top-level episodes gino
+            if isinstance(seasons, list) and len(seasons) > 0:
                 total_seasons += len(seasons)
                 for s in seasons:
                     if isinstance(s, dict) and isinstance(s.get("episodes"), list):
                         total_eps += len(s["episodes"])
+            else:
+                eps = a.get("episodes", [])
+                if isinstance(eps, list) and len(eps) > 0:
+                    total_eps += len(eps)
+                    total_seasons += 1 # Count as 1 season if flat episodes exist
 
         return total_anime, total_seasons, total_eps
     except Exception:
