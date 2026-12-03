@@ -373,6 +373,11 @@ def create_app(config_class=Config):
             random.shuffle(recommended)
         return jsonify(recommended[:12])
 
+    # 🛠️ NAYA FIX: /home se 301 Permanent Redirect to '/' (Google 404 Fix)
+    @app.route('/home')
+    def home_redirect():
+        return redirect('/', code=301)
+
     @app.route('/')
     def home():
         all_anime, trending_full, popular_full, movies_full, series_full, cartoons_full = get_filtered_anime()
