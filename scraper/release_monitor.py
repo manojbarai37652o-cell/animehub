@@ -168,7 +168,6 @@ def collect_all_website_urls(session, homepage_links):
 
 
 def check_single_url_smart(session, url):
-    """🛠️ SMART CHECK: HTTP status + SEO tags + Video Player check"""
     for attempt in range(4):
         try:
             time.sleep(0.45)
@@ -176,10 +175,8 @@ def check_single_url_smart(session, url):
                 code = r.status_code
                 if code == 200:
                     issues = []
-                    # HTML ko parse karo check karne ke liye
                     soup = BeautifulSoup(r.text, "html.parser")
                     
-                    # 1. Check Title & Meta Description (Only for main pages, not episodes)
                     if "/watch/" in url:
                         title_tag = soup.find("title")
                         if not title_tag or len(title_tag.text.strip()) < 5:
@@ -189,11 +186,14 @@ def check_single_url_smart(session, url):
                         if not meta_desc or len(meta_desc.get("content", "").strip()) < 10:
                             issues.append("Missing Meta Desc")
                             
-                        # 2. Check Video Player (iframe ya video tag)
-                        if not soup.find("iframe") and not soup.find("video"):
+                        # 🛠️ SMART FIX: Check for video player wrapper or specific server text
+                        # Pehle iframe/video dhoondhte the, ab wrapper aur server text bhi check karenge
+                        has_video_container = soup.find(id="videoSectionWrapper") or soup.find(id="videoPlayer") or soup.find(class_="video-player")
+                        has_server_text = soup.find(string=re.compile(r'Server|Watch Now|Download', re.IGNORECASE))
+                        
+                        if not soup.find("iframe") and not soup.find("video") and not has_video_container and not has_server_text:
                             issues.append("No Video Player")
-                            
-                        # 3. Check H1 Tag
+
                         if not soup.find("h1"):
                             issues.append("Missing H1")
 
