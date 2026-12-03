@@ -29,7 +29,7 @@ ADMIN_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
 SITE_URL = "https://animenest.co.in"
 SITE_DOMAIN = urlparse(SITE_URL).netloc.lower()
-MAX_WORKERS = 1  # Render সার্ভারে HTTP 429 রেট-লিমিট এড়াতে নিরাপদ সিঙ্গেল-থ্রেড স্পিড
+MAX_WORKERS = 1 
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
@@ -69,7 +69,6 @@ def normalize_internal_url(href, base_url=SITE_URL):
 
 
 def load_db_stats():
-    """database/storage.json থেকে মোট অ্যানিমে, সিজন এবং এপিসোড গণনা করে (Double counting bug fixed)"""
     if not os.path.exists(DB_FILE):
         return 0, 0, 0
     try:
@@ -82,8 +81,6 @@ def load_db_stats():
 
         for a in anime_list:
             seasons = a.get("seasons", [])
-            
-            # 🛠️ FIX: Agar seasons hain toh unhe gino, warna top-level episodes gino
             if isinstance(seasons, list) and len(seasons) > 0:
                 total_seasons += len(seasons)
                 for s in seasons:
@@ -93,15 +90,13 @@ def load_db_stats():
                 eps = a.get("episodes", [])
                 if isinstance(eps, list) and len(eps) > 0:
                     total_eps += len(eps)
-                    total_seasons += 1 # Count as 1 season if flat episodes exist
-
+                    total_seasons += 1 
         return total_anime, total_seasons, total_eps
     except Exception:
         return 0, 0, 0
 
 
 def check_homepage_and_links(session):
-    """হোমপেজের স্পিড, স্ট্যাটাস এবং হোমপেজে থাকা সব ইন্টারনাল লিংক সংগ্রহ করে"""
     for attempt in range(3):
         start = time.time()
         try:
@@ -122,37 +117,18 @@ def check_homepage_and_links(session):
                                 visible_titles.append(t)
 
                 return {
-                    "ok": True,
-                    "status": res.status_code,
-                    "time": elapsed,
-                    "internal_links": internal_links,
-                    "top_titles": visible_titles[:4],
-                    "error": ""
+                    "ok": True, "status": res.status_code, "time": elapsed,
+                    "internal_links": internal_links, "top_titles": visible_titles[:4], "error": ""
                 }
             elif attempt == 2:
-                return {
-                    "ok": False,
-                    "status": res.status_code,
-                    "time": elapsed,
-                    "internal_links": set(),
-                    "top_titles": [],
-                    "error": f"HTTP {res.status_code}"
-                }
+                return {"ok": False, "status": res.status_code, "time": elapsed, "internal_links": set(), "top_titles": [], "error": f"HTTP {res.status_code}"}
         except Exception as e:
             if attempt == 2:
-                return {
-                    "ok": False,
-                    "status": 0,
-                    "time": round(time.time() - start, 2),
-                    "internal_links": set(),
-                    "top_titles": [],
-                    "error": str(e)[:120]
-                }
+                return {"ok": False, "status": 0, "time": round(time.time() - start, 2), "internal_links": set(), "top_titles": [], "error": str(e)[:120]}
         time.sleep(3)
 
 
 def collect_all_website_urls(session, homepage_links):
-    """sitemap.xml এবং ইন্টারনাল লিংক থেকে ওয়েবসাইটের ১০০% URL সংগ্রহ করে"""
     all_urls = set()
     all_urls.add(f"https://{SITE_DOMAIN}/")
     all_urls.update(homepage_links)
@@ -185,21 +161,46 @@ def collect_all_website_urls(session, homepage_links):
                     norm = normalize_internal_url(u, SITE_URL)
                     if norm:
                         all_urls.add(norm)
-    except Exception as e:
-        print(f"Sitemap লোড নোট: {e}")
+    except Exception:
+        pass
 
     return sitemap_ok, sorted(all_urls)
 
 
-def check_single_url(session, url):
-    """একটি পেজের লাইভ স্ট্যাটাস চেক করে (429 বা সার্ভার ব্যস্ত থাকলে স্মার্ট রিট্রাই সহ)"""
+def check_single_url_smart(session, url):
+    """🛠️ SMART CHECK: HTTP status + SEO tags + Video Player check"""
     for attempt in range(4):
         try:
             time.sleep(0.45)
-            with session.get(url, timeout=25, allow_redirects=True, stream=True) as r:
+            with session.get(url, timeout=25, allow_redirects=True) as r:
                 code = r.status_code
                 if code == 200:
+                    issues = []
+                    # HTML ko parse karo check karne ke liye
+                    soup = BeautifulSoup(r.text, "html.parser")
+                    
+                    # 1. Check Title & Meta Description (Only for main pages, not episodes)
+                    if "/watch/" in url:
+                        title_tag = soup.find("title")
+                        if not title_tag or len(title_tag.text.strip()) < 5:
+                            issues.append("Missing Title")
+                            
+                        meta_desc = soup.find("meta", attrs={"name": "description"})
+                        if not meta_desc or len(meta_desc.get("content", "").strip()) < 10:
+                            issues.append("Missing Meta Desc")
+                            
+                        # 2. Check Video Player (iframe ya video tag)
+                        if not soup.find("iframe") and not soup.find("video"):
+                            issues.append("No Video Player")
+                            
+                        # 3. Check H1 Tag
+                        if not soup.find("h1"):
+                            issues.append("Missing H1")
+
+                    if issues:
+                        return url, False, f"SEO Issues: {', '.join(issues)}"
                     return url, True, "200"
+                    
                 if code in (429, 502, 503, 504) and attempt < 3:
                     time.sleep(4 * (attempt + 1))
                     continue
@@ -212,9 +213,8 @@ def check_single_url(session, url):
 
 
 def check_entire_website(session, all_urls):
-    """ওয়েবসাইটের ১০০% সব পেজ নিরাপদ গতিতে চেক করে"""
     total = len(all_urls)
-    print(f"\nপুরো ওয়েবসাইটের সব {total}টি পেজ চেক করা শুরু হচ্ছে...")
+    print(f"\nপুরো ওয়েবসাইটের সব {total}টি পেজ স্মার্ট-চেক করা শুরু হচ্ছে...")
     start_time = time.time()
 
     ok_count = 0
@@ -230,7 +230,7 @@ def check_entire_website(session, all_urls):
             anime_pages += 1
 
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-        futures = {executor.submit(check_single_url, session, u): u for u in all_urls}
+        futures = {executor.submit(check_single_url_smart, session, u): u for u in all_urls}
         done = 0
         for future in as_completed(futures):
             done += 1
@@ -241,62 +241,41 @@ def check_entire_website(session, all_urls):
                 broken_pages.append((url, status_info))
 
             if done % 250 == 0 or done == total:
-                print(f"   প্রোগ্রেস: {done}/{total} পেজ চেক হয়েছে (সঠিক: {ok_count}, এরর: {len(broken_pages)})")
+                print(f"   প্রোগ্রেস: {done}/{total} পেজ (সঠিক: {ok_count}, এরর: {len(broken_pages)})")
 
     duration = round(time.time() - start_time, 1)
     return {
-        "total": total,
-        "ok_count": ok_count,
-        "broken": sorted(broken_pages),
-        "anime_pages": anime_pages,
-        "episode_pages": episode_pages,
-        "duration": duration
+        "total": total, "ok_count": ok_count, "broken": sorted(broken_pages),
+        "anime_pages": anime_pages, "episode_pages": episode_pages, "duration": duration
     }
 
 
 def send_telegram_message(text):
     if not BOT_TOKEN or not ADMIN_CHAT_ID:
-        print("TELEGRAM_BOT_TOKEN বা TELEGRAM_CHAT_ID সেট করা নেই!")
-        print(text)
         return False
-
     api_url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
-    payload = {
-        "chat_id": ADMIN_CHAT_ID,
-        "text": text[:3900],
-        "parse_mode": "HTML",
-        "disable_web_page_preview": True
-    }
     try:
-        res = requests.post(api_url, data=payload, timeout=25)
+        res = requests.post(api_url, data={"chat_id": ADMIN_CHAT_ID, "text": text[:3900], "parse_mode": "HTML", "disable_web_page_preview": True}, timeout=25)
         return res.json().get("ok", False)
-    except Exception as e:
-        print(f"Telegram request failed: {e}")
+    except Exception:
         return False
 
 
 def send_telegram_document(file_path, caption=""):
     if not BOT_TOKEN or not ADMIN_CHAT_ID or not os.path.exists(file_path):
         return False
-
     api_url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendDocument"
     try:
         with open(file_path, "rb") as f:
-            res = requests.post(
-                api_url,
-                data={"chat_id": ADMIN_CHAT_ID, "caption": caption[:1000], "parse_mode": "HTML"},
-                files={"document": (os.path.basename(file_path), f, "text/plain")},
-                timeout=30
-            )
+            res = requests.post(api_url, data={"chat_id": ADMIN_CHAT_ID, "caption": caption[:1000], "parse_mode": "HTML"}, files={"document": (os.path.basename(file_path), f, "text/plain")}, timeout=30)
         return res.json().get("ok", False)
-    except Exception as e:
-        print(f"Telegram document failed: {e}")
+    except Exception:
         return False
 
 
 def main():
     print("=" * 65)
-    print(f"ANIMENEST CLEAN FULL WEBSITE SCANNER ({SITE_URL})")
+    print(f"ANIMENEST SMART SEO SCANNER ({SITE_URL})")
     print("=" * 65)
 
     session = create_http_session()
@@ -316,7 +295,7 @@ def main():
     broken_list = scan_stats["broken"]
 
     lines = [
-        f"🌐 <b>AnimeNest ওয়েবসাইট রিপোর্ট (প্রতি ১ ঘণ্টা)</b>",
+        f"🌐 <b>AnimeNest স্মার্ট রিপোর্ট (প্রতি ১ ঘণ্টা)</b>",
         f"🕒 <i>{now_ist}</i>\n",
         f"• <b>ওয়েবসাইট:</b> {SITE_URL}",
         f"• <b>স্ট্যাটাস:</b> {status_line}",
@@ -327,14 +306,14 @@ def main():
         safe_titles = ", ".join(html.escape(t) for t in home["top_titles"][:3])
         lines.append(f"• <b>টপ লাইভ টাইটেলস:</b> {safe_titles}")
 
-    lines.append("\n📊 <b>১০০% ফুল ওয়েবসাইট স্ক্যান:</b>")
+    lines.append("\n📊 <b>স্মার্ট SEO ও পেজ স্ক্যান:</b>")
     lines.append(f"• <b>মোট পেজ চেক হয়েছে:</b> {scan_stats['total']}টি ({scan_stats['duration']} সেকেন্ডে)")
     lines.append(f"• ✅ <b>সঠিক চলছে:</b> {scan_stats['ok_count']}টি পেজ")
 
     if not broken_list:
-        lines.append("• ❌ <b>এরর পাওয়া গেছে:</b> ০টি পেজ (0% এরর)")
+        lines.append("• ❌ <b>সমস্যা পাওয়া গেছে:</b> ০টি পেজ (0% এরর)")
     else:
-        lines.append(f"• ❌ <b>এরর পাওয়া গেছে:</b> {len(broken_list)}টি পেজ")
+        lines.append(f"• ❌ <b>সমস্যা পাওয়া গেছে:</b> {len(broken_list)}টি পেজ")
 
     lines.append(f"• <b>অ্যানিমে পেজ:</b> {scan_stats['anime_pages']} | <b>এপিসোড পেজ:</b> {scan_stats['episode_pages']}")
     lines.append(f"• <b>সাইটম্যাপ:</b> {'✅ সক্রিয়' if sitemap_ok else '⚠️ সমস্যা আছে'}")
@@ -343,16 +322,16 @@ def main():
     lines.append(f"• <b>অ্যানিমে:</b> {db_anime} | <b>সিজন:</b> {db_seasons} | <b>এপিসোড:</b> {db_eps}")
 
     if not broken_list:
-        lines.append("\n🎉 <b>ফলাফল:</b> পুরো ওয়েবসাইটের ১০০% সব পেজ কোনো এরর ছাড়াই (0% এরর) একদম ঠিকঠাক চলছে!")
+        lines.append("\n🎉 <b>ফলাফল:</b> সব পেজ একদম ঠিকঠাক এবং SEO-ফ্রেন্ডলি!")
     else:
         err_counts = Counter(code for _, code in broken_list)
         summary_err = ", ".join(f"{k}: {v}" for k, v in err_counts.items())
-        lines.append(f"\n⚠️ <b>এররের বিবরণ:</b> {html.escape(summary_err)}")
+        lines.append(f"\n⚠️ <b>সমস্যার ধরন:</b> {html.escape(summary_err)}")
         lines.append("<b>স্যাম্পল খারাপ লিংক (মাত্র ৫টি):</b>")
         for bad_url, err_code in broken_list[:5]:
             lines.append(f"• {html.escape(bad_url)} ({html.escape(str(err_code))})")
         if len(broken_list) > 5:
-            lines.append(f"<i>📎 সব {len(broken_list)}টি খারাপ লিংকের পুরো তালিকা নিচের ফাইলে পাঠানো হয়েছে।</i>")
+            lines.append(f"<i>📎 সব {len(broken_list)}টি সমস্যার পুরো তালিকা নিচের ফাইলে পাঠানো হয়েছে।</i>")
 
     main_report = "\n".join(lines)
     print("\n" + main_report)
@@ -362,12 +341,10 @@ def main():
         report_file = os.path.join(ROOT_DIR, "broken_links.txt")
         try:
             with open(report_file, "w", encoding="utf-8") as f:
-                f.write(f"AnimeNest Broken Links Report ({now_ist})\n")
-                f.write(f"Total Broken Pages: {len(broken_list)}\n")
-                f.write("=" * 60 + "\n\n")
+                f.write(f"AnimeNest Smart Audit Report ({now_ist})\nTotal Issues: {len(broken_list)}\n" + "="*60 + "\n\n")
                 for bad_url, err_code in broken_list:
                     f.write(f"[{err_code}] {bad_url}\n")
-            send_telegram_document(report_file, caption=f"📋 মোট {len(broken_list)}টি খারাপ পেজের পুরো তালিকা")
+            send_telegram_document(report_file, caption=f"📋 মোট {len(broken_list)}টি সমস্যার পুরো তালিকা")
         finally:
             if os.path.exists(report_file):
                 os.remove(report_file)
