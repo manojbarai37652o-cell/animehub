@@ -1,13 +1,193 @@
 {% extends "base.html" %}
 
 {% block content %}
+<style>
+    .search-page-container {
+        padding: 15px;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-bottom: 80px; /* Taaki bottom nav ke peeche na chhupe */
+    }
+
+    /* Search Header Bar */
+    .search-header-bar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+    .back-btn {
+        color: #fff;
+        font-size: 20px;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .search-input-wrapper {
+        flex: 1;
+        position: relative;
+        display: flex;
+        align-items: center;
+        background: rgba(20, 20, 25, 0.8);
+        border-radius: 25px;
+        padding: 10px 15px;
+        border: 1px solid rgba(168, 85, 247, 0.3);
+    }
+    .search-input-wrapper input {
+        width: 100%;
+        background: transparent;
+        border: none;
+        color: #fff;
+        outline: none;
+        font-size: 15px;
+        padding-left: 30px;
+    }
+    .search-input-wrapper .search-icon {
+        position: absolute;
+        left: 12px;
+        color: #a855f7;
+        font-size: 16px;
+    }
+    .search-input-wrapper .clear-icon {
+        position: absolute;
+        right: 12px;
+        color: #888;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    /* Sections */
+    .section-title {
+        font-size: 18px;
+        margin-bottom: 15px;
+        color: #fff;
+        font-weight: 700;
+    }
+
+    /* Top Result Card */
+    .top-result-section {
+        margin-bottom: 30px;
+    }
+    .top-result-card {
+        display: flex;
+        gap: 15px;
+        background: rgba(20, 20, 25, 0.6);
+        border-radius: 15px;
+        padding: 15px;
+        border: 1px solid rgba(168, 85, 247, 0.2);
+        align-items: center;
+    }
+    .top-result-img {
+        width: 100px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 10px;
+        flex-shrink: 0;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+    .top-result-info {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    .top-result-info h2 {
+        font-size: 18px;
+        margin: 0 0 5px 0;
+        color: #fff;
+        line-height: 1.3;
+    }
+    .top-result-meta {
+        font-size: 12px;
+        color: #a855f7;
+        margin: 0 0 15px 0;
+        font-weight: 600;
+    }
+    .btn-watch-now {
+        display: inline-block;
+        background: #a855f7;
+        color: #fff;
+        padding: 8px 16px;
+        border-radius: 20px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: bold;
+        width: fit-content;
+        transition: 0.3s;
+    }
+    .btn-watch-now:hover {
+        background: #7e22ce;
+    }
+
+    /* Related Grid */
+    .related-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+        gap: 15px;
+    }
+    .related-card {
+        text-decoration: none;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.2s;
+    }
+    .related-card:hover {
+        transform: scale(1.03);
+    }
+    .related-card img {
+        width: 100%;
+        aspect-ratio: 2/3;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 8px;
+        background: #1a1a2e;
+    }
+    .related-info h4 {
+        font-size: 13px;
+        margin: 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        line-height: 1.3;
+    }
+    .tv-badge {
+        font-size: 10px;
+        background: rgba(168, 85, 247, 0.2);
+        color: #a855f7;
+        padding: 2px 6px;
+        border-radius: 4px;
+        margin-bottom: 5px;
+        display: inline-block;
+        width: fit-content;
+        font-weight: 600;
+    }
+
+    /* No Results */
+    .no-results {
+        text-align: center;
+        padding: 60px 20px;
+        color: #ccc;
+    }
+    .no-results h2 {
+        font-size: 20px;
+        margin-bottom: 10px;
+        color: #fff;
+    }
+    .no-results p {
+        font-size: 14px;
+        color: #888;
+    }
+</style>
+
 <div class="search-page-container">
     <!-- Top Search Bar -->
     <div class="search-header-bar">
         <a href="/" class="back-btn"><i class="fas fa-arrow-left"></i></a>
         <div class="search-input-wrapper">
             <i class="fas fa-search search-icon"></i>
-            <!-- 🛠️ FIX: onkeypress jod diya taaki Enter dabane par search ho -->
             <input type="text" id="search-input" placeholder="Search anime..." value="{{ search_query }}" onchange="doSearch(this.value)" onkeypress="if(event.key === 'Enter') doSearch(this.value)">
             <i class="fas fa-times clear-icon" onclick="clearSearch()"></i>
         </div>
@@ -18,22 +198,23 @@
     <div class="top-result-section">
         <h3 class="section-title">Top Result</h3>
         <div class="top-result-card">
-            <img src="{{ anime_list[0].image }}" alt="{{ anime_list[0].title }}" class="top-result-img">
+            <img src="{{ anime_list[0].image }}" alt="{{ anime_list[0].title }}" class="top-result-img" onerror="this.src='https://via.placeholder.com/100x150?text=No+Image';">
             <div class="top-result-info">
                 <h2>{{ anime_list[0].title }}</h2>
-                <p class="top-result-meta">TV • Action • Adventure</p>
-                <a href="/watch/{{ anime_list[0].id }}" class="btn-watch-now">▶ Watch Now</a>
+                <p class="top-result-meta">★ {{ anime_list[0].rating|default('8.0') }} • TV • Hindi Dub</p>
+                <a href="/watch/{{ anime_list[0].id }}" class="btn-watch-now"><i class="fas fa-play"></i> Watch Now</a>
             </div>
         </div>
     </div>
 
     <!-- Related Results Section -->
+    {% if anime_list|length > 1 %}
     <div class="related-results-section">
         <h3 class="section-title">More Results</h3>
         <div class="related-grid">
             {% for anime in anime_list[1:] %}
             <a href="/watch/{{ anime.id }}" class="related-card">
-                <img src="{{ anime.image }}" alt="{{ anime.title }}">
+                <img src="{{ anime.image }}" alt="{{ anime.title }}" onerror="this.src='https://via.placeholder.com/110x165?text=No+Image';">
                 <div class="related-info">
                     <span class="tv-badge">TV</span>
                     <h4>{{ anime.title }}</h4>
@@ -42,6 +223,8 @@
             {% endfor %}
         </div>
     </div>
+    {% endif %}
+
     {% else %}
         <div class="no-results">
             <h2>कोई रिजल्ट नहीं मिला भाई! 😔</h2>
