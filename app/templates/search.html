@@ -7,7 +7,8 @@
         <a href="/" class="back-btn"><i class="fas fa-arrow-left"></i></a>
         <div class="search-input-wrapper">
             <i class="fas fa-search search-icon"></i>
-            <input type="text" id="search-input" placeholder="Search anime..." value="{{ search_query }}" onchange="doSearch(this.value)">
+            <!-- 🛠️ FIX: onkeypress jod diya taaki Enter dabane par search ho -->
+            <input type="text" id="search-input" placeholder="Search anime..." value="{{ search_query }}" onchange="doSearch(this.value)" onkeypress="if(event.key === 'Enter') doSearch(this.value)">
             <i class="fas fa-times clear-icon" onclick="clearSearch()"></i>
         </div>
     </div>

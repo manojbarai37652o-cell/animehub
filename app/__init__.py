@@ -5,8 +5,9 @@ import re
 import json
 import requests
 import math
-import urllib.parse  # 🛠️ URL encoding/decoding ke liye naya import
+import urllib.parse
 from datetime import datetime
+import threading # 🛠️ NAYA: Telegram ko background me chalane ke liye
 from config import Config
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
@@ -100,6 +101,23 @@ def generate_smart_rating(title):
     rating = 7.5 + (total % 24) / 10.0 
     return f"{rating:.1f}"
 
+# 🛠️ NAYA: Telegram Message ko background me bhejne ka function
+def send_telegram_bg(bot_token, admin_chat_id, text):
+    try:
+        tg_url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
+        requests.post(
+            tg_url,
+            json={
+                'chat_id': admin_chat_id,
+                'text': text,
+                'parse_mode': 'HTML',
+                'disable_web_page_preview': True
+            },
+            timeout=10
+        )
+    except Exception as e:
+        print(f"Background Telegram Error: {e}")
+
 def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
@@ -150,7 +168,6 @@ def create_app(config_class=Config):
                     anime_id = anime.get('id')
                     if not anime_id:
                         continue
-                    # 🛠️ FIX: URL Encode the ID properly for sitemap
                     safe_id = urllib.parse.quote(str(anime_id))
                     xml += f'  <url>\n    <loc>{base_url}/watch/{safe_id}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n'
                 xml += '</urlset>'
@@ -256,25 +273,9 @@ def create_app(config_class=Config):
         else:
             return jsonify({'ok': False, 'error': 'Invalid request type'}), 400
 
-        try:
-            tg_url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
-            resp = requests.post(
-                tg_url,
-                json={
-                    'chat_id': admin_chat_id,
-                    'text': text,
-                    'parse_mode': 'HTML',
-                    'disable_web_page_preview': True
-                },
-                timeout=10
-            )
-            res_json = resp.json()
-            if res_json.get('ok'):
-                return jsonify({'ok': True})
-            return jsonify({'ok': False, 'error': res_json.get('description', 'Telegram error')}), 500
-        except Exception as e:
-            print(f"Telegram Alert Error: {e}")
-            return jsonify({'ok': False, 'error': 'Failed to send alert'}), 500
+        # 🛠️ FIX: Telegram ko background thread me bhej do taaki server block na ho
+        threading.Thread(target=send_telegram_bg, args=(bot_token, admin_chat_id, text)).start()
+        return jsonify({'ok': True})
 
     _cached_filtered_data = None
     _cached_inject_data = None
@@ -373,7 +374,6 @@ def create_app(config_class=Config):
             random.shuffle(recommended)
         return jsonify(recommended[:12])
 
-    # 🛠️ NAYA FIX: /home se 301 Permanent Redirect to '/' (Google 404 Fix)
     @app.route('/home')
     def home_redirect():
         return redirect('/', code=301)
@@ -422,7 +422,6 @@ def create_app(config_class=Config):
         _, _, popular_full, _, _, _ = get_filtered_anime()
         return render_template('index.html', anime_list=popular_full, page_title="Popular Anime")
 
-    # 🛠️ FIX 1: Redirect bare /az to /categories
     @app.route('/az')
     def az_redirect():
         return redirect('/categories')
@@ -460,7 +459,8 @@ def create_app(config_class=Config):
     def search():
         query = request.args.get('q', '')
         anime_list = search_anime(query) if query else get_all_anime()
-        return render_template('index.html', anime_list=anime_list, search_query=query, page_title=f"Search Results")
+        # 🛠️ FIX: index.html ki jagah search.html return karo
+        return render_template('search.html', anime_list=anime_list, search_query=query, page_title=f"Search Results")
 
     @app.route('/random')
     def random_anime():
@@ -492,15 +492,12 @@ def create_app(config_class=Config):
     def dmca_page():
         return render_template('dmca.html', page_title='DMCA / Disclaimer')
 
-    # 🛠️ FIX 2 & 3: Use <path:anime_id> to handle special characters like '½' and slashes
     @app.route('/watch/<path:anime_id>')
     @app.route('/watch/<path:anime_id>/<int:season_number>')
     @app.route('/watch/<path:anime_id>/<int:season_number>/<path:ep_number>')
     def watch(anime_id, season_number=1, ep_number=None):
-        # Decode URL-encoded strings (e.g., %c2%bd back to ½)
         decoded_anime_id = urllib.parse.unquote(anime_id)
         
-        # Try finding with decoded ID first, then fallback to raw
         anime = get_anime_by_id(decoded_anime_id)
         if not anime and decoded_anime_id != anime_id:
             anime = get_anime_by_id(anime_id)
