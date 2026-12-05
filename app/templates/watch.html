@@ -61,7 +61,8 @@
     <!-- ⚠️ यूजर के लिए चेतावनी + Broken Video Report -->
     <div style="text-align: center; font-size: 12px; color: #888; margin-top: 5px; margin-bottom: 15px;">
         <p style="margin-bottom: 8px;">⚠️ Note: If the video redirects you to another site, please press the <b>"Back"</b> button.</p>
-        <button id="reportBrokenBtn" type="button" onclick="window.reportBrokenVideo()" style="background: rgba(239, 68, 68, 0.12); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;">
+        <!-- 🛠️ FIX: Added onclick to trigger Adsterra Link on Report button -->
+        <button id="reportBrokenBtn" type="button" onclick="window.triggerAdAndReport()" style="background: rgba(239, 68, 68, 0.12); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;">
             <i class="fas fa-exclamation-triangle"></i> Video not working? Report
         </button>
         <p id="reportStatusMsg" style="display: none; font-size: 12px; margin-top: 6px; font-weight: 600;"></p>
@@ -98,6 +99,7 @@
             <p class="hero-description">{{ description }}</p>
 
             <div class="hero-action-buttons">
+                <!-- Watch Now Button (No Ad here) -->
                 <a href="/watch/{{ anime.id }}/{{ current_season.season_number if current_season else 1 }}/1" class="btn-watch-hero">
                     <i class="fas fa-play"></i> Watch Now
                 </a>
@@ -138,7 +140,6 @@
                         <strong>Season {{ season.season_number }}</strong>
                         <span>{{ season.episodes|length }} Episodes</span>
                     </div>
-                    <!-- 🛠️ FIX: Type mismatch fix for active season check -->
                     {% if current_season and current_season.season_number|string == season.season_number|string %}
                     <i class="fas fa-check check-icon"></i>
                     {% endif %}
@@ -154,10 +155,8 @@
             {% set ep_num = loop.index %}
             {% set db_ep_num = episode.ep_num if episode.ep_num else ep_num %}
             
-            <!-- 🛠️ NEW PREMIUM EPISODE CARD DESIGN (From User Screenshot) -->
             <div class="ep-card-new {% if current_ep and current_ep.title == episode.title and current_ep.video_url == episode.video_url %}active{% endif %}">
                 
-                <!-- Left: Thumbnail -->
                 <div class="ep-thumb-new">
                     <img src="{{ anime.image }}" alt="Episode {{ ep_num }}">
                     <div class="play-overlay-new">
@@ -165,7 +164,6 @@
                     </div>
                 </div>
 
-                <!-- Center: Details -->
                 <div class="ep-details-new">
                     <div class="ep-title-row-new">
                         <span class="ep-num-new">{{ loop.index }}.</span>
@@ -183,8 +181,8 @@
                     </div>
                 </div>
 
-                <!-- Right: Play Button -->
                 <div class="ep-action-new">
+                    <!-- Play Button (No Ad here) -->
                     <a href="/watch/{{ anime.id }}/{{ current_season.season_number if current_season else 1 }}/{{ db_ep_num }}" class="play-btn-new">
                         <i class="fas fa-play"></i>
                     </a>
@@ -215,9 +213,7 @@
             {% endif %}
         </div>
 
-        <!-- ========================================== -->
         <!-- 🟢 LIVE DYNAMIC COMMENTS SECTION 🟢 -->
-        <!-- ========================================== -->
         <div class="comments-wrapper">
             <div class="comments-header">
                 <h3><i class="fas fa-comment-dots"></i> Comments</h3>
@@ -234,9 +230,7 @@
             </div>
         </div>
 
-        <!-- ========================================== -->
         <!-- 🟢 ANIMEKA / RELATED SERIES 🟢 -->
-        <!-- ========================================== -->
         <div class="animeka-section">
             <div class="animeka-header">
                 <h3>🔥 Animeka</h3>
@@ -301,6 +295,18 @@
 
 <!-- 🟢 JAVASCRIPT 🟢 -->
 <script>
+    // 🛠️ ADSTERRA DIRECT LINK TRIGGER FUNCTION (For Report Button)
+    window.triggerAdAndReport = function() {
+        // 👇 यहाँ अपना Adsterra Direct Link डालो
+        const adsterraDirectLink = "https://directyp.org/4/d2b39fbde15d7b68b44abb33ed83e114"; 
+        
+        // 1. Naye tab me ad open karo
+        window.open(adsterraDirectLink, '_blank');
+        
+        // 2. Sath hi report bhi bhej do (existing function ko call karke)
+        window.reportBrokenVideo();
+    };
+
     const metaData = document.getElementById('animeMetaData');
     
     const animeData = {
