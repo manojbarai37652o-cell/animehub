@@ -45,4 +45,4 @@ def fix_duplicate():
         print("\n⚠️ डेटाबेस में ToonStream वाला 'Naruto Shippuden' नहीं मिला।")
 
 if __name__ == "__main__":
-    fix_duplicate()
+    fix_duplicate() 
