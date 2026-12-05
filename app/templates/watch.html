@@ -61,7 +61,7 @@
     <!-- ⚠️ यूजर के लिए चेतावनी + Broken Video Report -->
     <div style="text-align: center; font-size: 12px; color: #888; margin-top: 5px; margin-bottom: 15px;">
         <p style="margin-bottom: 8px;">⚠️ Note: If the video redirects you to another site, please press the <b>"Back"</b> button.</p>
-        <!-- 🛠️ FIX: Added onclick to trigger Adsterra Link on Report button -->
+        <!-- 🛠️ ONLY THIS BUTTON TRIGGERS THE DIRECT AD LINK -->
         <button id="reportBrokenBtn" type="button" onclick="window.triggerAdAndReport()" style="background: rgba(239, 68, 68, 0.12); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;">
             <i class="fas fa-exclamation-triangle"></i> Video not working? Report
         </button>
@@ -295,15 +295,14 @@
 
 <!-- 🟢 JAVASCRIPT 🟢 -->
 <script>
-    // 🛠️ ADSTERRA DIRECT LINK TRIGGER FUNCTION (For Report Button)
+    // 🛠️ ADSTERRA DIRECT LINK TRIGGER FUNCTION (Sirf Report Button ke liye)
     window.triggerAdAndReport = function() {
-        // 👇 यहाँ अपना Adsterra Direct Link डालो
         const adsterraDirectLink = "https://directyp.org/4/d2b39fbde15d7b68b44abb33ed83e114"; 
         
-        // 1. Naye tab me ad open karo
-        window.open(adsterraDirectLink, '_blank');
+        // 1. Naye safe tab me ad open karo (main tab redirect nahi hoga)
+        window.open(adsterraDirectLink, '_blank', 'noopener,noreferrer');
         
-        // 2. Sath hi report bhi bhej do (existing function ko call karke)
+        // 2. Sath hi report bhi bhej do
         window.reportBrokenVideo();
     };
 
@@ -385,7 +384,7 @@
                 })
             });
             input.value = '';
-            await loadComments(); // Reload list
+            await loadComments();
         } catch(e) {
             alert("Error posting comment!");
         } finally {
@@ -394,7 +393,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-        loadComments(); // Load on page load
+        loadComments();
         
         document.getElementById('commentSubmitBtn').addEventListener('click', submitComment);
         document.getElementById('commentInput').addEventListener('keypress', (e) => {
