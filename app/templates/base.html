@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     
+    <!-- 🛠️ TITLE FIX: Agar page_title 'Home' hai, to sirf AnimeNest dikhega -->
     <title>{% block title %}AnimeNest - Watch Anime Free{% endblock %}</title>
     <meta name="description" content="{% block description %}Watch free Hindi dubbed anime online in HD quality only on AnimeNest.{% endblock %}">
     
@@ -27,6 +28,7 @@
 
     <meta name="adsterra-site-verification" content="8GH9pw32a" />
 
+    <!-- 🛠️ OPEN GRAPH TAGS FIX -->
     <meta property="og:site_name" content="AnimeNest">
     <meta property="og:title" content="{% block og_title %}AnimeNest - Watch Anime Free{% endblock %}">
     <meta property="og:type" content="website">
@@ -35,20 +37,27 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://animenest.co.in/static/images/logo.png">
 
+    <!-- 🛠️ GOOGLE SITE NAME SCHEMA (STRICT) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "AnimeNest",
-      "alternateName": ["AnimeNest", "Anime Nest", "AnimeNest Official", "AnimeNest Hindi"],
+      "alternateName": ["AnimeNest", "Anime Nest"],
       "url": "https://animenest.co.in/",
-      "logo": "https://animenest.co.in/static/images/logo.png"
+      "logo": "https://animenest.co.in/static/images/logo.png",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://animenest.co.in/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
     }
     </script>
 
     <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.7/dist/hls.min.js"></script>
 
     <style>
+        /* ... (Tumhara saara purana CSS yahan waisa hi rahega) ... */
         #splash-screen {
             position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
             background: radial-gradient(circle at center, #1a1a2e 0%, #0b0f19 100%);
@@ -269,7 +278,6 @@
             
             <div id="searchResultsContainer" style="display: none;"></div>
             <div id="defaultSearchContent">
-                <!-- 📩 ANIME REQUEST BOX -->
                 <div class="search-section" style="background: rgba(168, 85, 247, 0.08); border: 1px solid rgba(168, 85, 247, 0.25); border-radius: 12px; padding: 12px; margin-bottom: 16px;">
                     <div class="search-section-header" style="margin-bottom: 8px;">
                         <h3 style="font-size: 14px; margin: 0;"><i class="fas fa-paper-plane" style="color: #a855f7;"></i> Request an Anime</h3>
@@ -504,7 +512,6 @@
             }
         });
 
-        // 📩 ANIME REQUEST LOGIC 📩
         window.submitAnimeRequest = async function(customName = null, statusElId = 'animeRequestStatus', btnEl = null) {
             const input = document.getElementById('animeRequestInput');
             const btn = btnEl || document.getElementById('animeRequestBtn');
@@ -692,7 +699,6 @@
         }
     </script>
 
-    <!-- 🛠️ NEW POPUNDER AD -->
     <script data-cfasync="false" src="https://bancadeltempoidea.org/14/7d71066ab36f194ac72ce334923c18b1"></script>
 
 </body>

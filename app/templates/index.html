@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 
-{% block title %}{{ page_title }} - AnimeNest{% endblock %}
+<!-- 🛠️ TITLE FIX: Home page par sirf 'AnimeNest' dikhega -->
+{% block title %}{% if page_title == 'Home' or page_title == 'AnimeNest' %}AnimeNest{% else %}{{ page_title }} - AnimeNest{% endif %}{% endblock %}
 {% block description %}Watch {{ page_title }} anime online free on AnimeNest.{% endblock %}
 {% block og_title %}{{ page_title }} - AnimeNest{% endblock %}
 
@@ -252,7 +253,6 @@
     </div>
     {% endif %}
 
-    <!-- 🛠️ SEO FRIENDLY UNIQUE TEXT SECTION ADDED HERE -->
     {% if not search_query and page_title == 'Home' %}
     <div class="seo-text-section">
         <h1>Welcome to AnimeNest - Watch Free Hindi Dubbed Anime Online</h1>
@@ -262,7 +262,6 @@
         <p>We update our database daily with new episodes so you never miss out on your favorite shows. Our platform is designed to give you a seamless, ad-light streaming experience without any annoying pop-ups. No sign-up or login is required—just click and start watching your favorite anime instantly!</p>
     </div>
     {% endif %}
-    <!-- 🛠️ END SEO TEXT SECTION -->
 
     <div style="display: flex; justify-content: center; align-items: center; width: 100%; padding: 15px 0; margin-bottom: 10px;">
         <script>
@@ -314,17 +313,14 @@
                 {% endfor %}
             </div>
 
-            <!-- 🛠️ PROFESSIONAL PAGINATION (WINDOW SIZE 5) -->
             {% if current_page is defined and total_pages > 1 %}
             <div class="pagination-wrapper">
-                <!-- First Page -->
                 {% if current_page > 1 %}
                 <a href="/az/{{ current_letter }}?page=1" class="page-btn arrow">«</a>
                 {% else %}
                 <span class="page-btn arrow disabled">«</span>
                 {% endif %}
 
-                <!-- Page Numbers (Window of 5) -->
                 {% set window_size = 5 %}
                 {% set start_page = current_page - 2 if current_page > 3 else 1 %}
                 {% set end_page = start_page + window_size - 1 %}
@@ -338,7 +334,6 @@
                     <a href="/az/{{ current_letter }}?page={{ p }}" class="page-btn {% if p == current_page %}active{% endif %}">{{ p }}</a>
                 {% endfor %}
 
-                <!-- Last Page -->
                 {% if current_page < total_pages %}
                 <a href="/az/{{ current_letter }}?page={{ total_pages }}" class="page-btn arrow">»</a>
                 {% else %}
@@ -346,7 +341,6 @@
                 {% endif %}
             </div>
             {% endif %}
-            <!-- 🛠️ END PAGINATION -->
 
             {% if 'Anime starting with' in page_title or page_title == '#' %}
             <div class="alphabet-nav">
