@@ -24,6 +24,8 @@
         align-items: center;
         justify-content: center;
     }
+    
+    /* 🛠️ FIX: Form tag styling added */
     .search-input-wrapper {
         flex: 1;
         position: relative;
@@ -33,7 +35,9 @@
         border-radius: 25px;
         padding: 10px 15px;
         border: 1px solid rgba(168, 85, 247, 0.3);
+        margin: 0;
     }
+    
     .search-input-wrapper input {
         width: 100%;
         background: transparent;
@@ -55,6 +59,12 @@
         color: #888;
         cursor: pointer;
         font-size: 16px;
+    }
+
+    /* Hide default clear button for type="search" */
+    input[type="search"]::-webkit-search-cancel-button {
+        -webkit-appearance: none;
+        appearance: none;
     }
 
     /* Sections */
@@ -186,11 +196,13 @@
     <!-- Top Search Bar -->
     <div class="search-header-bar">
         <a href="/" class="back-btn"><i class="fas fa-arrow-left"></i></a>
-        <div class="search-input-wrapper">
+        <!-- 🛠️ FIX: Wrapped in Form -->
+        <form class="search-input-wrapper" onsubmit="event.preventDefault(); doSearch(document.getElementById('search-input').value);">
             <i class="fas fa-search search-icon"></i>
-            <input type="text" id="search-input" placeholder="Search anime..." value="{{ search_query }}" onchange="doSearch(this.value)" onkeypress="if(event.key === 'Enter') doSearch(this.value)">
+            <!-- 🛠️ FIX: type="search" -->
+            <input type="search" id="search-input" placeholder="Search anime..." value="{{ search_query }}" autocomplete="off">
             <i class="fas fa-times clear-icon" onclick="clearSearch()"></i>
-        </div>
+        </form>
     </div>
 
     {% if anime_list and anime_list|length > 0 %}

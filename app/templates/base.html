@@ -219,6 +219,12 @@
             color: #f1c40f;
             margin-top: 5px;
         }
+
+        /* 🛠️ FIX: Hide default clear button for input type="search" */
+        input[type="search"]::-webkit-search-cancel-button {
+            -webkit-appearance: none;
+            appearance: none;
+        }
     </style>
 
     <script>
@@ -268,13 +274,15 @@
 
     <div id="searchOverlay" class="premium-search-overlay">
         <div class="premium-search-content">
-            <div class="premium-search-bar" style="position: relative;">
+            <!-- 🛠️ FIX: Form tag added here -->
+            <form class="premium-search-bar" style="position: relative;" onsubmit="event.preventDefault(); window.submitGlobalSearch();">
                 <i class="fas fa-search search-icon"></i>
-                <input type="text" id="searchInput" placeholder="Search anime, movies, characters..." autocomplete="off">
+                <!-- 🛠️ FIX: type="search" added -->
+                <input type="search" id="searchInput" placeholder="Search anime, movies, characters..." autocomplete="off">
                 <button type="button" class="close-search-btn" onclick="closeSearch()"><i class="fas fa-times"></i></button>
                 
                 <div id="liveSearchResults" class="live-search-dropdown"></div>
-            </div>
+            </form>
             
             <div id="searchResultsContainer" style="display: none;"></div>
             <div id="defaultSearchContent">
@@ -449,6 +457,17 @@
 
         function clearRecentSearches() { localStorage.removeItem('recentSearches'); renderRecentSearches(); }
 
+        // 🛠️ NEW: Global search submit function
+        window.submitGlobalSearch = function() {
+            const searchInput = document.getElementById('searchInput');
+            const query = searchInput.value.trim();
+            if (query) { 
+                addRecentSearch(query); 
+                closeSearch(); 
+                window.location.href = `/search?q=${encodeURIComponent(query)}`; 
+            }
+        };
+
         let searchTimeout;
         const searchInput = document.getElementById('searchInput');
         const liveSearchResults = document.getElementById('liveSearchResults');
@@ -501,14 +520,11 @@
             }, 300);
         });
 
-        searchInput.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                const query = this.value.trim();
-                if (query) { 
-                    addRecentSearch(query); 
-                    closeSearch(); 
-                    window.location.href = `/search?q=${encodeURIComponent(query)}`; 
-                }
+        // 🛠️ FIX: keypress ko keydown me badla
+        searchInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.keyCode === 13) {
+                e.preventDefault();
+                window.submitGlobalSearch();
             }
         });
 
@@ -588,7 +604,7 @@
 
         const reqInputEl = document.getElementById('animeRequestInput');
         if (reqInputEl) {
-            reqInputEl.addEventListener('keypress', function(e) {
+            reqInputEl.addEventListener('keydown', function(e) {
                 if (e.key === 'Enter') {
                     e.preventDefault();
                     window.submitAnimeRequest();
