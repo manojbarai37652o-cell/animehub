@@ -225,6 +225,66 @@
             -webkit-appearance: none;
             appearance: none;
         }
+
+        /* ========================================== */
+        /* 🛠️ NAYA: LIVE CHAT UI CSS */
+        /* ========================================== */
+        .chat-fab-btn {
+            position: fixed; bottom: 160px; right: 20px; 
+            background: #a855f7; color: white; border-radius: 50%; 
+            width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.5); z-index: 10000; 
+            cursor: pointer; border: none; transition: transform 0.2s;
+        }
+        .chat-fab-btn:hover { transform: scale(1.1); }
+        .chat-fab-btn i { font-size: 22px; }
+
+        .chat-drawer {
+            position: fixed; top: 0; right: -350px; width: 320px; height: 100vh;
+            background: #111827; z-index: 100000; display: flex; flex-direction: column;
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: -5px 0 25px rgba(0,0,0,0.5);
+            border-left: 1px solid rgba(255,255,255,0.1);
+        }
+        .chat-drawer.open { right: 0; }
+
+        @media (max-width: 480px) {
+            .chat-drawer { width: 100%; right: -100%; }
+        }
+
+        .chat-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px; background: #1f2937; border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .chat-header h3 { margin: 0; font-size: 16px; color: #fff; }
+        .chat-close-btn { background: none; border: none; color: #9ca3af; font-size: 20px; cursor: pointer; }
+
+        .chat-messages {
+            flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+        }
+        .chat-msg-item { display: flex; gap: 8px; }
+        .chat-msg-avatar {
+            width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 12px; font-weight: bold; flex-shrink: 0;
+        }
+        .chat-msg-content { display: flex; flex-direction: column; }
+        .chat-msg-user { font-size: 11px; color: #9ca3af; margin-bottom: 2px; }
+        .chat-msg-text {
+            background: #1f2937; color: #e5e7eb; padding: 8px 12px; border-radius: 0 12px 12px 12px;
+            font-size: 13px; word-break: break-word; margin: 0;
+        }
+
+        .chat-input-area {
+            padding: 10px; background: #1f2937; border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex; gap: 8px;
+        }
+        .chat-input-area input {
+            flex: 1; background: #111827; border: 1px solid rgba(255,255,255,0.2); border-radius: 20px;
+            padding: 8px 12px; color: #fff; outline: none; font-size: 13px;
+        }
+        .chat-input-area button {
+            background: #a855f7; border: none; border-radius: 50%; width: 36px; height: 36px;
+            color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center;
+        }
     </style>
 
     <script>
@@ -366,6 +426,21 @@
         </div>
     </div>
 
+    <!-- 🛠️ NAYA: CHAT UI HTML -->
+    <button class="chat-fab-btn" onclick="toggleChat()"><i class="fas fa-comments"></i></button>
+    
+    <div class="chat-drawer" id="chatDrawer">
+        <div class="chat-header">
+            <h3><i class="fas fa-globe"></i> Live Chat</h3>
+            <button class="chat-close-btn" onclick="toggleChat()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Type a message..." maxlength="200" onkeypress="if(event.key === 'Enter') sendChatMessage()">
+            <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
     <a href="https://t.me/AnimeNest_Official" target="_blank" class="telegram-float-btn no-spa" title="Join our Telegram for Updates!">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
             <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
@@ -457,7 +532,7 @@
 
         function clearRecentSearches() { localStorage.removeItem('recentSearches'); renderRecentSearches(); }
 
-        // 🛠️ NEW: Global search submit function
+        // 🛠️ FIX: Global search submit function
         window.submitGlobalSearch = function() {
             const searchInput = document.getElementById('searchInput');
             const query = searchInput.value.trim();
@@ -566,10 +641,7 @@
                 const res = await fetch('/api/telegram-alert', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        type: 'anime_request',
-                        anime_name: animeName
-                    })
+                    body: JSON.stringify({ type: 'anime_request', anime_name: animeName })
                 });
                 const data = await res.json();
                 if (data.ok) {
@@ -678,6 +750,82 @@
             if (e.state && e.state.url) { loadPageContent(e.state.url, false); } 
             else { loadPageContent(window.location.pathname, false); }
         });
+
+        // 🛠️ NAYA: CHAT JS LOGIC
+        let chatOpen = false;
+        let chatInterval = null;
+        let lastMessageCount = 0;
+
+        let guestName = localStorage.getItem('animeNestUser');
+        if (!guestName) {
+            guestName = "Guest" + Math.floor(Math.random() * 10000);
+            localStorage.setItem('animeNestUser', guestName);
+        }
+
+        function toggleChat() {
+            const drawer = document.getElementById('chatDrawer');
+            chatOpen = !chatOpen;
+            if (chatOpen) {
+                drawer.classList.add('open');
+                fetchChatMessages();
+                // Smart Polling: Only fetch when open
+                chatInterval = setInterval(fetchChatMessages, 5000); 
+            } else {
+                drawer.classList.remove('open');
+                clearInterval(chatInterval);
+            }
+        }
+
+        async function fetchChatMessages() {
+            try {
+                const res = await fetch('/api/chat/messages');
+                const messages = await res.json();
+                const container = document.getElementById('chatMessages');
+                
+                if (messages.length !== lastMessageCount) {
+                    container.innerHTML = messages.map(m => `
+                        <div class="chat-msg-item">
+                            <div class="chat-msg-avatar" style="background: #${m.avatar_color}">${m.username.charAt(0).toUpperCase()}</div>
+                            <div class="chat-msg-content">
+                                <span class="chat-msg-user">${m.username} • ${m.timestamp}</span>
+                                <p class="chat-msg-text">${m.text}</p>
+                            </div>
+                        </div>
+                    `).join('');
+                    lastMessageCount = messages.length;
+                    // Auto scroll to bottom
+                    container.scrollTop = container.scrollHeight;
+                }
+            } catch(e) { console.error("Chat fetch error", e); }
+        }
+
+        async function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            input.disabled = true;
+            try {
+                const res = await fetch('/api/chat/send', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: guestName, text: text })
+                });
+                const data = await res.json();
+                
+                if (data.ok) {
+                    input.value = '';
+                    fetchChatMessages(); // Instantly reload
+                } else {
+                    alert(data.error || "Failed to send");
+                }
+            } catch(e) {
+                alert("Error sending message");
+            } finally {
+                input.disabled = false;
+                input.focus();
+            }
+        }
     </script>
 
     <script>

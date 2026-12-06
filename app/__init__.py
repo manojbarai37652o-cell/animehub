@@ -7,7 +7,7 @@ import requests
 import math
 import urllib.parse
 from datetime import datetime
-import threading # 🛠️ NAYA: Telegram ko background me chalane ke liye
+import threading
 from config import Config
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
@@ -33,9 +33,37 @@ def get_turso_client():
     try:
         return libsql_client.create_client_sync(url=TURSO_URL, auth_token=TURSO_TOKEN)
     except Exception as e:
-        print(f"Turso Comments Client Error: {e}")
+        print(f"Turso Client Error: {e}")
         return None
 
+# ==========================================
+# 🛠️ NAYA: CHAT DB INIT & SPAM FILTER
+# ==========================================
+def init_chat_db():
+    client = get_turso_client()
+    if client:
+        try:
+            client.execute("""
+                CREATE TABLE IF NOT EXISTS community_chat (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    username TEXT,
+                    text TEXT,
+                    timestamp TEXT,
+                    avatar_color TEXT
+                )
+            """)
+        except Exception as e:
+            print(f"Chat DB Init Error: {e}")
+        finally:
+            client.close()
+
+def contains_link(text):
+    pattern = r'(https?://|www\.|\.com|\.in|\.net|\.org|t\.me|wa\.me)'
+    return bool(re.search(pattern, text, re.IGNORECASE))
+
+# ==========================================
+# EXISTING COMMENTS LOGIC
+# ==========================================
 def get_comments_data(anime_id):
     anime_id_str = str(anime_id)
     client = get_turso_client()
@@ -83,15 +111,13 @@ def save_comment_data(anime_id, new_comment):
         try:
             with open(COMMENTS_FILE, 'r', encoding='utf-8') as f:
                 data = json.load(f)
-        except:
-            pass
+        except: pass
     data[anime_id_str] = comments
     try:
         os.makedirs(os.path.dirname(COMMENTS_FILE), exist_ok=True)
         with open(COMMENTS_FILE, 'w', encoding='utf-8') as f:
             json.dump(data, f, indent=4, ensure_ascii=False)
-    except:
-        pass
+    except: pass
 
     return True if (turso_success or data) else False
 
@@ -101,18 +127,12 @@ def generate_smart_rating(title):
     rating = 7.5 + (total % 24) / 10.0 
     return f"{rating:.1f}"
 
-# 🛠️ NAYA: Telegram Message ko background me bhejne ka function
 def send_telegram_bg(bot_token, admin_chat_id, text):
     try:
         tg_url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
         requests.post(
             tg_url,
-            json={
-                'chat_id': admin_chat_id,
-                'text': text,
-                'parse_mode': 'HTML',
-                'disable_web_page_preview': True
-            },
+            json={'chat_id': admin_chat_id, 'text': text, 'parse_mode': 'HTML', 'disable_web_page_preview': True},
             timeout=10
         )
     except Exception as e:
@@ -123,6 +143,9 @@ def create_app(config_class=Config):
     app.config.from_object(config_class)
     app.secret_key = app.config['SECRET_KEY']
     
+    # 🛠️ Init Chat DB on Startup
+    init_chat_db()
+
     limiter = Limiter(
         get_remote_address,
         app=app,
@@ -141,11 +164,7 @@ def create_app(config_class=Config):
     @app.route('/robots.txt')
     def robots_txt():
         lines = [
-            "User-agent: *",
-            "Allow: /",
-            "Disallow: /api/",
-            "Disallow: /watchlist",
-            "Disallow: /history",
+            "User-agent: *", "Allow: /", "Disallow: /api/", "Disallow: /watchlist", "Disallow: /history",
             "Sitemap: https://animenest.co.in/sitemap.xml"
         ]
         return Response("\n".join(lines), mimetype="text/plain")
@@ -158,7 +177,6 @@ def create_app(config_class=Config):
                 all_anime = get_all_anime()
                 base_url = 'https://animenest.co.in'
                 xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                
                 static_pages = ['/', '/trending', '/movies', '/cartoons', '/top-rated', '/popular', '/categories', '/about', '/contact', '/privacy', '/dmca']
                 
                 for page in static_pages:
@@ -166,19 +184,78 @@ def create_app(config_class=Config):
                 
                 for anime in all_anime:
                     anime_id = anime.get('id')
-                    if not anime_id:
-                        continue
+                    if not anime_id: continue
                     safe_id = urllib.parse.quote(str(anime_id))
                     xml += f'  <url>\n    <loc>{base_url}/watch/{safe_id}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n'
                 xml += '</urlset>'
-                
                 _CACHED_SITEMAP = xml
             except Exception as e:
-                print(f"Sitemap Generation Error: {e}")
                 return Response("Error generating sitemap", status=500)
-        
         return Response(_CACHED_SITEMAP, mimetype='application/xml')
 
+    # ==========================================
+    # 🛠️ NAYA: CHAT API ROUTES
+    # ==========================================
+    @app.route('/api/chat/messages', methods=['GET'])
+    def get_chat_messages():
+        client = get_turso_client()
+        messages = []
+        if client:
+            try:
+                res = client.execute("SELECT username, text, timestamp, avatar_color FROM community_chat ORDER BY id ASC LIMIT 100")
+                for row in res.rows:
+                    messages.append({
+                        'username': row[0], 'text': row[1], 
+                        'timestamp': row[2], 'avatar_color': row[3]
+                    })
+            except Exception as e:
+                print(f"Chat Fetch Error: {e}")
+            finally:
+                client.close()
+        return jsonify(messages)
+
+    @app.route('/api/chat/send', methods=['POST'])
+    @limiter.limit("1 per 3 seconds")
+    def send_chat_message():
+        data = request.get_json()
+        text = data.get('text', '').strip()
+        username = data.get('username', 'Guest').strip()[:20]
+        
+        if not text or len(text) > 200:
+            return jsonify({'error': 'Message is empty or too long'}), 400
+            
+        if contains_link(text):
+            return jsonify({'error': 'Links are not allowed in chat!'}), 400
+
+        colors = ['a855f7', 'ef4444', '3b82f6', '22c55e', 'eab308', 'f97316']
+        avatar_color = random.choice(colors)
+        timestamp = datetime.now().strftime("%I:%M %p")
+
+        client = get_turso_client()
+        if client:
+            try:
+                client.execute(
+                    "INSERT INTO community_chat (username, text, timestamp, avatar_color) VALUES (?, ?, ?, ?)",
+                    [username, text, timestamp, avatar_color]
+                )
+                # Auto-cleanup: Keep only latest 100 messages
+                client.execute("""
+                    DELETE FROM community_chat 
+                    WHERE id NOT IN (
+                        SELECT id FROM community_chat ORDER BY id DESC LIMIT 100
+                    )
+                """)
+                return jsonify({'ok': True})
+            except Exception as e:
+                print(f"Chat Send Error: {e}")
+                return jsonify({'error': 'Database error'}), 500
+            finally:
+                client.close()
+        return jsonify({'error': 'Database connection failed'}), 500
+
+    # ==========================================
+    # EXISTING ROUTES
+    # ==========================================
     @app.route('/api/comments/<anime_id>', methods=['GET', 'POST'])
     def handle_comments(anime_id):
         if request.method == 'GET':
@@ -273,7 +350,6 @@ def create_app(config_class=Config):
         else:
             return jsonify({'ok': False, 'error': 'Invalid request type'}), 400
 
-        # 🛠️ FIX: Telegram ko background thread me bhej do taaki server block na ho
         threading.Thread(target=send_telegram_bg, args=(bot_token, admin_chat_id, text)).start()
         return jsonify({'ok': True})
 
@@ -440,10 +516,8 @@ def create_app(config_class=Config):
             filtered = [a for a in all_anime if a['title'].upper().startswith(letter)]
             
         filtered.sort(key=lambda x: x['title'].lower())
-        
         total_items = len(filtered)
         total_pages = math.ceil(total_items / per_page) if total_items > 0 else 1
-        
         start = (page - 1) * per_page
         end = start + per_page
         paginated_anime = filtered[start:end]
@@ -459,7 +533,6 @@ def create_app(config_class=Config):
     def search():
         query = request.args.get('q', '')
         anime_list = search_anime(query) if query else get_all_anime()
-        # 🛠️ FIX: index.html ki jagah search.html return karo
         return render_template('search.html', anime_list=anime_list, search_query=query, page_title=f"Search Results")
 
     @app.route('/random')

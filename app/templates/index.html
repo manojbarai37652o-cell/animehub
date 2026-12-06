@@ -228,6 +228,18 @@
     </div>
     {% endif %}
 
+    <!-- 🛠️ NAYA: CONTINUE WATCHING SECTION -->
+    {% if not search_query and page_title == 'Home' %}
+    <div class="app-section" id="continueWatchingSection" style="display: none;">
+        <div class="section-header">
+            <h2>⏱️ Continue Watching</h2>
+        </div>
+        <div class="anime-row" id="continueWatchingList">
+            <!-- Cards injected via JS -->
+        </div>
+    </div>
+    {% endif %}
+
     {% if not search_query and page_title == 'Home' %}
     <div class="category-icons">
         <a href="/trending" class="cat-item">
@@ -647,5 +659,59 @@
     };
 
     document.addEventListener('DOMContentLoaded', window.loadRecommendations);
+
+    // 🛠️ NAYA: CONTINUE WATCHING JS LOGIC
+    function loadContinueWatching() {
+        let history = JSON.parse(localStorage.getItem('animeHistory')) || [];
+        
+        // Filter valid items (must have ep_url)
+        history = history.filter(item => item.ep_url);
+
+        const section = document.getElementById('continueWatchingSection');
+        const container = document.getElementById('continueWatchingList');
+
+        if (!section || !container || history.length === 0) {
+            if(section) section.style.display = 'none';
+            return;
+        }
+
+        section.style.display = 'block';
+        let html = '';
+        
+        history.forEach(item => {
+            html += `
+                <div class="anime-card" style="position: relative;">
+                    <a href="${item.ep_url}" style="text-decoration: none; color: inherit;">
+                        <div class="anime-card-image-wrapper">
+                            <img src="${item.image}" alt="${item.title}" loading="lazy" onerror="this.src='https://via.placeholder.com/150x220?text=No+Image';">
+                            <div class="play-overlay">
+                                <div class="play-button"><i class="fas fa-play"></i></div>
+                            </div>
+                            <span class="rank-number" style="font-size: 12px; padding: 4px 8px; border-radius: 4px; background: #a855f7; color: #fff; bottom: 5px; right: 5px; top: auto; left: auto;">
+                                S${item.season} • Ep ${item.ep_num}
+                            </span>
+                        </div>
+                        <h3 class="anime-title">${item.title}</h3>
+                    </a>
+                    <!-- Remove Button -->
+                    <button onclick="removeFromHistory('${item.id}', this)" style="position: absolute; top: 5px; right: 5px; z-index: 10; background: rgba(0,0,0,0.7); color: #fff; border: none; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    }
+
+    function removeFromHistory(id, btn) {
+        let history = JSON.parse(localStorage.getItem('animeHistory')) || [];
+        history = history.filter(item => item.id !== id);
+        localStorage.setItem('animeHistory', JSON.stringify(history));
+        // Remove card from UI smoothly
+        btn.closest('.anime-card').remove();
+        if (history.length === 0) document.getElementById('continueWatchingSection').style.display = 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', loadContinueWatching);
 </script>
 {% endblock %}

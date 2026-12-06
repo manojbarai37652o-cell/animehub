@@ -535,10 +535,14 @@
         localStorage.setItem('userGenrePrefs', JSON.stringify(userPrefs));
     }
 
+    // 🛠️ CONTINUE WATCHING TRACKING FIX
     const currentEpData = { 
         id: animeData.id, 
         title: animeData.title, 
         image: animeData.image,
+        season: currentSeason,
+        ep_num: currentEp.num,
+        ep_url: window.location.pathname, 
         timestamp: new Date().getTime() 
     };
     
@@ -547,6 +551,7 @@
     history.unshift(currentEpData);
     history = history.slice(0, 20);
     localStorage.setItem('animeHistory', JSON.stringify(history));
+    // 🛠️ END TRACKING FIX
 
     if (animeId && currentEp.num) {
         const progressData = {
