@@ -9,17 +9,20 @@ BASE_URL = "https://toonstream.us"
 HOME_URL = "https://toonstream.us/home"
 
 DB_FILE = "toonstream_data.json" 
-LIVE_DB_FILE = "database/storage.json" # 🛠️ लाइव डेटाबेस (ताकि पुराने एनीमे स्किप हों)
+LIVE_DB_FILE = "database/storage.json" 
 
-# 🛑 एक बार में सिर्फ 200 नए एनीमे स्क्रैप होंगे
 MAX_ANIME_TO_TEST = 200 
 MAX_EPISODES_TO_CHECK = 9999 
 
-# 🚫 BLACKLIST: यहाँ उन सर्वर्स के नाम लिखो जो बहुत ज्यादा ऐड दिखाते हैं या रीडायरेक्ट करते हैं
 BAD_SERVERS = [
     "ravok.buzz",
     "rubystm.com",
     "filesforever.link"
+]
+
+# 🚫 BLACKLIST: इन एनीमे को ToonStream से कभी स्क्रैप नहीं करना है
+BLACKLIST_ANIME = [
+    "naruto shipp", # 'Naruto Shippuden' aur 'Naruto Shippūden' dono cover ho jayenge
 ]
 
 def load_db():
@@ -58,18 +61,13 @@ def extract_description(soup):
     if meta_desc: return meta_desc.get('content')
     return "No description available."
 
-# 🛠️ NEW FUNCTION: ToonStream ka Access Gateway bypass karne ke liye
 def handle_access_gateway(page):
     try:
-        # Thoda wait karo taaki gateway page load ho jaye
         page.wait_for_timeout(1500)
-        
-        # Check karo ki kya 'Continue' button (id="continueGo") hai
         if page.query_selector('#continueGo'):
             print("            🔓 Access Gateway mila! 'Continue' par click kar rahe hain...")
-            # JS click use kar rahe hain taaki koi ad overlay click ko block na kare
             page.evaluate("document.getElementById('continueGo').click()")
-            page.wait_for_timeout(4000) # Redirect hone aur video page load hone ka wait
+            page.wait_for_timeout(4000)
             print("            ✅ Gateway bypass ho gaya!")
     except Exception as e:
         print(f"            ⚠️ Gateway bypass error: {e}")
@@ -106,6 +104,12 @@ def process_anime_card(page, card, existing_titles, anime_list):
         title = title_tag.get_text(strip=True)
         clean_t = clean_title(title)
         
+        # 🛑 BLACKLIST CHECK: Agar anime blacklist me hai, to skip karo
+        title_lower = title.lower()
+        if any(blacklisted in title_lower for blacklisted in BLACKLIST_ANIME):
+            print(f"   🚫 ब्लैकलिस्ट स्किप (टूटा हुआ है): {title}")
+            return 0
+
         # 🛑 अगर एनीमे पहले से toonstream_data.json या storage.json में है, तो स्किप करो
         if clean_t in existing_titles:
             print(f"   ⏭️ स्किप (पहले से है): {title}")
@@ -128,7 +132,6 @@ def process_anime_card(page, card, existing_titles, anime_list):
             page.goto(original_href, wait_until="domcontentloaded")
             page.wait_for_timeout(2000)
             
-            # 🛠️ FIX: मूवी पेज पर भी गेटवे चेक करो
             handle_access_gateway(page)
             
             detail_soup = BeautifulSoup(page.content(), 'html.parser')
@@ -143,14 +146,13 @@ def process_anime_card(page, card, existing_titles, anime_list):
                     if src.startswith('//'): src = 'https:' + src
                     elif src.startswith('/'): src = BASE_URL + src
                     
-                    # 🚫 खराब सर्वर चेक
                     if any(bad in src for bad in BAD_SERVERS):
                         print(f"         ❌ बैड सर्वर स्किप: {src[:40]}...")
                         continue
                         
                     if src not in valid_srcs:
                         valid_srcs.append(src)
-                    if len(valid_srcs) >= 2: break # सिर्फ 2 सर्वर
+                    if len(valid_srcs) >= 2: break
             
             servers = [{"server": f"Server {j+1}", "url": u} for j, u in enumerate(valid_srcs)]
             print(f"      🌐 Audio: {language} | ✅ {len(servers)} साफ iframe मिले")
@@ -187,7 +189,6 @@ def process_anime_card(page, card, existing_titles, anime_list):
         if '/episode/' in original_href:
             page.goto(original_href, wait_until="domcontentloaded")
             page.wait_for_timeout(2000)
-            # 🛠️ Episode page se series page pe jaane se pehle bhi gateway ho sakta hai
             handle_access_gateway(page)
             
             ep_page_soup = BeautifulSoup(page.content(), 'html.parser')
@@ -217,24 +218,21 @@ def process_anime_card(page, card, existing_titles, anime_list):
                     sn = int(btn.get_attribute('data-season'))
                     if sn not in season_nums:
                         season_nums.append(sn)
-                except:
-                    pass
+                except: pass
             
             print(f"      🔄 इस एनीमे में {len(season_nums)} सीज़न मिले हैं। सभी को स्क्रैप कर रहे हैं...")
             
             for sn in season_nums:
                 try:
-                    # 🛠️ FIX: क्लिक करने से पहले पारदर्शी परत (overlay) को हटाओ
                     page.evaluate("""() => {
                         const overlay = document.getElementById('dontfoid');
                         if (overlay) overlay.remove();
                     }""")
                     
-                    # अब बटन को क्लिक करो
                     btn_to_click = page.query_selector(f'.season-btn[data-season="{sn}"]')
                     if btn_to_click:
                         btn_to_click.click()
-                        page.wait_for_timeout(2500) # सर्वर से एपिसोड लोड होने का इंतज़ार
+                        page.wait_for_timeout(2500) 
                     
                     season_eps = parse_episodes_from_current_page(page)
                     if season_eps:
@@ -258,8 +256,6 @@ def process_anime_card(page, card, existing_titles, anime_list):
                 try:
                     page.goto(ep['url'], wait_until="domcontentloaded")
                     page.wait_for_timeout(2000) 
-                    
-                    # 🛠️ MAIN FIX: Episode page pe gateway bypass karo
                     handle_access_gateway(page)
                     
                     ep_soup = BeautifulSoup(page.content(), 'html.parser')
@@ -271,21 +267,20 @@ def process_anime_card(page, card, existing_titles, anime_list):
                             if src.startswith('//'): src = 'https:' + src
                             elif src.startswith('/'): src = BASE_URL + src
                             
-                            # 🚫 खराब सर्वर चेक (सीरीज़ के लिए)
                             if any(bad in src for bad in BAD_SERVERS):
                                 print(f"            ❌ बैड सर्वर स्किप: {src[:40]}...")
                                 continue
                                 
                             if src not in valid_srcs:
                                 valid_srcs.append(src)
-                            if len(valid_srcs) >= 2: break # सिर्फ 2 सर्वर
+                            if len(valid_srcs) >= 2: break
                     
                     if valid_srcs:
                         ep['video_url'] = valid_srcs[0] 
                         ep['servers'] = [{"server": f"Server {j+1}", "url": u} for j, u in enumerate(valid_srcs)]
                         print(f"            ✅ {len(valid_srcs)} साफ सर्वर मिले")
                     else:
-                        print(f"            ⚠️ कोई सर्वर नहीं मिला (शायद वीडियो उपलब्ध नहीं है)")
+                        print(f"            ⚠️ कोई सर्वर नहीं मिला")
                 except Exception as e:
                     print(f"            ❌ एपिसोड स्क्रैप एरर: {e}")
             
@@ -313,7 +308,7 @@ def process_anime_card(page, card, existing_titles, anime_list):
 
 if __name__ == '__main__':
     print("=" * 60)
-    print("🔥 TOONSTREAM SCRAPER (GATEWAY BYPASS + A-Z + BAD SERVER FILTER)")
+    print("🔥 TOONSTREAM SCRAPER (GATEWAY BYPASS + A-Z + BAD SERVER FILTER + BLACKLIST)")
     print("=" * 60)
 
     db_data = load_db()
@@ -335,9 +330,6 @@ if __name__ == '__main__':
             page = context.new_page()
             page.set_default_timeout(60000)
 
-            # ==========================================
-            # चरण 1: होम पेज स्क्रैपिंग
-            # ==========================================
             print(f"🌐 होमपेज: {HOME_URL}")
             page.goto(HOME_URL, wait_until="domcontentloaded")
             page.wait_for_timeout(4000) 
@@ -353,9 +345,6 @@ if __name__ == '__main__':
                     save_db({"anime_list": anime_list})
                     time.sleep(1)
 
-            # ==========================================
-            # चरण 2: A से Z तक (हर लेटर के 18 पेज तक) स्क्रैपिंग
-            # ==========================================
             if new_anime_added < MAX_ANIME_TO_TEST:
                 print("\n" + "=" * 60)
                 print("🔤 अब A से Z तक के पेज (हर लेटर के 18 पेज) स्क्रैप कर रहे हैं...")
