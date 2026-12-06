@@ -61,7 +61,6 @@
     <!-- ⚠️ यूजर के लिए चेतावनी + Broken Video Report -->
     <div style="text-align: center; font-size: 12px; color: #888; margin-top: 5px; margin-bottom: 15px;">
         <p style="margin-bottom: 8px;">⚠️ Note: If the video redirects you to another site, please press the <b>"Back"</b> button.</p>
-        <!-- 🛠️ ONLY THIS BUTTON TRIGGERS THE DIRECT AD LINK -->
         <button id="reportBrokenBtn" type="button" onclick="window.triggerAdAndReport()" style="background: rgba(239, 68, 68, 0.12); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;">
             <i class="fas fa-exclamation-triangle"></i> Video not working? Report
         </button>
@@ -295,337 +294,319 @@
 
 <!-- 🟢 JAVASCRIPT 🟢 -->
 <script>
-    // 🛠️ ADSTERRA DIRECT LINK TRIGGER FUNCTION (Sirf Report Button ke liye)
-    window.triggerAdAndReport = function() {
-        const adsterraDirectLink = "https://directyp.org/4/d2b39fbde15d7b68b44abb33ed83e114"; 
+    // 🛠️ IIFE (Immediately Invoked Function Expression) - Yeh SPA crash ko rokega
+    (function() {
+        // 🛠️ ADSTERRA DIRECT LINK TRIGGER FUNCTION
+        window.triggerAdAndReport = function() {
+            const adsterraDirectLink = "https://directyp.org/4/d2b39fbde15d7b68b44abb33ed83e114"; 
+            window.open(adsterraDirectLink, '_blank', 'noopener,noreferrer');
+            window.reportBrokenVideo();
+        };
+
+        const metaData = document.getElementById('animeMetaData');
         
-        // 1. Naye safe tab me ad open karo (main tab redirect nahi hoga)
-        window.open(adsterraDirectLink, '_blank', 'noopener,noreferrer');
-        
-        // 2. Sath hi report bhi bhej do
-        window.reportBrokenVideo();
-    };
-
-    const metaData = document.getElementById('animeMetaData');
-    
-    const animeData = {
-        id: metaData.dataset.id,
-        title: metaData.dataset.title,
-        image: metaData.dataset.image
-    };
-    
-    const epNumFromUrl = metaData.dataset.epNum || '1';
-    
-    const currentEp = {
-        title: metaData.dataset.epTitle,
-        num: epNumFromUrl
-    };
-    
-    const animeId = metaData.dataset.id;
-    const currentSeason = metaData.dataset.season;
-    const animeGenres = metaData.dataset.genres;
-
-    // 🟢 LIVE COMMENTS LOGIC 🟢
-    let guestName = localStorage.getItem('animeNestUser');
-    if (!guestName) {
-        guestName = "Guest" + Math.floor(Math.random() * 10000);
-        localStorage.setItem('animeNestUser', guestName);
-    }
-    document.getElementById('currentUserAvatar').src = `https://ui-avatars.com/api/?name=${guestName}&background=a855f7&color=fff`;
-
-    async function loadComments() {
-        const list = document.getElementById('commentsList');
-        try {
-            const res = await fetch(`/api/comments/${animeId}`);
-            const comments = await res.json();
+        if (metaData) {
+            const animeData = {
+                id: metaData.dataset.id,
+                title: metaData.dataset.title,
+                image: metaData.dataset.image
+            };
             
-            if (comments.length === 0) {
-                list.innerHTML = '<p style="color: #888; font-size: 13px; text-align: center; padding: 10px;">No comments yet. Be the first to comment!</p>';
-                return;
+            const epNumFromUrl = metaData.dataset.epNum || '1';
+            const currentEp = {
+                title: metaData.dataset.epTitle,
+                num: epNumFromUrl
+            };
+            
+            const animeId = metaData.dataset.id;
+            const currentSeason = metaData.dataset.season;
+            const animeGenres = metaData.dataset.genres;
+
+            // 🟢 LIVE COMMENTS LOGIC 🟢
+            const localGuestName = localStorage.getItem('animeNestUser') || "Guest" + Math.floor(Math.random() * 10000);
+            const avatarEl = document.getElementById('currentUserAvatar');
+            if (avatarEl) {
+                avatarEl.src = `https://ui-avatars.com/api/?name=${localGuestName}&background=a855f7&color=fff`;
             }
 
-            list.innerHTML = comments.map(c => `
-                <div class="comment-item">
-                    <img src="https://ui-avatars.com/api/?name=${c.username}&background=${c.avatar_color || '0D8ABC'}&color=fff" alt="${c.username}" class="comment-avatar">
-                    <div class="comment-content">
-                        <div class="comment-user">${c.username} <i class="fas fa-check-circle verified-tick"></i></div>
-                        <div class="comment-time">${c.timestamp}</div>
-                        <p class="comment-text">${c.text}</p>
-                        <div class="comment-actions">
-                            <span><i class="far fa-thumbs-up"></i> ${c.likes}</span>
-                            <span><i class="far fa-thumbs-down"></i></span>
-                            <span><i class="far fa-comment"></i> Reply</span>
+            async function loadComments() {
+                const list = document.getElementById('commentsList');
+                if (!list) return;
+                try {
+                    const res = await fetch(`/api/comments/${animeId}`);
+                    const comments = await res.json();
+                    
+                    if (comments.length === 0) {
+                        list.innerHTML = '<p style="color: #888; font-size: 13px; text-align: center; padding: 10px;">No comments yet. Be the first to comment!</p>';
+                        return;
+                    }
+
+                    list.innerHTML = comments.map(c => `
+                        <div class="comment-item">
+                            <img src="https://ui-avatars.com/api/?name=${c.username}&background=${c.avatar_color || '0D8ABC'}&color=fff" alt="${c.username}" class="comment-avatar">
+                            <div class="comment-content">
+                                <div class="comment-user">${c.username} <i class="fas fa-check-circle verified-tick"></i></div>
+                                <div class="comment-time">${c.timestamp}</div>
+                                <p class="comment-text">${c.text}</p>
+                                <div class="comment-actions">
+                                    <span><i class="far fa-thumbs-up"></i> ${c.likes}</span>
+                                    <span><i class="far fa-thumbs-down"></i></span>
+                                    <span><i class="far fa-comment"></i> Reply</span>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-            `).join('');
-        } catch(e) {
-            list.innerHTML = '<p style="color: red; font-size: 13px; text-align: center; padding: 10px;">Failed to load comments.</p>';
-        }
-    }
-
-    async function submitComment() {
-        const input = document.getElementById('commentInput');
-        const btn = document.getElementById('commentSubmitBtn');
-        const text = input.value.trim();
-        
-        if (!text) return;
-        
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
-        
-        try {
-            await fetch(`/api/comments/${animeId}`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ 
-                    text: text, 
-                    username: guestName,
-                    avatar_color: 'a855f7'
-                })
-            });
-            input.value = '';
-            await loadComments();
-        } catch(e) {
-            alert("Error posting comment!");
-        } finally {
-            btn.innerHTML = '<i class="fas fa-paper-plane"></i>';
-        }
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-        loadComments();
-        
-        document.getElementById('commentSubmitBtn').addEventListener('click', submitComment);
-        document.getElementById('commentInput').addEventListener('keypress', (e) => {
-            if(e.key === 'Enter') submitComment();
-        });
-    });
-    // 🟢 END OF COMMENTS LOGIC 🟢
-
-    window.toggleSeasonDropdown = function() {
-        const menu = document.getElementById('season-dropdown-menu');
-        if (menu) {
-            if (menu.style.display === 'none' || menu.style.display === '') {
-                menu.style.display = 'block';
-            } else {
-                menu.style.display = 'none';
+                    `).join('');
+                } catch(e) {
+                    list.innerHTML = '<p style="color: red; font-size: 13px; text-align: center; padding: 10px;">Failed to load comments.</p>';
+                }
             }
-        }
-    };
 
-    window.changeServer = function(url, btn) {
-        const iframe = document.getElementById('videoIframe');
-        if(iframe) iframe.src = url;
-        
-        const btns = document.querySelectorAll('.server-btn');
-        btns.forEach(b => {
-            b.classList.remove('active');
-            b.style.background = 'rgba(255, 255, 255, 0.05)';
-            b.style.color = '#aaa';
-            b.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-            b.style.boxShadow = 'none';
-        });
-        
-        if(btn) {
-            btn.classList.add('active');
-            btn.style.background = '#a855f7';
-            btn.style.color = '#fff';
-            btn.style.borderColor = '#a855f7';
-            btn.style.boxShadow = '0 0 15px rgba(168, 85, 247, 0.4)';
-        }
-    };
+            async function submitComment() {
+                const input = document.getElementById('commentInput');
+                const btn = document.getElementById('commentSubmitBtn');
+                if (!input || !btn) return;
+                
+                const text = input.value.trim();
+                if (!text) return;
+                
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                
+                try {
+                    await fetch(`/api/comments/${animeId}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ text: text, username: localGuestName, avatar_color: 'a855f7' })
+                    });
+                    input.value = '';
+                    await loadComments();
+                } catch(e) {
+                    alert("Error posting comment!");
+                } finally {
+                    btn.innerHTML = '<i class="fas fa-paper-plane"></i>';
+                }
+            }
 
-    document.addEventListener('click', function(e) {
-        const wrapper = document.getElementById('seasonWrapper');
-        const menu = document.getElementById('season-dropdown-menu');
-        if (wrapper && menu && !wrapper.contains(e.target)) {
-            menu.style.display = 'none';
-        }
-    });
-
-    document.addEventListener('DOMContentLoaded', function() {
-        const iframe = document.getElementById('videoIframe');
-        if (iframe) {
-            const newIframe = iframe.cloneNode(true);
-            iframe.parentNode.replaceChild(newIframe, iframe);
-        }
-
-        const firstBtn = document.querySelector('.server-btn');
-        if(firstBtn) firstBtn.click();
-    });
-
-    window.switchTab = function(tabName, btn) {
-        document.querySelectorAll('.watch-tab').forEach(t => t.classList.remove('active'));
-        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('tab-' + tabName).classList.add('active');
-    }
-
-    let watchlist = JSON.parse(localStorage.getItem('animeWatchlist')) || [];
-    const btn = document.getElementById('watchlist-btn');
-    const inList = watchlist.some(item => item.id === animeData.id);
-    if (btn && inList) {
-        btn.innerHTML = '<i class="fas fa-check"></i> In My List';
-        btn.classList.add('active');
-    }
-
-    function toggleWatchlist() {
-        let list = JSON.parse(localStorage.getItem('animeWatchlist')) || [];
-        const index = list.findIndex(item => item.id === animeData.id);
-        const btn = document.getElementById('watchlist-btn');
-        if (index > -1) {
-            list.splice(index, 1);
-            btn.innerHTML = '<i class="fas fa-plus"></i> My List';
-            btn.classList.remove('active');
-        } else {
-            list.push({ id: animeData.id, title: animeData.title, image: animeData.image });
-            btn.innerHTML = '<i class="fas fa-check"></i> In My List';
-            btn.classList.add('active');
-        }
-        localStorage.setItem('animeWatchlist', JSON.stringify(list));
-    }
-
-    let ratings = JSON.parse(localStorage.getItem('animeRatings')) || {};
-    let currentRating = ratings[animeData.id] || 0;
-    const starElements = document.querySelectorAll('#star-rating i');
-
-    function renderStars(rating) {
-        starElements.forEach((s, i) => {
-            if (i < rating) s.className = 'fas fa-star';
-            else s.className = 'far fa-star';
-        });
-        const text = document.getElementById('rating-text');
-        if (text) {
-            if (rating > 0) text.innerText = 'You rated this ' + rating + '/5';
-            else text.innerText = 'Click on a star to rate';
-        }
-    }
-    if(starElements.length > 0) {
-        renderStars(currentRating);
-        starElements.forEach(star => {
-            star.addEventListener('click', function() {
-                const rating = parseInt(this.getAttribute('data-rating'));
-                ratings[animeData.id] = rating;
-                localStorage.setItem('animeRatings', JSON.stringify(ratings));
-                currentRating = rating;
-                renderStars(rating);
+            document.addEventListener('DOMContentLoaded', () => {
+                loadComments();
+                const submitBtn = document.getElementById('commentSubmitBtn');
+                const inputEl = document.getElementById('commentInput');
+                if (submitBtn) submitBtn.addEventListener('click', submitComment);
+                if (inputEl) {
+                    inputEl.addEventListener('keypress', (e) => {
+                        if(e.key === 'Enter') submitComment();
+                    });
+                }
             });
-            star.addEventListener('mouseover', function() {
-                const rating = parseInt(this.getAttribute('data-rating'));
+            // 🟢 END OF COMMENTS LOGIC 🟢
+
+            window.toggleSeasonDropdown = function() {
+                const menu = document.getElementById('season-dropdown-menu');
+                if (menu) {
+                    if (menu.style.display === 'none' || menu.style.display === '') {
+                        menu.style.display = 'block';
+                    } else {
+                        menu.style.display = 'none';
+                    }
+                }
+            };
+
+            window.changeServer = function(url, btn) {
+                const iframe = document.getElementById('videoIframe');
+                if(iframe) iframe.src = url;
+                
+                const btns = document.querySelectorAll('.server-btn');
+                btns.forEach(b => {
+                    b.classList.remove('active');
+                    b.style.background = 'rgba(255, 255, 255, 0.05)';
+                    b.style.color = '#aaa';
+                    b.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                    b.style.boxShadow = 'none';
+                });
+                
+                if(btn) {
+                    btn.classList.add('active');
+                    btn.style.background = '#a855f7';
+                    btn.style.color = '#fff';
+                    btn.style.borderColor = '#a855f7';
+                    btn.style.boxShadow = '0 0 15px rgba(168, 85, 247, 0.4)';
+                }
+            };
+
+            document.addEventListener('click', function(e) {
+                const wrapper = document.getElementById('seasonWrapper');
+                const menu = document.getElementById('season-dropdown-menu');
+                if (wrapper && menu && !wrapper.contains(e.target)) {
+                    menu.style.display = 'none';
+                }
+            });
+
+            document.addEventListener('DOMContentLoaded', function() {
+                const iframe = document.getElementById('videoIframe');
+                if (iframe) {
+                    const newIframe = iframe.cloneNode(true);
+                    iframe.parentNode.replaceChild(newIframe, iframe);
+                }
+                const firstBtn = document.querySelector('.server-btn');
+                if(firstBtn) firstBtn.click();
+            });
+
+            window.switchTab = function(tabName, btn) {
+                document.querySelectorAll('.watch-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                if(btn) btn.classList.add('active');
+                const tabEl = document.getElementById('tab-' + tabName);
+                if (tabEl) tabEl.classList.add('active');
+            }
+
+            let watchlist = JSON.parse(localStorage.getItem('animeWatchlist')) || [];
+            const wlBtn = document.getElementById('watchlist-btn');
+            const inList = watchlist.some(item => item.id === animeData.id);
+            if (wlBtn && inList) {
+                wlBtn.innerHTML = '<i class="fas fa-check"></i> In My List';
+                wlBtn.classList.add('active');
+            }
+
+            window.toggleWatchlist = function() {
+                let list = JSON.parse(localStorage.getItem('animeWatchlist')) || [];
+                const index = list.findIndex(item => item.id === animeData.id);
+                const b = document.getElementById('watchlist-btn');
+                if (!b) return;
+                if (index > -1) {
+                    list.splice(index, 1);
+                    b.innerHTML = '<i class="fas fa-plus"></i> My List';
+                    b.classList.remove('active');
+                } else {
+                    list.push({ id: animeData.id, title: animeData.title, image: animeData.image });
+                    b.innerHTML = '<i class="fas fa-check"></i> In My List';
+                    b.classList.add('active');
+                }
+                localStorage.setItem('animeWatchlist', JSON.stringify(list));
+            }
+
+            let ratings = JSON.parse(localStorage.getItem('animeRatings')) || {};
+            let currentRating = ratings[animeData.id] || 0;
+            const starElements = document.querySelectorAll('#star-rating i');
+
+            function renderStars(rating) {
                 starElements.forEach((s, i) => {
                     if (i < rating) s.className = 'fas fa-star';
                     else s.className = 'far fa-star';
                 });
-            });
-        });
-        const sr = document.getElementById('star-rating');
-        if (sr) {
-            sr.addEventListener('mouseleave', function() {
-                renderStars(currentRating);
-            });
-        }
-    }
-
-    if (animeGenres) {
-        let userPrefs = JSON.parse(localStorage.getItem('userGenrePrefs')) || {};
-        let genresArray = animeGenres.split('•').map(g => g.trim());
-        genresArray.forEach(genre => {
-            userPrefs[genre] = (userPrefs[genre] || 0) + 1;
-        });
-        localStorage.setItem('userGenrePrefs', JSON.stringify(userPrefs));
-    }
-
-    // 🛠️ CONTINUE WATCHING TRACKING FIX
-    const currentEpData = { 
-        id: animeData.id, 
-        title: animeData.title, 
-        image: animeData.image,
-        season: currentSeason,
-        ep_num: currentEp.num,
-        ep_url: window.location.pathname, 
-        timestamp: new Date().getTime() 
-    };
-    
-    let history = JSON.parse(localStorage.getItem('animeHistory')) || [];
-    history = history.filter(item => item.id !== currentEpData.id);
-    history.unshift(currentEpData);
-    history = history.slice(0, 20);
-    localStorage.setItem('animeHistory', JSON.stringify(history));
-    // 🛠️ END TRACKING FIX
-
-    if (animeId && currentEp.num) {
-        const progressData = {
-            anime_id: animeId,
-            season: currentSeason,
-            episode: currentEp.num,
-            timestamp: 0,
-            duration: 1
-        };
-        fetch('/api/save_progress', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-            body: JSON.stringify(progressData)
-        })
-        .then(response => response.json())
-        .then(data => console.log('Progress saved:', data))
-        .catch(error => console.error('Error saving progress:', error));
-    }
-
-    // ⚠️ BROKEN VIDEO REPORT LOGIC ⚠️
-    window.reportBrokenVideo = async function() {
-        const btn = document.getElementById('reportBrokenBtn');
-        const statusMsg = document.getElementById('reportStatusMsg');
-        const meta = document.getElementById('animeMetaData');
-        if (!btn || !meta) return;
-
-        const cooldownKey = `report_cd_${meta.dataset.id}_${meta.dataset.season}_${meta.dataset.epNum}`;
-        const lastReport = parseInt(localStorage.getItem(cooldownKey) || '0', 10);
-        const now = Date.now();
-        const fiveMins = 5 * 60 * 1000;
-
-        if (now - lastReport < fiveMins) {
-            const minsLeft = Math.ceil((fiveMins - (now - lastReport)) / 60000);
-            statusMsg.style.display = 'block';
-            statusMsg.style.color = '#fbbf24';
-            statusMsg.textContent = `⏳ Report already sent! Please wait ${minsLeft} min(s).`;
-            return;
-        }
-
-        btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending report...';
-
-        try {
-            const res = await fetch('/api/telegram-alert', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    type: 'broken_video',
-                    title: meta.dataset.title,
-                    season: meta.dataset.season,
-                    episode: meta.dataset.epNum,
-                    url: window.location.href
-                })
-            });
-            const data = await res.json();
-            if (data.ok) {
-                localStorage.setItem(cooldownKey, String(now));
-                btn.innerHTML = '<i class="fas fa-check"></i> Reported';
-                btn.style.background = 'rgba(34, 197, 94, 0.15)';
-                btn.style.color = '#4ade80';
-                btn.style.borderColor = 'rgba(34, 197, 94, 0.4)';
-                statusMsg.style.display = 'block';
-                statusMsg.style.color = '#4ade80';
-                statusMsg.textContent = '✅ Thanks! Report sent to Admin.';
-            } else {
-                throw new Error(data.error || 'Failed');
+                const text = document.getElementById('rating-text');
+                if (text) {
+                    if (rating > 0) text.innerText = 'You rated this ' + rating + '/5';
+                    else text.innerText = 'Click on a star to rate';
+                }
             }
-        } catch (err) {
-            btn.disabled = false;
-            btn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Video not working? Report';
-            statusMsg.style.display = 'block';
-            statusMsg.style.color = '#f87171';
-            statusMsg.textContent = '❌ Failed to send report. Try again.';
+            if(starElements.length > 0) {
+                renderStars(currentRating);
+                starElements.forEach(star => {
+                    star.addEventListener('click', function() {
+                        const rating = parseInt(this.getAttribute('data-rating'));
+                        ratings[animeData.id] = rating;
+                        localStorage.setItem('animeRatings', JSON.stringify(ratings));
+                        currentRating = rating;
+                        renderStars(rating);
+                    });
+                    star.addEventListener('mouseover', function() {
+                        const rating = parseInt(this.getAttribute('data-rating'));
+                        starElements.forEach((s, i) => {
+                            if (i < rating) s.className = 'fas fa-star';
+                            else s.className = 'far fa-star';
+                        });
+                    });
+                });
+                const sr = document.getElementById('star-rating');
+                if (sr) {
+                    sr.addEventListener('mouseleave', function() {
+                        renderStars(currentRating);
+                    });
+                }
+            }
+
+            if (animeGenres) {
+                let userPrefs = JSON.parse(localStorage.getItem('userGenrePrefs')) || {};
+                let genresArray = animeGenres.split('•').map(g => g.trim());
+                genresArray.forEach(genre => {
+                    userPrefs[genre] = (userPrefs[genre] || 0) + 1;
+                });
+                localStorage.setItem('userGenrePrefs', JSON.stringify(userPrefs));
+            }
+
+            // 🛠️ CONTINUE WATCHING TRACKING FIX
+            const currentEpData = { 
+                id: animeData.id, 
+                title: animeData.title, 
+                image: animeData.image,
+                season: currentSeason,
+                ep_num: currentEp.num,
+                ep_url: window.location.pathname, 
+                timestamp: new Date().getTime() 
+            };
+            
+            let animeHistory = JSON.parse(localStorage.getItem('animeHistory')) || [];
+            animeHistory = animeHistory.filter(item => item.id !== currentEpData.id);
+            animeHistory.unshift(currentEpData);
+            animeHistory = animeHistory.slice(0, 20);
+            localStorage.setItem('animeHistory', JSON.stringify(animeHistory));
+            // 🛠️ END TRACKING FIX
+
+            // ⚠️ BROKEN VIDEO REPORT LOGIC ⚠️
+            window.reportBrokenVideo = async function() {
+                const btn = document.getElementById('reportBrokenBtn');
+                const statusMsg = document.getElementById('reportStatusMsg');
+                if (!btn || !metaData) return;
+
+                const cooldownKey = `report_cd_${metaData.dataset.id}_${metaData.dataset.season}_${metaData.dataset.epNum}`;
+                const lastReport = parseInt(localStorage.getItem(cooldownKey) || '0', 10);
+                const now = Date.now();
+                const fiveMins = 5 * 60 * 1000;
+
+                if (now - lastReport < fiveMins) {
+                    const minsLeft = Math.ceil((fiveMins - (now - lastReport)) / 60000);
+                    statusMsg.style.display = 'block';
+                    statusMsg.style.color = '#fbbf24';
+                    statusMsg.textContent = `⏳ Report already sent! Please wait ${minsLeft} min(s).`;
+                    return;
+                }
+
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending report...';
+
+                try {
+                    const res = await fetch('/api/telegram-alert', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            type: 'broken_video',
+                            title: metaData.dataset.title,
+                            season: metaData.dataset.season,
+                            episode: metaData.dataset.epNum,
+                            url: window.location.href
+                        })
+                    });
+                    const data = await res.json();
+                    if (data.ok) {
+                        localStorage.setItem(cooldownKey, String(now));
+                        btn.innerHTML = '<i class="fas fa-check"></i> Reported';
+                        btn.style.background = 'rgba(34, 197, 94, 0.15)';
+                        btn.style.color = '#4ade80';
+                        btn.style.borderColor = 'rgba(34, 197, 94, 0.4)';
+                        statusMsg.style.display = 'block';
+                        statusMsg.style.color = '#4ade80';
+                        statusMsg.textContent = '✅ Thanks! Report sent to Admin.';
+                    } else {
+                        throw new Error(data.error || 'Failed');
+                    }
+                } catch (err) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Video not working? Report';
+                    statusMsg.style.display = 'block';
+                    statusMsg.style.color = '#f87171';
+                    statusMsg.textContent = '❌ Failed to send report. Try again.';
+                }
+            };
         }
-    };
+    })();
 </script>
 {% endblock %}
