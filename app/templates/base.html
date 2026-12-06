@@ -57,7 +57,17 @@
     <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.7/dist/hls.min.js"></script>
 
     <style>
-        /* ... (Tumhara saara purana CSS yahan waisa hi rahega) ... */
+        /* 🛠️ FAST UI FIX: Remove mobile tap delay and blue highlight */
+        * { -webkit-tap-highlight-color: transparent; }
+        button, a, .nav-item, .anime-card, .server-btn, .play-btn-new, .btn-watch-hero, .chat-msg-item {
+            touch-action: manipulation; 
+        }
+        /* Add instant press effect */
+        button:active, a:active, .nav-item:active, .anime-card:active, .server-btn:active, .play-btn-new:active {
+            transform: scale(0.96);
+            transition: transform 0.05s ease;
+        }
+
         #splash-screen {
             position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
             background: radial-gradient(circle at center, #1a1a2e 0%, #0b0f19 100%);
@@ -472,7 +482,7 @@
 
         function openSearch() {
             document.getElementById('searchOverlay').classList.add('active');
-            setTimeout(() => { document.getElementById('searchInput').focus(); }, 100);
+            setTimeout(() => { document.getElementById('searchInput').focus(); }, 50); // 🔥 Reduced to 50ms
             document.getElementById('searchResultsContainer').style.display = 'none';
             document.getElementById('defaultSearchContent').style.display = 'block';
             document.getElementById('liveSearchResults').style.display = 'none';
@@ -675,15 +685,24 @@
             });
         }
 
+        // 🛠️ FAST SPA LOADER (No delay)
         function showSpaLoader() {
             const loader = document.getElementById('spaLoader');
-            if (loader) { loader.style.width = '0%'; loader.style.opacity = '1'; setTimeout(() => { loader.style.width = '70%'; }, 50); }
+            if (loader) { 
+                loader.style.transition = 'none';
+                loader.style.width = '70%'; 
+                loader.style.opacity = '1'; 
+            }
         }
         function hideSpaLoader() {
             const loader = document.getElementById('spaLoader');
             if (loader) {
+                loader.style.transition = 'width 0.3s ease, opacity 0.3s ease';
                 loader.style.width = '100%';
-                setTimeout(() => { loader.style.opacity = '0'; setTimeout(() => { loader.style.width = '0%'; }, 300); }, 200);
+                setTimeout(() => { 
+                    loader.style.opacity = '0'; 
+                    setTimeout(() => { loader.style.width = '0%'; }, 300); 
+                }, 200);
             }
         }
 
