@@ -59,7 +59,7 @@
     <style>
         /* 🛠️ FAST UI FIX: Remove mobile tap delay and blue highlight */
         * { -webkit-tap-highlight-color: transparent; }
-        button, a, .nav-item, .anime-card, .server-btn, .play-btn-new, .btn-watch-hero, .chat-msg-item {
+        button, a, .nav-item, .anime-card, .server-btn, .play-btn-new, .btn-watch-hero, .chat-msg-item, .emoji-picker span {
             touch-action: manipulation; 
         }
         button:active, a:active, .nav-item:active, .anime-card:active, .server-btn:active, .play-btn-new:active {
@@ -235,7 +235,7 @@
         }
 
         /* ========================================== */
-        /* 🛠️ NAYA: PREMIUM LIVE CHAT UI (From Screenshot) */
+        /* 🛠️ NAYA: PREMIUM LIVE CHAT UI */
         /* ========================================== */
         .chat-drawer {
             position: fixed; top: 0; right: -350px; width: 350px; height: 100vh;
@@ -271,7 +271,7 @@
         
         .chat-header-actions { display: flex; align-items: center; gap: 10px; }
         .chat-header-actions button {
-            background: transparent; border: none; color: #d1d5db; font-size: 18px; cursor: pointer;
+            background: transparent; border: none; color: #d1d5db; font-size: 20px; cursor: pointer;
         }
 
         /* Chat Messages Area */
@@ -313,12 +313,18 @@
             padding: 15px 20px; background: rgba(17, 24, 39, 0.95);
             border-top: 1px solid rgba(168, 85, 247, 0.2);
             display: flex; align-items: center; gap: 10px;
+            position: relative; /* For emoji picker */
         }
         .chat-input-wrapper {
             flex: 1; display: flex; align-items: center; background: rgba(0,0,0,0.4);
             border: 1px solid rgba(168, 85, 247, 0.4); border-radius: 25px; padding: 8px 15px;
         }
-        .chat-input-wrapper i.emoji-icon { color: #a855f7; font-size: 20px; cursor: pointer; margin-right: 10px; }
+        .chat-input-wrapper i.emoji-icon { 
+            color: #a855f7; font-size: 20px; cursor: pointer; margin-right: 10px; 
+            transition: transform 0.2s; 
+        }
+        .chat-input-wrapper i.emoji-icon:hover { transform: scale(1.1); }
+        
         .chat-input-wrapper input {
             flex: 1; background: transparent; border: none; color: #fff; outline: none; font-size: 14px;
         }
@@ -331,6 +337,26 @@
             transition: transform 0.2s;
         }
         .chat-send-btn:active { transform: scale(0.9); }
+
+        /* Emoji Picker */
+        .emoji-picker {
+            position: absolute;
+            bottom: 80px;
+            left: 20px;
+            background: rgba(30, 15, 50, 0.95);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            border-radius: 12px;
+            padding: 10px;
+            display: none;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        .emoji-picker span {
+            font-size: 24px; cursor: pointer; text-align: center; transition: transform 0.1s;
+        }
+        .emoji-picker span:active { transform: scale(0.8); }
     </style>
 
     <script>
@@ -464,7 +490,7 @@
                 </div>
             </div>
             <div class="chat-header-actions">
-                <button><i class="fas fa-pen"></i></button>
+                <!-- 🛠️ Pencil icon removed -->
                 <button onclick="toggleChat()"><i class="fas fa-times"></i></button>
             </div>
         </div>
@@ -476,8 +502,25 @@
         </div>
         
         <div class="chat-input-area">
+            <!-- Emoji Picker Container -->
+            <div class="emoji-picker" id="emojiPicker">
+                <span onclick="addEmoji('😀')">😀</span>
+                <span onclick="addEmoji('😂')">😂</span>
+                <span onclick="addEmoji('😍')">😍</span>
+                <span onclick="addEmoji('🔥')">🔥</span>
+                <span onclick="addEmoji('👍')">👍</span>
+                <span onclick="addEmoji('🙏')">🙏</span>
+                <span onclick="addEmoji('❤️')">❤️</span>
+                <span onclick="addEmoji('😎')">😎</span>
+                <span onclick="addEmoji('😭')">😭</span>
+                <span onclick="addEmoji('🤔')">🤔</span>
+                <span onclick="addEmoji('👀')">👀</span>
+                <span onclick="addEmoji('✨')">✨</span>
+            </div>
+
             <div class="chat-input-wrapper">
-                <i class="far fa-smile emoji-icon"></i>
+                <!-- 🛠️ Added onclick to emoji icon -->
+                <i class="far fa-smile emoji-icon" onclick="toggleEmojiPicker()"></i>
                 <input type="text" id="chatInput" placeholder="Type a message..." maxlength="200" onkeypress="if(event.key === 'Enter') sendChatMessage()">
             </div>
             <button class="chat-send-btn" onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
@@ -852,7 +895,6 @@
                 const container = document.getElementById('chatMessages');
                 
                 if (messages.length !== lastMessageCount) {
-                    // Keep the "Today" divider, then append messages
                     let html = '<div class="chat-divider"><span>Today</span></div>';
                     
                     html += messages.map(m => `
@@ -888,6 +930,7 @@
                 
                 if (data.ok) {
                     input.value = '';
+                    document.getElementById('emojiPicker').style.display = 'none'; // Close emoji picker on send
                     fetchChatMessages(); 
                 } else {
                     alert(data.error || "Failed to send");
@@ -899,6 +942,27 @@
                 input.focus();
             }
         }
+
+        // 🛠️ EMOJI PICKER FUNCTIONS
+        function toggleEmojiPicker() {
+            const picker = document.getElementById('emojiPicker');
+            picker.style.display = picker.style.display === 'none' || picker.style.display === '' ? 'grid' : 'none';
+        }
+
+        function addEmoji(emoji) {
+            const input = document.getElementById('chatInput');
+            input.value += emoji;
+            input.focus();
+        }
+
+        // Close emoji picker when clicking outside
+        document.addEventListener('click', function(e) {
+            const picker = document.getElementById('emojiPicker');
+            const emojiBtn = e.target.closest('.emoji-icon');
+            if (picker && picker.style.display === 'grid' && !picker.contains(e.target) && !emojiBtn) {
+                picker.style.display = 'none';
+            }
+        });
     </script>
 
     <script>
