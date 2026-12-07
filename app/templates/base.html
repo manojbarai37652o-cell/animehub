@@ -62,7 +62,6 @@
         button, a, .nav-item, .anime-card, .server-btn, .play-btn-new, .btn-watch-hero, .chat-msg-item {
             touch-action: manipulation; 
         }
-        /* Add instant press effect */
         button:active, a:active, .nav-item:active, .anime-card:active, .server-btn:active, .play-btn-new:active {
             transform: scale(0.96);
             transition: transform 0.05s ease;
@@ -230,20 +229,20 @@
             margin-top: 5px;
         }
 
-        /* 🛠️ FIX: Hide default clear button for input type="search" */
         input[type="search"]::-webkit-search-cancel-button {
             -webkit-appearance: none;
             appearance: none;
         }
 
         /* ========================================== */
-        /* 🛠️ NAYA: LIVE CHAT UI CSS (Floating button removed) */
+        /* 🛠️ NAYA: PREMIUM LIVE CHAT UI (From Screenshot) */
         /* ========================================== */
         .chat-drawer {
-            position: fixed; top: 0; right: -350px; width: 320px; height: 100vh;
-            background: #111827; z-index: 100000; display: flex; flex-direction: column;
-            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: -5px 0 25px rgba(0,0,0,0.5);
-            border-left: 1px solid rgba(255,255,255,0.1);
+            position: fixed; top: 0; right: -350px; width: 350px; height: 100vh;
+            background: linear-gradient(135deg, #170726 0%, #0b0f19 100%);
+            z-index: 100000; display: flex; flex-direction: column;
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: -5px 0 25px rgba(0,0,0,0.8);
+            border-left: 1px solid rgba(168, 85, 247, 0.2);
         }
         .chat-drawer.open { right: 0; }
 
@@ -251,40 +250,87 @@
             .chat-drawer { width: 100%; right: -100%; }
         }
 
+        /* Chat Header */
         .chat-header {
             display: flex; justify-content: space-between; align-items: center;
-            padding: 15px; background: #1f2937; border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 15px 20px; background: rgba(30, 15, 50, 0.85); 
+            border-bottom: 1px solid rgba(168, 85, 247, 0.3);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border-radius: 0 0 15px 15px;
         }
-        .chat-header h3 { margin: 0; font-size: 16px; color: #fff; }
-        .chat-close-btn { background: none; border: none; color: #9ca3af; font-size: 20px; cursor: pointer; }
+        .chat-header-left { display: flex; align-items: center; gap: 12px; }
+        .chat-header-icon {
+            background: linear-gradient(135deg, #a855f7, #7e22ce);
+            width: 36px; height: 36px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 18px; box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+        }
+        .chat-header-text h3 { margin: 0; font-size: 18px; color: #fff; font-weight: 700; }
+        .chat-header-text h3 span { color: #a855f7; }
+        .chat-header-text p { margin: 0; font-size: 12px; color: #9ca3af; }
+        
+        .chat-header-actions { display: flex; align-items: center; gap: 10px; }
+        .chat-header-actions button {
+            background: transparent; border: none; color: #d1d5db; font-size: 18px; cursor: pointer;
+        }
 
+        /* Chat Messages Area */
         .chat-messages {
-            flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+            flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px;
+            scrollbar-width: thin; scrollbar-color: #a855f7 transparent;
         }
-        .chat-msg-item { display: flex; gap: 8px; }
+        .chat-messages::-webkit-scrollbar { width: 6px; }
+        .chat-messages::-webkit-scrollbar-thumb { background: #a855f7; border-radius: 10px; }
+
+        /* Today Divider */
+        .chat-divider {
+            display: flex; align-items: center; text-align: center; color: #a855f7; font-size: 13px; margin: 10px 0;
+        }
+        .chat-divider::before, .chat-divider::after {
+            content: ''; flex: 1; border-bottom: 1px solid rgba(168, 85, 247, 0.3);
+        }
+        .chat-divider span { padding: 0 10px; font-weight: 600; }
+
+        /* Individual Message */
+        .chat-msg-item { display: flex; gap: 12px; }
         .chat-msg-avatar {
-            width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            color: #fff; font-size: 12px; font-weight: bold; flex-shrink: 0;
+            width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 15px; font-weight: bold; flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
         }
         .chat-msg-content { display: flex; flex-direction: column; }
-        .chat-msg-user { font-size: 11px; color: #9ca3af; margin-bottom: 2px; }
+        .chat-msg-user { font-size: 12px; color: #d1d5db; margin-bottom: 4px; font-weight: 600; }
+        .chat-msg-user span { font-weight: 400; color: #6b7280; margin-left: 4px; font-size: 11px; }
         .chat-msg-text {
-            background: #1f2937; color: #e5e7eb; padding: 8px 12px; border-radius: 0 12px 12px 12px;
-            font-size: 13px; word-break: break-word; margin: 0;
+            background: rgba(31, 41, 55, 0.9); color: #f3f4f6; padding: 10px 16px; 
+            border-radius: 4px 16px 16px 16px;
+            font-size: 14px; word-break: break-word; margin: 0; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.05);
         }
 
+        /* Chat Input Area */
         .chat-input-area {
-            padding: 10px; background: #1f2937; border-top: 1px solid rgba(255,255,255,0.1);
-            display: flex; gap: 8px;
+            padding: 15px 20px; background: rgba(17, 24, 39, 0.95);
+            border-top: 1px solid rgba(168, 85, 247, 0.2);
+            display: flex; align-items: center; gap: 10px;
         }
-        .chat-input-area input {
-            flex: 1; background: #111827; border: 1px solid rgba(255,255,255,0.2); border-radius: 20px;
-            padding: 8px 12px; color: #fff; outline: none; font-size: 13px;
+        .chat-input-wrapper {
+            flex: 1; display: flex; align-items: center; background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(168, 85, 247, 0.4); border-radius: 25px; padding: 8px 15px;
         }
-        .chat-input-area button {
-            background: #a855f7; border: none; border-radius: 50%; width: 36px; height: 36px;
-            color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center;
+        .chat-input-wrapper i.emoji-icon { color: #a855f7; font-size: 20px; cursor: pointer; margin-right: 10px; }
+        .chat-input-wrapper input {
+            flex: 1; background: transparent; border: none; color: #fff; outline: none; font-size: 14px;
         }
+        .chat-input-wrapper input::placeholder { color: #6b7280; }
+        .chat-send-btn {
+            background: linear-gradient(135deg, #a855f7, #7e22ce); border: none; border-radius: 50%; 
+            width: 44px; height: 44px; color: #fff; cursor: pointer; 
+            display: flex; align-items: center; justify-content: center; font-size: 18px;
+            box-shadow: 0 4px 10px rgba(168, 85, 247, 0.4);
+            transition: transform 0.2s;
+        }
+        .chat-send-btn:active { transform: scale(0.9); }
     </style>
 
     <script>
@@ -407,16 +453,34 @@
         <span>&copy; 2024 AnimeNest. All rights reserved.</span>
     </div>
 
-    <!-- 🛠️ CHAT DRAWER HTML (Yahan hai) -->
+    <!-- 🛠️ NAYA: PREMIUM CHAT UI HTML -->
     <div class="chat-drawer" id="chatDrawer">
         <div class="chat-header">
-            <h3><i class="fas fa-globe"></i> Live Chat</h3>
-            <button class="chat-close-btn" onclick="toggleChat()"><i class="fas fa-times"></i></button>
+            <div class="chat-header-left">
+                <div class="chat-header-icon"><i class="fas fa-comment-dots"></i></div>
+                <div class="chat-header-text">
+                    <h3>Live <span>Chat</span></h3>
+                    <p>Community Chat</p>
+                </div>
+            </div>
+            <div class="chat-header-actions">
+                <button><i class="fas fa-pen"></i></button>
+                <button onclick="toggleChat()"><i class="fas fa-times"></i></button>
+            </div>
         </div>
-        <div class="chat-messages" id="chatMessages"></div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <!-- Today Divider (Static for now) -->
+            <div class="chat-divider"><span>Today</span></div>
+            <!-- Dynamic Messages injected here -->
+        </div>
+        
         <div class="chat-input-area">
-            <input type="text" id="chatInput" placeholder="Type a message..." maxlength="200" onkeypress="if(event.key === 'Enter') sendChatMessage()">
-            <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+            <div class="chat-input-wrapper">
+                <i class="far fa-smile emoji-icon"></i>
+                <input type="text" id="chatInput" placeholder="Type a message..." maxlength="200" onkeypress="if(event.key === 'Enter') sendChatMessage()">
+            </div>
+            <button class="chat-send-btn" onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
         </div>
     </div>
 
@@ -434,7 +498,6 @@
                 <i class="fas fa-history"></i>
                 <span>History</span>
             </a>
-            <!-- 🛠️ NAYA: CHAT BUTTON IN BOTTOM NAV -->
             <a href="javascript:void(0)" onclick="toggleChat()" class="nav-item">
                 <i class="fas fa-comments"></i>
                 <span>Chat</span>
@@ -482,7 +545,7 @@
 
         function openSearch() {
             document.getElementById('searchOverlay').classList.add('active');
-            setTimeout(() => { document.getElementById('searchInput').focus(); }, 50); // 🔥 Reduced to 50ms
+            setTimeout(() => { document.getElementById('searchInput').focus(); }, 50);
             document.getElementById('searchResultsContainer').style.display = 'none';
             document.getElementById('defaultSearchContent').style.display = 'block';
             document.getElementById('liveSearchResults').style.display = 'none';
@@ -533,7 +596,6 @@
 
         function clearRecentSearches() { localStorage.removeItem('recentSearches'); renderRecentSearches(); }
 
-        // 🛠️ FIX: Global search submit function
         window.submitGlobalSearch = function() {
             const searchInput = document.getElementById('searchInput');
             const query = searchInput.value.trim();
@@ -596,7 +658,6 @@
             }, 300);
         });
 
-        // 🛠️ FIX: keypress ko keydown me badla
         searchInput.addEventListener('keydown', function(e) {
             if (e.key === 'Enter' || e.keyCode === 13) {
                 e.preventDefault();
@@ -685,7 +746,6 @@
             });
         }
 
-        // 🛠️ FAST SPA LOADER (No delay)
         function showSpaLoader() {
             const loader = document.getElementById('spaLoader');
             if (loader) { 
@@ -761,7 +821,7 @@
             else { loadPageContent(window.location.pathname, false); }
         });
 
-        // 🛠️ NAYA: CHAT JS LOGIC
+        // 🛠️ NAYA: PREMIUM CHAT JS LOGIC
         let chatOpen = false;
         let chatInterval = null;
         let lastMessageCount = 0;
@@ -778,7 +838,6 @@
             if (chatOpen) {
                 drawer.classList.add('open');
                 fetchChatMessages();
-                // Smart Polling: Only fetch when open
                 chatInterval = setInterval(fetchChatMessages, 5000); 
             } else {
                 drawer.classList.remove('open');
@@ -793,17 +852,21 @@
                 const container = document.getElementById('chatMessages');
                 
                 if (messages.length !== lastMessageCount) {
-                    container.innerHTML = messages.map(m => `
+                    // Keep the "Today" divider, then append messages
+                    let html = '<div class="chat-divider"><span>Today</span></div>';
+                    
+                    html += messages.map(m => `
                         <div class="chat-msg-item">
                             <div class="chat-msg-avatar" style="background: #${m.avatar_color}">${m.username.charAt(0).toUpperCase()}</div>
                             <div class="chat-msg-content">
-                                <span class="chat-msg-user">${m.username} • ${m.timestamp}</span>
+                                <span class="chat-msg-user">${m.username} <span>• ${m.timestamp}</span></span>
                                 <p class="chat-msg-text">${m.text}</p>
                             </div>
                         </div>
                     `).join('');
+                    
+                    container.innerHTML = html;
                     lastMessageCount = messages.length;
-                    // Auto scroll to bottom
                     container.scrollTop = container.scrollHeight;
                 }
             } catch(e) { console.error("Chat fetch error", e); }
@@ -825,7 +888,7 @@
                 
                 if (data.ok) {
                     input.value = '';
-                    fetchChatMessages(); // Instantly reload
+                    fetchChatMessages(); 
                 } else {
                     alert(data.error || "Failed to send");
                 }
