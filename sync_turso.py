@@ -45,4 +45,4 @@ def sync_to_turso():
         print(f"❌ Error syncing: {e}")
 
 if __name__ == "__main__":
-    sync_to_turso()
+    sync_to_turso() 
