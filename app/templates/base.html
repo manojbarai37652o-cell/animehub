@@ -235,7 +235,7 @@
         }
 
         /* ========================================== */
-        /* 🛠️ NAYA: PREMIUM LIVE CHAT UI */
+        /* 🛠️ NAYA: PREMIUM LIVE CHAT UI (WhatsApp Style) */
         /* ========================================== */
         .chat-drawer {
             position: fixed; top: 0; right: -350px; width: 350px; height: 100vh;
@@ -282,23 +282,14 @@
         .chat-messages::-webkit-scrollbar { width: 6px; }
         .chat-messages::-webkit-scrollbar-thumb { background: #a855f7; border-radius: 10px; }
 
-        /* Today Divider */
-        .chat-divider {
-            display: flex; align-items: center; text-align: center; color: #a855f7; font-size: 13px; margin: 10px 0;
-        }
-        .chat-divider::before, .chat-divider::after {
-            content: ''; flex: 1; border-bottom: 1px solid rgba(168, 85, 247, 0.3);
-        }
-        .chat-divider span { padding: 0 10px; font-weight: 600; }
-
         /* Individual Message */
-        .chat-msg-item { display: flex; gap: 12px; }
+        .chat-msg-item { display: flex; gap: 12px; width: 100%; }
         .chat-msg-avatar {
             width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
             color: #fff; font-size: 15px; font-weight: bold; flex-shrink: 0;
             box-shadow: 0 2px 8px rgba(0,0,0,0.5);
         }
-        .chat-msg-content { display: flex; flex-direction: column; }
+        .chat-msg-content { display: flex; flex-direction: column; max-width: 80%; align-items: flex-start; }
         .chat-msg-user { font-size: 12px; color: #d1d5db; margin-bottom: 4px; font-weight: 600; }
         .chat-msg-user span { font-weight: 400; color: #6b7280; margin-left: 4px; font-size: 11px; }
         .chat-msg-text {
@@ -308,12 +299,23 @@
             border: 1px solid rgba(255,255,255,0.05);
         }
 
+        /* WhatsApp Style: My Messages (Right Aligned) */
+        .chat-msg-item.my-msg { justify-content: flex-end; }
+        .my-msg .chat-msg-content { align-items: flex-end; }
+        .my-msg .chat-msg-text { 
+            background: linear-gradient(135deg, #a855f7, #7e22ce); 
+            color: #fff; 
+            border-radius: 16px 4px 16px 16px; 
+            border: none;
+            box-shadow: 0 2px 5px rgba(168, 85, 247, 0.3);
+        }
+
         /* Chat Input Area */
         .chat-input-area {
             padding: 15px 20px; background: rgba(17, 24, 39, 0.95);
             border-top: 1px solid rgba(168, 85, 247, 0.2);
             display: flex; align-items: center; gap: 10px;
-            position: relative; /* For emoji picker */
+            position: relative;
         }
         .chat-input-wrapper {
             flex: 1; display: flex; align-items: center; background: rgba(0,0,0,0.4);
@@ -490,14 +492,11 @@
                 </div>
             </div>
             <div class="chat-header-actions">
-                <!-- 🛠️ Pencil icon removed -->
                 <button onclick="toggleChat()"><i class="fas fa-times"></i></button>
             </div>
         </div>
         
         <div class="chat-messages" id="chatMessages">
-            <!-- Today Divider (Static for now) -->
-            <div class="chat-divider"><span>Today</span></div>
             <!-- Dynamic Messages injected here -->
         </div>
         
@@ -519,7 +518,6 @@
             </div>
 
             <div class="chat-input-wrapper">
-                <!-- 🛠️ Added onclick to emoji icon -->
                 <i class="far fa-smile emoji-icon" onclick="toggleEmojiPicker()"></i>
                 <input type="text" id="chatInput" placeholder="Type a message..." maxlength="200" onkeypress="if(event.key === 'Enter') sendChatMessage()">
             </div>
@@ -864,7 +862,7 @@
             else { loadPageContent(window.location.pathname, false); }
         });
 
-        // 🛠️ NAYA: PREMIUM CHAT JS LOGIC
+        // 🛠️ NAYA: PREMIUM CHAT JS LOGIC (WhatsApp Style)
         let chatOpen = false;
         let chatInterval = null;
         let lastMessageCount = 0;
@@ -895,17 +893,22 @@
                 const container = document.getElementById('chatMessages');
                 
                 if (messages.length !== lastMessageCount) {
-                    let html = '<div class="chat-divider"><span>Today</span></div>';
+                    let html = '';
                     
-                    html += messages.map(m => `
-                        <div class="chat-msg-item">
-                            <div class="chat-msg-avatar" style="background: #${m.avatar_color}">${m.username.charAt(0).toUpperCase()}</div>
-                            <div class="chat-msg-content">
-                                <span class="chat-msg-user">${m.username} <span>• ${m.timestamp}</span></span>
-                                <p class="chat-msg-text">${m.text}</p>
+                    html += messages.map(m => {
+                        const isMe = m.username === guestName;
+                        const rowClass = isMe ? 'my-msg' : '';
+                        
+                        return `
+                            <div class="chat-msg-item ${rowClass}">
+                                ${!isMe ? `<div class="chat-msg-avatar" style="background: #${m.avatar_color}">${m.username.charAt(0).toUpperCase()}</div>` : ''}
+                                <div class="chat-msg-content">
+                                    <span class="chat-msg-user">${isMe ? '' : m.username + ' • '}${m.timestamp}</span>
+                                    <p class="chat-msg-text">${m.text}</p>
+                                </div>
                             </div>
-                        </div>
-                    `).join('');
+                        `;
+                    }).join('');
                     
                     container.innerHTML = html;
                     lastMessageCount = messages.length;
@@ -930,7 +933,7 @@
                 
                 if (data.ok) {
                     input.value = '';
-                    document.getElementById('emojiPicker').style.display = 'none'; // Close emoji picker on send
+                    document.getElementById('emojiPicker').style.display = 'none'; 
                     fetchChatMessages(); 
                 } else {
                     alert(data.error || "Failed to send");
