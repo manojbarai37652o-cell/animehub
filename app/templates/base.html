@@ -274,6 +274,13 @@
             background: transparent; border: none; color: #d1d5db; font-size: 20px; cursor: pointer;
         }
 
+        /* Notification Bell Icon */
+        .notification-toggle-btn {
+            transition: color 0.3s;
+        }
+        .notification-toggle-btn.active { color: #4ade80; } /* Green */
+        .notification-toggle-btn.inactive { color: #6b7280; } /* Grey */
+
         /* Chat Messages Area */
         .chat-messages {
             flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px;
@@ -359,6 +366,19 @@
             font-size: 24px; cursor: pointer; text-align: center; transition: transform 0.1s;
         }
         .emoji-picker span:active { transform: scale(0.8); }
+
+        /* 🛠️ NEW: Red Dot Notification on Chat Nav */
+        .chat-notification-dot {
+            position: absolute;
+            top: 5px;
+            right: 25%;
+            width: 8px; height: 8px;
+            background-color: #ef4444; /* Red */
+            border-radius: 50%;
+            display: none;
+            box-shadow: 0 0 5px rgba(239, 68, 68, 0.8);
+        }
+        .nav-item { position: relative; } /* Ensure relative for dot positioning */
     </style>
 
     <script>
@@ -492,6 +512,10 @@
                 </div>
             </div>
             <div class="chat-header-actions">
+                <!-- 🛠️ NEW: Notification Bell Toggle -->
+                <button class="notification-toggle-btn inactive" id="notifToggleBtn" onclick="toggleNotification()" title="Toggle Notifications">
+                    <i class="fas fa-bell-slash"></i>
+                </button>
                 <button onclick="toggleChat()"><i class="fas fa-times"></i></button>
             </div>
         </div>
@@ -539,9 +563,11 @@
                 <i class="fas fa-history"></i>
                 <span>History</span>
             </a>
+            <!-- 🛠️ NEW: Chat Button with Notification Dot -->
             <a href="javascript:void(0)" onclick="toggleChat()" class="nav-item">
                 <i class="fas fa-comments"></i>
                 <span>Chat</span>
+                <span class="chat-notification-dot" id="chatNotificationDot"></span>
             </a>
         </div>
     </div>
@@ -582,6 +608,7 @@
                 }
             }
             renderRecentSearches();
+            initChatNotificationState();
         });
 
         function openSearch() {
@@ -862,10 +889,13 @@
             else { loadPageContent(window.location.pathname, false); }
         });
 
-        // 🛠️ NAYA: PREMIUM CHAT JS LOGIC (WhatsApp Style)
+        // 🛠️ NAYA: PREMIUM CHAT JS LOGIC (WhatsApp Style & Notifications)
         let chatOpen = false;
         let chatInterval = null;
+        let backgroundPollInterval = null;
         let lastMessageCount = 0;
+        let isNotificationActive = false;
+        let lastSeenCount = 0;
 
         let guestName = localStorage.getItem('animeNestUser');
         if (!guestName) {
@@ -873,13 +903,51 @@
             localStorage.setItem('animeNestUser', guestName);
         }
 
+        // Notification State Logic
+        function initChatNotificationState() {
+            const savedState = localStorage.getItem('animeChatNotifActive');
+            if (savedState === 'true') {
+                isNotificationActive = true;
+                updateNotificationBtnUI();
+            }
+            startBackgroundPolling(); // Start background polling when page loads
+        }
+
+        function toggleNotification() {
+            isNotificationActive = !isNotificationActive;
+            localStorage.setItem('animeChatNotifActive', isNotificationActive);
+            updateNotificationBtnUI();
+            
+            if (isNotificationActive) {
+                // If turning on, hide dot if they are already caught up
+                document.getElementById('chatNotificationDot').style.display = 'none'; 
+            }
+        }
+
+        function updateNotificationBtnUI() {
+            const btn = document.getElementById('notifToggleBtn');
+            if (isNotificationActive) {
+                btn.classList.remove('inactive');
+                btn.classList.add('active');
+                btn.innerHTML = '<i class="fas fa-bell"></i>'; // Solid bell
+            } else {
+                btn.classList.remove('active');
+                btn.classList.add('inactive');
+                btn.innerHTML = '<i class="fas fa-bell-slash"></i>'; // Slashed bell
+            }
+        }
+
         function toggleChat() {
             const drawer = document.getElementById('chatDrawer');
             chatOpen = !chatOpen;
             if (chatOpen) {
                 drawer.classList.add('open');
-                fetchChatMessages();
-                chatInterval = setInterval(fetchChatMessages, 5000); 
+                fetchChatMessages(); // Fetch immediately
+                chatInterval = setInterval(fetchChatMessages, 5000); // Fast polling when open
+                
+                // Hide notification dot when opening chat
+                document.getElementById('chatNotificationDot').style.display = 'none';
+                lastSeenCount = lastMessageCount; // Mark as seen
             } else {
                 drawer.classList.remove('open');
                 clearInterval(chatInterval);
@@ -892,13 +960,12 @@
                 const messages = await res.json();
                 const container = document.getElementById('chatMessages');
                 
+                // If message count changed and chat is open, update UI
                 if (messages.length !== lastMessageCount) {
                     let html = '';
-                    
                     html += messages.map(m => {
                         const isMe = m.username === guestName;
                         const rowClass = isMe ? 'my-msg' : '';
-                        
                         return `
                             <div class="chat-msg-item ${rowClass}">
                                 ${!isMe ? `<div class="chat-msg-avatar" style="background: #${m.avatar_color}">${m.username.charAt(0).toUpperCase()}</div>` : ''}
@@ -912,9 +979,32 @@
                     
                     container.innerHTML = html;
                     lastMessageCount = messages.length;
-                    container.scrollTop = container.scrollHeight;
+                    if(chatOpen) container.scrollTop = container.scrollHeight;
                 }
             } catch(e) { console.error("Chat fetch error", e); }
+        }
+
+        // 🛠️ LIGHTWEIGHT BACKGROUND POLLING (Every 15 seconds)
+        function startBackgroundPolling() {
+            clearInterval(backgroundPollInterval);
+            backgroundPollInterval = setInterval(async () => {
+                if (chatOpen) return; // Skip if chat is already open (handled by 5s poll)
+                
+                try {
+                    const res = await fetch('/api/chat/messages');
+                    const messages = await res.json();
+                    
+                    // If new message arrived and user wants notifications
+                    if (messages.length > lastSeenCount && isNotificationActive) {
+                        document.getElementById('chatNotificationDot').style.display = 'block';
+                    }
+                    
+                    // If new message arrived but notifications are OFF, update lastSeenCount anyway so it doesn't trigger later
+                    if (messages.length > lastSeenCount && !isNotificationActive) {
+                        lastSeenCount = messages.length;
+                    }
+                } catch(e) { /* silent fail for background */ }
+            }, 15000); // 15 seconds
         }
 
         async function sendChatMessage() {
@@ -935,6 +1025,7 @@
                     input.value = '';
                     document.getElementById('emojiPicker').style.display = 'none'; 
                     fetchChatMessages(); 
+                    lastSeenCount++; // Update seen count since we just sent one
                 } else {
                     alert(data.error || "Failed to send");
                 }
