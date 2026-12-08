@@ -3,6 +3,7 @@ import random
 import os
 import re
 import json
+import time
 import requests
 import math
 import urllib.parse
@@ -13,10 +14,16 @@ from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 import libsql_client
 
+try:
+    from curl_cffi import requests as cffi_requests
+except ImportError:
+    cffi_requests = None
+
 from .services.db_manager import (get_all_anime, get_anime_by_id, search_anime,
                                    get_random_anime, get_featured_anime,
                                    get_anime_by_genre, get_single_random_anime,
-                                   get_top_anime, get_hero_anime_list)
+                                   get_top_anime, get_hero_anime_list,
+                                   get_cached_stream, save_cached_stream)
 
 TURSO_URL = os.environ.get('TURSO_DATABASE_URL')
 TURSO_TOKEN = os.environ.get('TURSO_AUTH_TOKEN')
@@ -27,6 +34,18 @@ if TURSO_URL and TURSO_URL.startswith("libsql://"):
 COMMENTS_FILE = os.path.join(os.getcwd(), 'database', 'comments.json')
 _CACHED_SITEMAP = None
 
+# 🛠️ Request Coalescing Locks (एक ही एपिसोड पर एक साथ कई यूज़र आएँ तो सिर्फ़ 1 बार स्क्रैप हो)
+_STREAM_LOCKS = {}
+_STREAM_LOCKS_GUARD = threading.Lock()
+
+
+def get_video_lock(video_id):
+    with _STREAM_LOCKS_GUARD:
+        if video_id not in _STREAM_LOCKS:
+            _STREAM_LOCKS[video_id] = threading.Lock()
+        return _STREAM_LOCKS[video_id]
+
+
 def get_turso_client():
     if not TURSO_URL or not TURSO_TOKEN:
         return None
@@ -35,6 +54,7 @@ def get_turso_client():
     except Exception as e:
         print(f"Turso Client Error: {e}")
         return None
+
 
 # ==========================================
 # 🛠️ NAYA: CHAT DB INIT & SPAM FILTER
@@ -57,9 +77,11 @@ def init_chat_db():
         finally:
             client.close()
 
+
 def contains_link(text):
     pattern = r'(https?://|www\.|\.com|\.in|\.net|\.org|t\.me|wa\.me)'
     return bool(re.search(pattern, text, re.IGNORECASE))
+
 
 # ==========================================
 # EXISTING COMMENTS LOGIC
@@ -77,23 +99,25 @@ def get_comments_data(anime_id):
             print(f"Turso Comments Fetch Error: {e}")
         finally:
             client.close()
-    
+
     if not os.path.exists(COMMENTS_FILE):
         return []
     try:
         with open(COMMENTS_FILE, 'r', encoding='utf-8') as f:
             data = json.load(f)
             return data.get(anime_id_str, [])
-    except:
+    except Exception:
         return []
+
 
 def save_comment_data(anime_id, new_comment):
     anime_id_str = str(anime_id)
     comments = get_comments_data(anime_id)
-    if 'anime_id' in new_comment: del new_comment['anime_id']
+    if 'anime_id' in new_comment:
+        del new_comment['anime_id']
     comments.insert(0, new_comment)
-    comments = comments[:500] 
-    
+    comments = comments[:500]
+
     client = get_turso_client()
     turso_success = False
     if client:
@@ -105,27 +129,32 @@ def save_comment_data(anime_id, new_comment):
             print(f"Turso Comments Save Error: {e}")
         finally:
             client.close()
-            
+
     data = {}
     if os.path.exists(COMMENTS_FILE):
         try:
             with open(COMMENTS_FILE, 'r', encoding='utf-8') as f:
                 data = json.load(f)
-        except: pass
+        except Exception:
+            pass
     data[anime_id_str] = comments
     try:
         os.makedirs(os.path.dirname(COMMENTS_FILE), exist_ok=True)
         with open(COMMENTS_FILE, 'w', encoding='utf-8') as f:
             json.dump(data, f, indent=4, ensure_ascii=False)
-    except: pass
+    except Exception:
+        pass
 
     return True if (turso_success or data) else False
 
+
 def generate_smart_rating(title):
-    if not title: return "8.0"
+    if not title:
+        return "8.0"
     total = sum(ord(c) for c in title)
-    rating = 7.5 + (total % 24) / 10.0 
+    rating = 7.5 + (total % 24) / 10.0
     return f"{rating:.1f}"
+
 
 def send_telegram_bg(bot_token, admin_chat_id, text):
     try:
@@ -138,11 +167,99 @@ def send_telegram_bg(bot_token, admin_chat_id, text):
     except Exception as e:
         print(f"Background Telegram Error: {e}")
 
+
+# ==========================================
+# 🚀 SERVER 3: FIREPLAYER / RAVOK EXTRACTOR
+# ==========================================
+def extract_ravok_stream(embed_url):
+    if not cffi_requests:
+        raise RuntimeError("curl_cffi library install nahi hai (requirements.txt check karein)")
+
+    parsed_u = urllib.parse.urlparse(embed_url)
+    base_origin = f"{parsed_u.scheme}://{parsed_u.netloc}"
+    video_id = parsed_u.path.rstrip('/').split('/')[-1]
+
+    if not video_id:
+        raise ValueError("Invalid video ID")
+
+    # 1. पहले Turso कैश चेक करो (1.5 घंटे तक वैलिड)
+    cached = get_cached_stream(video_id)
+    if cached:
+        return cached
+
+    # 2. एक ही video_id के लिए लॉक लगाओ ताकि बार-बार स्क्रैप न हो
+    lock = get_video_lock(video_id)
+    with lock:
+        cached = get_cached_stream(video_id)
+        if cached:
+            return cached
+
+        session = cffi_requests.Session(impersonate="chrome")
+        doc_headers = {
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-IN,en-GB;q=0.9,en-US;q=0.8,en;q=0.7,hi;q=0.6,bn;q=0.5",
+            "Referer": "https://animesalt.cc/",
+        }
+        res1 = session.get(embed_url, headers=doc_headers, timeout=15)
+        if res1.status_code != 200:
+            raise RuntimeError(f"Embed page blocked ({res1.status_code})")
+
+        xhr_headers = {
+            "Referer": embed_url,
+            "Origin": base_origin,
+            "X-Requested-With": "XMLHttpRequest",
+            "Accept": "application/json, text/javascript, */*; q=0.01",
+        }
+        api_endpoints = [
+            f"{base_origin}/player/index.php?data={video_id}&do=getVideo",
+            f"{base_origin}/index.php?data={video_id}&do=getVideo",
+        ]
+        payload = {"hash": video_id, "r": "https://animesalt.cc/"}
+
+        m3u8_url = None
+        for api_url in api_endpoints:
+            res2 = session.post(api_url, headers=xhr_headers, data=payload, timeout=15)
+            if res2.status_code == 200:
+                try:
+                    data = res2.json()
+                    m3u8_url = data.get("videoSource") or data.get("securedLink") or data.get("file")
+                except Exception:
+                    pass
+                if not m3u8_url:
+                    match = re.search(r'https?://[^\s"\']+\.m3u8[^\s"\']*', res2.text.replace("\\/", "/"))
+                    if match:
+                        m3u8_url = match.group(0)
+                if m3u8_url:
+                    break
+
+        if not m3u8_url:
+            raise RuntimeError("Stream source (.m3u8) nahi mila")
+
+        timestamps = {}
+        try:
+            ts_url = f"{base_origin}/player/timestamp-overrides/{video_id}.json?_={int(time.time() * 1000)}"
+            ts_res = session.get(ts_url, headers=xhr_headers, timeout=5)
+            if ts_res.status_code == 200:
+                timestamps = ts_res.json() or {}
+        except Exception:
+            pass
+
+        cookies = session.cookies.get_dict()
+        cookie_str = "; ".join([f"{k}={v}" for k, v in cookies.items()])
+
+        save_cached_stream(video_id, m3u8_url, cookie_str, timestamps=timestamps, ttl_seconds=5400)
+        return {
+            "m3u8_url": m3u8_url,
+            "cookie_str": cookie_str,
+            "timestamps": timestamps,
+        }
+
+
 def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
     app.secret_key = app.config['SECRET_KEY']
-    
+
     # 🛠️ Init Chat DB on Startup
     init_chat_db()
 
@@ -178,20 +295,59 @@ def create_app(config_class=Config):
                 base_url = 'https://animenest.co.in'
                 xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 static_pages = ['/', '/trending', '/movies', '/cartoons', '/top-rated', '/popular', '/categories', '/about', '/contact', '/privacy', '/dmca']
-                
+
                 for page in static_pages:
                     xml += f'  <url>\n    <loc>{base_url}{page}</loc>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>\n'
-                
+
                 for anime in all_anime:
                     anime_id = anime.get('id')
-                    if not anime_id: continue
+                    if not anime_id:
+                        continue
                     safe_id = urllib.parse.quote(str(anime_id))
                     xml += f'  <url>\n    <loc>{base_url}/watch/{safe_id}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n'
                 xml += '</urlset>'
                 _CACHED_SITEMAP = xml
-            except Exception as e:
+            except Exception:
                 return Response("Error generating sitemap", status=500)
         return Response(_CACHED_SITEMAP, mimetype='application/xml')
+
+    # ==========================================
+    # 🚀 SERVER 3: AD-FREE STREAM EXTRACT API
+    # ==========================================
+    @app.route('/api/stream', methods=['POST'])
+    @limiter.limit("60 per minute")
+    def api_stream():
+        data = request.get_json(silent=True) or {}
+        urls = data.get('urls', [])
+        if isinstance(urls, str):
+            urls = [urls]
+
+        target_embed = None
+        for u in urls:
+            if u and ('ravok.buzz' in u or '/video/' in u):
+                target_embed = u.strip()
+                break
+
+        if not target_embed:
+            return jsonify({
+                'ok': False,
+                'error': 'इस एपिसोड के लिए Server 3 उपलब्ध नहीं है। कृपया Server 1 या 2 चुनें।'
+            }), 404
+
+        try:
+            stream_info = extract_ravok_stream(target_embed)
+            return jsonify({
+                'ok': True,
+                'm3u8_url': stream_info['m3u8_url'],
+                'cookie_str': stream_info['cookie_str'],
+                'timestamps': stream_info.get('timestamps', {})
+            })
+        except Exception as e:
+            print(f"❌ Server 3 Extract Error: {e}")
+            return jsonify({
+                'ok': False,
+                'error': f'Server 3 त्रुटि: {str(e)}'
+            }), 500
 
     # ==========================================
     # 🛠️ NAYA: CHAT API ROUTES
@@ -205,7 +361,7 @@ def create_app(config_class=Config):
                 res = client.execute("SELECT username, text, timestamp, avatar_color FROM community_chat ORDER BY id ASC LIMIT 100")
                 for row in res.rows:
                     messages.append({
-                        'username': row[0], 'text': row[1], 
+                        'username': row[0], 'text': row[1],
                         'timestamp': row[2], 'avatar_color': row[3]
                     })
             except Exception as e:
@@ -220,10 +376,10 @@ def create_app(config_class=Config):
         data = request.get_json()
         text = data.get('text', '').strip()
         username = data.get('username', 'Guest').strip()[:20]
-        
+
         if not text or len(text) > 200:
             return jsonify({'error': 'Message is empty or too long'}), 400
-            
+
         if contains_link(text):
             return jsonify({'error': 'Links are not allowed in chat!'}), 400
 
@@ -238,7 +394,6 @@ def create_app(config_class=Config):
                     "INSERT INTO community_chat (username, text, timestamp, avatar_color) VALUES (?, ?, ?, ?)",
                     [username, text, timestamp, avatar_color]
                 )
-                # Auto-cleanup: Keep only latest 100 messages
                 client.execute("""
                     DELETE FROM community_chat 
                     WHERE id NOT IN (
@@ -260,16 +415,16 @@ def create_app(config_class=Config):
     def handle_comments(anime_id):
         if request.method == 'GET':
             return jsonify(get_comments_data(anime_id))
-        
+
         elif request.method == 'POST':
             req_data = request.get_json()
             text = req_data.get('text', '').strip()
             username = req_data.get('username', 'Guest')
             avatar_color = req_data.get('avatar_color', 'a855f7')
-            
+
             if not text:
                 return jsonify({'error': 'Comment cannot be empty'}), 400
-                
+
             new_comment = {
                 'id': str(datetime.now().timestamp()),
                 'username': username,
@@ -279,7 +434,7 @@ def create_app(config_class=Config):
                 'likes': 0,
                 'avatar_color': avatar_color
             }
-            
+
             if save_comment_data(anime_id, new_comment):
                 return jsonify(new_comment), 201
             return jsonify({'error': 'Failed to save comment'}), 500
@@ -297,7 +452,7 @@ def create_app(config_class=Config):
         query = request.args.get('q', '').strip()
         if not query or len(query) < 2:
             return jsonify([])
-        
+
         try:
             results = search_anime(query)
             formatted_results = []
@@ -378,7 +533,7 @@ def create_app(config_class=Config):
 
         for a in all_anime:
             title = a['title']
-            
+
             is_cartoon = bool(cartoon_regex.search(title))
             if is_cartoon and blacklist_regex.search(title):
                 is_cartoon = False
@@ -395,10 +550,10 @@ def create_app(config_class=Config):
                 cartoons_list.append(a)
             else:
                 series_list.append(a)
-        
+
         trending_full = sorted(series_list, key=lambda x: float(x.get('rating', 0) or 0), reverse=True)
         popular_full = sorted(series_list, key=lambda x: len(x.get('episodes', [])), reverse=True)
-        
+
         _cached_filtered_data = (all_anime, trending_full, popular_full, movies_list, series_list, cartoons_list)
         return _cached_filtered_data
 
@@ -407,7 +562,7 @@ def create_app(config_class=Config):
         nonlocal _cached_inject_data
         if _cached_inject_data is not None:
             return _cached_inject_data
-            
+
         try:
             all_anime = get_all_anime()
             for anime in all_anime:
@@ -416,11 +571,11 @@ def create_app(config_class=Config):
 
             popular = sorted(all_anime, key=lambda x: len(x.get('episodes', [])), reverse=True)[:10]
             top_rated = sorted(all_anime, key=lambda x: float(x.get('rating', 0) or 0), reverse=True)[:10]
-            trending_searches = [a['title'] for a in popular[:6]] 
-            
+            trending_searches = [a['title'] for a in popular[:6]]
+
             _cached_inject_data = dict(popular_anime_overlay=popular, top_rated_anime_overlay=top_rated, trending_searches=trending_searches)
             return _cached_inject_data
-        except:
+        except Exception:
             return dict(popular_anime_overlay=[], top_rated_anime_overlay=[], trending_searches=[])
 
     @app.route('/api/recommend')
@@ -429,7 +584,7 @@ def create_app(config_class=Config):
         genres_param = request.args.get('genres', 'Action')
         user_genres = [g.strip().lower() for g in genres_param.split(',') if g.strip()]
         all_anime = get_all_anime()
-        
+
         recommended = []
         genre_keywords = {
             'action': ['slayer', 'jujutsu', 'naruto', 'piece', 'leveling', 'titan', 'fight', 'battle', 'action', 'hero', 'hunter'],
@@ -465,7 +620,7 @@ def create_app(config_class=Config):
         random_series = random.sample(series_full, min(len(series_full), 10)) if series_full else []
         random_movies = random.sample(movies_full, min(len(movies_full), 10)) if movies_full else []
 
-        return render_template('index.html', trending=trending, popular=popular, movies=movies, cartoons=cartoons, 
+        return render_template('index.html', trending=trending, popular=popular, movies=movies, cartoons=cartoons,
                                hero_anime_list=hero_anime_list, random_series=random_series, random_movies=random_movies, page_title='Home')
 
     @app.route('/trending')
@@ -506,24 +661,24 @@ def create_app(config_class=Config):
     def az_page(letter):
         letter = letter.upper()
         page = request.args.get('page', 1, type=int)
-        per_page = 30 
-        
+        per_page = 30
+
         all_anime, _, _, _, _, _ = get_filtered_anime()
-        
+
         if letter == '#':
             filtered = [a for a in all_anime if not a['title'][0].isalpha()]
         else:
             filtered = [a for a in all_anime if a['title'].upper().startswith(letter)]
-            
+
         filtered.sort(key=lambda x: x['title'].lower())
         total_items = len(filtered)
         total_pages = math.ceil(total_items / per_page) if total_items > 0 else 1
         start = (page - 1) * per_page
         end = start + per_page
         paginated_anime = filtered[start:end]
-        
-        return render_template('index.html', 
-                               anime_list=paginated_anime, 
+
+        return render_template('index.html',
+                               anime_list=paginated_anime,
                                page_title=f"Anime starting with '{letter}'",
                                current_page=page,
                                total_pages=total_pages,
@@ -533,12 +688,13 @@ def create_app(config_class=Config):
     def search():
         query = request.args.get('q', '')
         anime_list = search_anime(query) if query else get_all_anime()
-        return render_template('search.html', anime_list=anime_list, search_query=query, page_title=f"Search Results")
+        return render_template('search.html', anime_list=anime_list, search_query=query, page_title="Search Results")
 
     @app.route('/random')
     def random_anime():
         anime = get_single_random_anime()
-        if anime: return redirect(f"/watch/{anime['id']}")
+        if anime:
+            return redirect(f"/watch/{anime['id']}")
         return redirect('/')
 
     @app.route('/history')
@@ -570,13 +726,14 @@ def create_app(config_class=Config):
     @app.route('/watch/<path:anime_id>/<int:season_number>/<path:ep_number>')
     def watch(anime_id, season_number=1, ep_number=None):
         decoded_anime_id = urllib.parse.unquote(anime_id)
-        
+
         anime = get_anime_by_id(decoded_anime_id)
         if not anime and decoded_anime_id != anime_id:
             anime = get_anime_by_id(anime_id)
-            
-        if not anime: abort(404)
-        
+
+        if not anime:
+            abort(404)
+
         if 'rating' not in anime or anime['rating'] == '8.0' or not anime['rating']:
             anime['rating'] = generate_smart_rating(anime.get('title', ''))
 
@@ -587,16 +744,16 @@ def create_app(config_class=Config):
             episodes = anime.get('episodes', [])
             if episodes:
                 seasons = [{"season_number": 1, "episodes": episodes}]
-        
+
         season_number_str = str(season_number)
         current_season = next((s for s in seasons if str(s.get('season_number')) == season_number_str), None)
-        
+
         if not current_season and seasons:
             current_season = seasons[0]
             season_number = current_season.get('season_number', 1)
-            
+
         episodes = current_season.get('episodes', []) if current_season else []
-        
+
         current_ep, current_index = None, 0
         if episodes and ep_number is not None:
             ep_number_str = str(ep_number)
@@ -607,24 +764,31 @@ def create_app(config_class=Config):
                     current_ep = ep
                     current_index = i
                     break
-                    
+
             if not current_ep:
                 current_ep = episodes[0]
                 current_index = 0
                 ep_number = current_ep.get('ep_num', 1)
-                
+
         prev_ep_num, next_ep_num = None, None
         if episodes and current_ep is not None:
-            if current_index > 0: prev_ep_num = episodes[current_index - 1].get('ep_num', current_index)
-            if current_index < len(episodes) - 1: next_ep_num = episodes[current_index + 1].get('ep_num', current_index + 2)
-                
+            if current_index > 0:
+                prev_ep_num = episodes[current_index - 1].get('ep_num', current_index)
+            if current_index < len(episodes) - 1:
+                next_ep_num = episodes[current_index + 1].get('ep_num', current_index + 2)
+
         title_lower = anime['title'].lower()
-        if any(k in title_lower for k in ['slayer', 'jujutsu', 'naruto', 'piece', 'leveling', 'titan']): genres_text = "Action • Adventure • Fantasy"
-        elif any(k in title_lower for k in ['love', 'romance', 'couple', 'girlfriend', 'kaguya']): genres_text = "Romance • Comedy • Drama"
-        elif any(k in title_lower for k in ['reincarnated', 'isekai', 'magic', 'dungeon', 'king']): genres_text = "Fantasy • Isekai • Adventure"
-        elif any(k in title_lower for k in ['comedy', 'life', 'school', 'family', 'spy']): genres_text = "Comedy • Slice of Life • Drama"
-        else: genres_text = "Action • Adventure • Drama"
-            
+        if any(k in title_lower for k in ['slayer', 'jujutsu', 'naruto', 'piece', 'leveling', 'titan']):
+            genres_text = "Action • Adventure • Fantasy"
+        elif any(k in title_lower for k in ['love', 'romance', 'couple', 'girlfriend', 'kaguya']):
+            genres_text = "Romance • Comedy • Drama"
+        elif any(k in title_lower for k in ['reincarnated', 'isekai', 'magic', 'dungeon', 'king']):
+            genres_text = "Fantasy • Isekai • Adventure"
+        elif any(k in title_lower for k in ['comedy', 'life', 'school', 'family', 'spy']):
+            genres_text = "Comedy • Slice of Life • Drama"
+        else:
+            genres_text = "Action • Adventure • Drama"
+
         real_desc = anime.get('description', '')
         if real_desc and len(real_desc) > 20 and real_desc != "No description available.":
             description = real_desc
@@ -632,13 +796,14 @@ def create_app(config_class=Config):
             description = f"Watch {anime['title']} online in Hindi Dub and English Sub. Stream all episodes of {anime['title']} for free in HD quality on AnimeNest."
 
         related_anime = get_random_anime(anime_id, count=4)
-        
+
         return render_template('watch.html', anime=anime, seasons=seasons, current_season=current_season,
                                episodes=episodes, current_ep=current_ep, prev_ep=prev_ep_num, next_ep=next_ep_num,
                                related_anime=related_anime, genres_text=genres_text, description=description,
                                ep_number=ep_number, is_canonical_watch_page=is_canonical_watch_page)
 
     @app.errorhandler(404)
-    def page_not_found(e): return render_template('404.html'), 404
+    def page_not_found(e):
+        return render_template('404.html'), 404
 
     return app
