@@ -12,7 +12,6 @@ from config import Config
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 import libsql_client
-from curl_cffi import requests as curl_requests
 
 from .services.db_manager import (get_all_anime, get_anime_by_id, search_anime,
                                    get_random_anime, get_featured_anime,
@@ -37,6 +36,9 @@ def get_turso_client():
         print(f"Turso Client Error: {e}")
         return None
 
+# ==========================================
+# 🛠️ NAYA: CHAT DB INIT & SPAM FILTER
+# ==========================================
 def init_chat_db():
     client = get_turso_client()
     if client:
@@ -59,6 +61,9 @@ def contains_link(text):
     pattern = r'(https?://|www\.|\.com|\.in|\.net|\.org|t\.me|wa\.me)'
     return bool(re.search(pattern, text, re.IGNORECASE))
 
+# ==========================================
+# EXISTING COMMENTS LOGIC
+# ==========================================
 def get_comments_data(anime_id):
     anime_id_str = str(anime_id)
     client = get_turso_client()
@@ -138,6 +143,7 @@ def create_app(config_class=Config):
     app.config.from_object(config_class)
     app.secret_key = app.config['SECRET_KEY']
     
+    # 🛠️ Init Chat DB on Startup
     init_chat_db()
 
     limiter = Limiter(
@@ -188,49 +194,7 @@ def create_app(config_class=Config):
         return Response(_CACHED_SITEMAP, mimetype='application/xml')
 
     # ==========================================
-    # 🛠️ NAYA: STREAM EXTRACTION API (WITH COOKIE)
-    # ==========================================
-    @app.route('/api/extract_stream', methods=['POST'])
-    def extract_stream():
-        data = request.get_json()
-        target_url = data.get('url')
-        
-        if not target_url or 'ravok.buzz' not in target_url:
-            return jsonify({'error': 'Invalid URL'}), 400
-
-        # 🛠️ Added the working cookie from your test
-        headers = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
-            "Accept": "*/*",
-            "Referer": "https://animesalt.cx/",
-            "Cookie": "fireplayer_player=1imn2lvmsqnn9j8l0enm9283jp"
-        }
-
-        try:
-            res = curl_requests.get(target_url, headers=headers, impersonate="chrome", timeout=15)
-            if res.status_code != 200:
-                return jsonify({'error': f'Source returned {res.status_code}'}), 500
-            
-            html = res.text
-            
-            # 1. Direct regex search
-            m3u8_match = re.search(r'(https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*)', html)
-            if m3u8_match:
-                return jsonify({'m3u8_url': m3u8_match.group(1)})
-            
-            # 2. Search in JS variables (file: "...")
-            file_match = re.search(r'file\s*:\s*["\']([^"\']+\.m3u8[^"\']*)["\']', html)
-            if file_match:
-                return jsonify({'m3u8_url': file_match.group(1)})
-
-            return jsonify({'error': 'm3u8 link not found in HTML'}), 404
-
-        except Exception as e:
-            print(f"Extraction Error: {e}")
-            return jsonify({'error': str(e)}), 500
-
-    # ==========================================
-    # EXISTING ROUTES
+    # 🛠️ NAYA: CHAT API ROUTES
     # ==========================================
     @app.route('/api/chat/messages', methods=['GET'])
     def get_chat_messages():
@@ -274,6 +238,7 @@ def create_app(config_class=Config):
                     "INSERT INTO community_chat (username, text, timestamp, avatar_color) VALUES (?, ?, ?, ?)",
                     [username, text, timestamp, avatar_color]
                 )
+                # Auto-cleanup: Keep only latest 100 messages
                 client.execute("""
                     DELETE FROM community_chat 
                     WHERE id NOT IN (
@@ -288,6 +253,9 @@ def create_app(config_class=Config):
                 client.close()
         return jsonify({'error': 'Database connection failed'}), 500
 
+    # ==========================================
+    # EXISTING ROUTES
+    # ==========================================
     @app.route('/api/comments/<anime_id>', methods=['GET', 'POST'])
     def handle_comments(anime_id):
         if request.method == 'GET':
