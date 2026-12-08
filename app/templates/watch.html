@@ -4,35 +4,25 @@
 {% block description %}{{ description }}{% endblock %}
 {% block og_title %}{{ anime.title }} - AnimeNest{% endblock %}
 
-{# 🛠️ SEO FIX (2026-11): Episode/season pages ko noindex - thin content #}
 {% block head %}
 {% if not is_canonical_watch_page %}
 <meta name="robots" content="noindex, follow">
 {% endif %}
+{% endblock %}
+
+{% block content %}
+<!-- 🚀 ARTPLAYER & HLS.JS (Direct inside content block so it always loads) -->
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.7/dist/hls.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/artplayer/dist/artplayer.js"></script>
 <style>
     #artplayerContainer {
         display: none;
+        position: absolute;
+        inset: 0;
         width: 100%;
         height: 100%;
         background: #000;
-        position: relative;
-    }
-    .server3-loader {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        background: #0b0f19;
-        color: #e9d5ff;
-        gap: 10px;
-        z-index: 10;
-        font-size: 14px;
-        text-align: center;
-        padding: 16px;
+        z-index: 20;
     }
     .server3-btn-badge {
         background: linear-gradient(135deg, #22c55e, #16a34a);
@@ -60,9 +50,7 @@
         display: none;
     }
 </style>
-{% endblock %}
 
-{% block content %}
 <div class="watch-page">
 
     <!-- 🛠️ HIDDEN DATA -->
@@ -95,7 +83,7 @@
 
     <!-- 🟢 VIDEO PLAYER SECTION 🟢 -->
     <div class="video-section-wrapper" id="videoSectionWrapper">
-        <div class="video-player-crunchy" id="mainVideoPlayer">
+        <div class="video-player-crunchy" id="mainVideoPlayer" style="position: relative;">
             <iframe id="videoIframe" src="{{ current_ep.video_url }}"
                     width="100%"
                     height="100%"
@@ -353,7 +341,7 @@
 <script>
     (function() {
         // ⚠️ YAHAN APNA CLOUDFLARE WORKER URL DAALO:
-        const CF_WORKER_URL = "https://animenest-stream.YOUR-SUBDOMAIN.workers.dev";
+        const CF_WORKER_URL ="https://animenest-stream.manojbarai37652o.workers.dev";
         let activeArtPlayer = null;
 
         window.triggerAdAndReport = function() {
@@ -428,7 +416,6 @@
 
                 highlightServerBtn(btn);
 
-                // Purane iframe ko band karo taaki background awaaz na aaye
                 if (iframe) {
                     iframe.src = 'about:blank';
                     iframe.style.display = 'none';
@@ -440,13 +427,12 @@
 
                 artBox.style.display = 'block';
                 artBox.innerHTML = `
-                    <div class="server3-loader">
-                        <i class="fas fa-spinner fa-spin" style="font-size: 28px; color: #a855f7;"></i>
-                        <div>⚡ Server 3 (Ad-Free) लोड हो रहा है...</div>
+                    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0f19;color:#e9d5ff;gap:10px;padding:16px;text-align:center;font-size:14px;">
+                        <i class="fas fa-spinner fa-spin" style="font-size:28px;color:#a855f7;"></i>
+                        <span style="color:#e9d5ff;font-weight:600;">⚡ Server 3 (Ad-Free) लोड हो रहा है...</span>
                     </div>
                 `;
 
-                // Episode ke saare server URLs ikattha karo
                 const epUrls = [];
                 document.querySelectorAll('.server-btn[data-server-url]').forEach(el => {
                     const u = el.getAttribute('data-server-url');
@@ -454,6 +440,10 @@
                 });
 
                 try {
+                    if (typeof Artplayer === 'undefined' || typeof Hls === 'undefined') {
+                        throw new Error('Player script load nahi hui. Page refresh karein.');
+                    }
+
                     const res = await fetch('/api/stream', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
@@ -469,13 +459,11 @@
 
                     artBox.innerHTML = '';
 
-                    // Intro / Outro skip timestamps (agar source me hon)
                     const ts = data.timestamps || {};
                     const introStart = Number(ts.intro_start || ts.op_start || 0);
                     const introEnd = Number(ts.intro_end || ts.op_end || 0);
                     let autoSkipIntro = localStorage.getItem('animeNestAutoSkip') === '1';
 
-                    // Skip Intro Floating Button
                     const skipBtn = document.createElement('button');
                     skipBtn.className = 'skip-intro-floating';
                     skipBtn.innerHTML = '<i class="fas fa-forward"></i> Skip Intro';
@@ -524,7 +512,6 @@
                                     art.hls = hls;
 
                                     hls.on(Hls.Events.MANIFEST_PARSED, function () {
-                                        // 1. Quality Selector
                                         if (hls.levels && hls.levels.length > 1) {
                                             const qualities = hls.levels.map((lvl, idx) => ({
                                                 html: lvl.height ? `${lvl.height}p` : `Level ${idx + 1}`,
@@ -544,7 +531,6 @@
                                             });
                                         }
 
-                                        // 2. Multi-Audio Language Selector + Auto Memory
                                         if (hls.audioTracks && hls.audioTracks.length > 1) {
                                             const prefLang = (localStorage.getItem('animeNestPrefAudio') || '').toLowerCase();
                                             let matchedIdx = hls.audioTrack;
@@ -585,7 +571,6 @@
                         },
                     });
 
-                    // Resume playback जहाँ छोड़ा था
                     activeArtPlayer.on('ready', () => {
                         if (savedTime > 10 && savedTime < (activeArtPlayer.duration - 20)) {
                             activeArtPlayer.seek = savedTime;
@@ -593,7 +578,6 @@
                         }
                     });
 
-                    // Save progress + Handle Skip Intro
                     let lastSaved = 0;
                     activeArtPlayer.on('video:timeupdate', () => {
                         const cur = activeArtPlayer.currentTime;
@@ -622,7 +606,6 @@
                         }
                     };
 
-                    // Auto Next Episode jab video khatam ho
                     activeArtPlayer.on('video:ended', () => {
                         localStorage.removeItem(resumeKey);
                         if (nextEpNum) {
@@ -635,10 +618,10 @@
 
                 } catch (err) {
                     artBox.innerHTML = `
-                        <div class="server3-loader">
-                            <i class="fas fa-exclamation-circle" style="font-size: 26px; color: #f87171;"></i>
-                            <div>${err.message}</div>
-                            <button type="button" onclick="document.querySelector('.server-btn[data-server-url]')?.click()" style="margin-top: 8px; background: #a855f7; color: #fff; border: none; padding: 7px 16px; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0f19;color:#fff;gap:10px;padding:16px;text-align:center;font-size:14px;">
+                            <i class="fas fa-exclamation-circle" style="font-size:28px;color:#f87171;"></i>
+                            <span style="color:#fca5a5;font-weight:600;max-width:90%;">${err.message}</span>
+                            <button type="button" onclick="document.querySelector('.server-btn[data-server-url]')?.click()" style="margin-top:6px;background:#a855f7;color:#fff;border:none;padding:8px 18px;border-radius:8px;cursor:pointer;font-weight:600;font-size:13px;">
                                 Server 1 पर वापस जाएं
                             </button>
                         </div>
