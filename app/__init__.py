@@ -12,7 +12,7 @@ from config import Config
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 import libsql_client
-from curl_cffi import requests as curl_requests # 🛠️ NAYA: Extraction ke liye
+from curl_cffi import requests as curl_requests
 
 from .services.db_manager import (get_all_anime, get_anime_by_id, search_anime,
                                    get_random_anime, get_featured_anime,
@@ -37,9 +37,6 @@ def get_turso_client():
         print(f"Turso Client Error: {e}")
         return None
 
-# ==========================================
-# 🛠️ NAYA: CHAT DB INIT & SPAM FILTER
-# ==========================================
 def init_chat_db():
     client = get_turso_client()
     if client:
@@ -62,9 +59,6 @@ def contains_link(text):
     pattern = r'(https?://|www\.|\.com|\.in|\.net|\.org|t\.me|wa\.me)'
     return bool(re.search(pattern, text, re.IGNORECASE))
 
-# ==========================================
-# EXISTING COMMENTS LOGIC
-# ==========================================
 def get_comments_data(anime_id):
     anime_id_str = str(anime_id)
     client = get_turso_client()
@@ -144,7 +138,6 @@ def create_app(config_class=Config):
     app.config.from_object(config_class)
     app.secret_key = app.config['SECRET_KEY']
     
-    # 🛠️ Init Chat DB on Startup
     init_chat_db()
 
     limiter = Limiter(
@@ -195,7 +188,7 @@ def create_app(config_class=Config):
         return Response(_CACHED_SITEMAP, mimetype='application/xml')
 
     # ==========================================
-    # 🛠️ NAYA: STREAM EXTRACTION API (FOR SERVER 3)
+    # 🛠️ NAYA: STREAM EXTRACTION API (WITH COOKIE)
     # ==========================================
     @app.route('/api/extract_stream', methods=['POST'])
     def extract_stream():
@@ -205,27 +198,27 @@ def create_app(config_class=Config):
         if not target_url or 'ravok.buzz' not in target_url:
             return jsonify({'error': 'Invalid URL'}), 400
 
+        # 🛠️ Added the working cookie from your test
         headers = {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
             "Accept": "*/*",
-            "Referer": "https://animesalt.cx/"
+            "Referer": "https://animesalt.cx/",
+            "Cookie": "fireplayer_player=1imn2lvmsqnn9j8l0enm9283jp"
         }
 
         try:
-            # 1. Page fetch karo
             res = curl_requests.get(target_url, headers=headers, impersonate="chrome", timeout=15)
             if res.status_code != 200:
-                return jsonify({'error': 'Failed to load source page'}), 500
+                return jsonify({'error': f'Source returned {res.status_code}'}), 500
             
             html = res.text
             
-            # 2. HTML me se m3u8 dhoondo (regex se)
+            # 1. Direct regex search
             m3u8_match = re.search(r'(https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*)', html)
-            
             if m3u8_match:
                 return jsonify({'m3u8_url': m3u8_match.group(1)})
             
-            # 3. Agar direct na mile, toh script tag me dhoondo (file: "...")
+            # 2. Search in JS variables (file: "...")
             file_match = re.search(r'file\s*:\s*["\']([^"\']+\.m3u8[^"\']*)["\']', html)
             if file_match:
                 return jsonify({'m3u8_url': file_match.group(1)})
