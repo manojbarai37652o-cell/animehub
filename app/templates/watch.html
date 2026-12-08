@@ -5,6 +5,7 @@
 {% block og_title %}{{ anime.title }} - AnimeNest{% endblock %}
 
 {% block head %}
+<meta name="referrer" content="no-referrer">
 {% if not is_canonical_watch_page %}
 <meta name="robots" content="noindex, follow">
 {% endif %}
@@ -463,7 +464,6 @@
                     const workerBase = CF_WORKER_URL.replace(/\/$/, '');
                     let data = null;
 
-                    // 1. पहले Cloudflare Worker के ही IP से लिंक निकालो (IP-Lock से बचने के लिए)
                     try {
                         const wRes = await fetch(`${workerBase}/extract`, {
                             method: 'POST',
@@ -474,7 +474,6 @@
                         if (wJson && wJson.ok) data = wJson;
                     } catch (_) {}
 
-                    // 2. अगर Worker से न मिले तो Render API से लो
                     if (!data) {
                         const res = await fetch('/api/stream', {
                             method: 'POST',
