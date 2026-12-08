@@ -9,6 +9,57 @@
 {% if not is_canonical_watch_page %}
 <meta name="robots" content="noindex, follow">
 {% endif %}
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.7/dist/hls.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/artplayer/dist/artplayer.js"></script>
+<style>
+    #artplayerContainer {
+        display: none;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        position: relative;
+    }
+    .server3-loader {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #0b0f19;
+        color: #e9d5ff;
+        gap: 10px;
+        z-index: 10;
+        font-size: 14px;
+        text-align: center;
+        padding: 16px;
+    }
+    .server3-btn-badge {
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        color: #fff;
+        font-size: 10px;
+        padding: 2px 6px;
+        border-radius: 6px;
+        margin-left: 4px;
+        font-weight: 700;
+    }
+    .skip-intro-floating {
+        position: absolute;
+        right: 16px;
+        bottom: 64px;
+        z-index: 50;
+        background: rgba(168, 85, 247, 0.92);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        display: none;
+    }
+</style>
 {% endblock %}
 
 {% block content %}
@@ -22,7 +73,8 @@
          data-genres="{{ genres_text }}" 
          data-ep-title="{{ current_ep.title if current_ep and current_ep.title else 'Episode 1' }}"
          data-season="{{ current_season.season_number if current_season else 1 }}"
-         data-ep-num="{{ ep_number if ep_number is not none else 1 }}">
+         data-ep-num="{{ ep_number if ep_number is not none else 1 }}"
+         data-next-ep="{{ next_ep_num if next_ep_num is not none else '' }}">
     </div>
 
     {% if ep_number is not none and current_ep and current_ep.video_url %}
@@ -51,6 +103,8 @@
                     allow="autoplay; fullscreen; encrypted-media"
                     allowfullscreen>
             </iframe>
+            <!-- 🚀 SERVER 3: CUSTOM ARTPLAYER CONTAINER -->
+            <div id="artplayerContainer"></div>
         </div>
         <div class="video-info-bar">
             <span class="video-info-title">{{ anime.title }}</span>
@@ -60,23 +114,32 @@
 
     <!-- ⚠️ यूजर के लिए चेतावनी + Broken Video Report -->
     <div style="text-align: center; font-size: 12px; color: #888; margin-top: 5px; margin-bottom: 15px;">
-        <p style="margin-bottom: 8px;">⚠️ Note: If the video redirects you to another site, please press the <b>"Back"</b> button.</p>
+        <p id="playerTipMsg" style="margin-bottom: 8px;">⚠️ Note: If the video redirects you to another site, please press the <b>"Back"</b> button (or try <b>Server 3 Ad-Free</b>).</p>
         <button id="reportBrokenBtn" type="button" onclick="window.triggerAdAndReport()" style="background: rgba(239, 68, 68, 0.12); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;">
             <i class="fas fa-exclamation-triangle"></i> Video not working? Report
         </button>
         <p id="reportStatusMsg" style="display: none; font-size: 12px; margin-top: 6px; font-weight: 600;"></p>
     </div>
 
-    <!-- 🟢 SERVER BUTTONS 🟢 -->
-    {% if current_ep.servers and current_ep.servers|length > 1 %}
+    <!-- 🟢 SERVER BUTTONS (Server 1, 2 + Naya Server 3) 🟢 -->
     <div class="server-selection-wrapper">
-        {% for server in current_ep.servers %}
-        <button class="server-btn" onclick="window.changeServer('{{ server.url }}', this)">
-            <i class="fas fa-server"></i> {{ server.name }}
+        {% if current_ep.servers and current_ep.servers|length > 0 %}
+            {% for server in current_ep.servers %}
+            <button class="server-btn" data-server-url="{{ server.url }}" onclick="window.changeServer('{{ server.url }}', this)">
+                <i class="fas fa-server"></i> {{ server.name }}
+            </button>
+            {% endfor %}
+        {% else %}
+            <button class="server-btn" data-server-url="{{ current_ep.video_url }}" onclick="window.changeServer('{{ current_ep.video_url }}', this)">
+                <i class="fas fa-server"></i> Server 1
+            </button>
+        {% endif %}
+
+        <!-- 🚀 NAYA SERVER 3 BUTTON -->
+        <button class="server-btn" id="server3Btn" onclick="window.activateServer3(this)">
+            <i class="fas fa-bolt"></i> Server 3 <span class="server3-btn-badge">AD-FREE</span>
         </button>
-        {% endfor %}
     </div>
-    {% endif %}
     
     {% else %}
     <!-- 🟡 HERO BANNER 🟡 -->
@@ -98,7 +161,6 @@
             <p class="hero-description">{{ description }}</p>
 
             <div class="hero-action-buttons">
-                <!-- Watch Now Button (No Ad here) -->
                 <a href="/watch/{{ anime.id }}/{{ current_season.season_number if current_season else 1 }}/1" class="btn-watch-hero">
                     <i class="fas fa-play"></i> Watch Now
                 </a>
@@ -155,7 +217,6 @@
             {% set db_ep_num = episode.ep_num if episode.ep_num else ep_num %}
             
             <div class="ep-card-new {% if current_ep and current_ep.title == episode.title and current_ep.video_url == episode.video_url %}active{% endif %}">
-                
                 <div class="ep-thumb-new">
                     <img src="{{ anime.image }}" alt="Episode {{ ep_num }}">
                     <div class="play-overlay-new">
@@ -168,20 +229,17 @@
                         <span class="ep-num-new">{{ loop.index }}.</span>
                         <span class="ep-name-new">Episode {{ ep_num }}</span>
                     </div>
-                    
                     <div class="ep-meta-row-new">
                         <span><i class="far fa-clock"></i> 24m</span>
                         <span class="meta-divider">|</span>
                         <span>Season {{ current_season.season_number if current_season else 1 }}</span>
                     </div>
-
                     <div class="ep-tag-new">
                         <i class="fas fa-language"></i> Multi Audio
                     </div>
                 </div>
 
                 <div class="ep-action-new">
-                    <!-- Play Button (No Ad here) -->
                     <a href="/watch/{{ anime.id }}/{{ current_season.season_number if current_season else 1 }}/{{ db_ep_num }}" class="play-btn-new">
                         <i class="fas fa-play"></i>
                     </a>
@@ -245,7 +303,6 @@
                 {% endfor %}
             </div>
         </div>
-
     </div>
 
     <!-- 🟢 DETAILS TAB 🟢 -->
@@ -294,9 +351,11 @@
 
 <!-- 🟢 JAVASCRIPT 🟢 -->
 <script>
-    // 🛠️ IIFE (Immediately Invoked Function Expression) - Yeh SPA crash ko rokega
     (function() {
-        // 🛠️ ADSTERRA DIRECT LINK TRIGGER FUNCTION
+        // ⚠️ YAHAN APNA CLOUDFLARE WORKER URL DAALO:
+        const CF_WORKER_URL = "https://animenest-stream.YOUR-SUBDOMAIN.workers.dev";
+        let activeArtPlayer = null;
+
         window.triggerAdAndReport = function() {
             const adsterraDirectLink = "https://directyp.org/4/d2b39fbde15d7b68b44abb33ed83e114"; 
             window.open(adsterraDirectLink, '_blank', 'noopener,noreferrer');
@@ -313,6 +372,7 @@
             };
             
             const epNumFromUrl = metaData.dataset.epNum || '1';
+            const nextEpNum = metaData.dataset.nextEp || '';
             const currentEp = {
                 title: metaData.dataset.epTitle,
                 num: epNumFromUrl
@@ -321,6 +381,270 @@
             const animeId = metaData.dataset.id;
             const currentSeason = metaData.dataset.season;
             const animeGenres = metaData.dataset.genres;
+
+            function highlightServerBtn(btn) {
+                const btns = document.querySelectorAll('.server-btn');
+                btns.forEach(b => {
+                    b.classList.remove('active');
+                    b.style.background = 'rgba(255, 255, 255, 0.05)';
+                    b.style.color = '#aaa';
+                    b.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                    b.style.boxShadow = 'none';
+                });
+                if (btn) {
+                    btn.classList.add('active');
+                    btn.style.background = '#a855f7';
+                    btn.style.color = '#fff';
+                    btn.style.borderColor = '#a855f7';
+                    btn.style.boxShadow = '0 0 15px rgba(168, 85, 247, 0.4)';
+                }
+            }
+
+            // 🟢 SERVER 1 & 2 (Purana Iframe Mode)
+            window.changeServer = function(url, btn) {
+                const iframe = document.getElementById('videoIframe');
+                const artBox = document.getElementById('artplayerContainer');
+
+                if (activeArtPlayer) {
+                    activeArtPlayer.destroy(false);
+                    activeArtPlayer = null;
+                }
+                if (artBox) {
+                    artBox.style.display = 'none';
+                    artBox.innerHTML = '';
+                }
+                if (iframe) {
+                    iframe.style.display = 'block';
+                    iframe.src = url;
+                }
+                highlightServerBtn(btn);
+            };
+
+            // 🚀 SERVER 3 (Ad-Free Custom Artplayer + Multi-Audio + Auto-Skip + Resume)
+            window.activateServer3 = async function(btn) {
+                const iframe = document.getElementById('videoIframe');
+                const artBox = document.getElementById('artplayerContainer');
+                if (!artBox) return;
+
+                highlightServerBtn(btn);
+
+                // Purane iframe ko band karo taaki background awaaz na aaye
+                if (iframe) {
+                    iframe.src = 'about:blank';
+                    iframe.style.display = 'none';
+                }
+                if (activeArtPlayer) {
+                    activeArtPlayer.destroy(false);
+                    activeArtPlayer = null;
+                }
+
+                artBox.style.display = 'block';
+                artBox.innerHTML = `
+                    <div class="server3-loader">
+                        <i class="fas fa-spinner fa-spin" style="font-size: 28px; color: #a855f7;"></i>
+                        <div>⚡ Server 3 (Ad-Free) लोड हो रहा है...</div>
+                    </div>
+                `;
+
+                // Episode ke saare server URLs ikattha karo
+                const epUrls = [];
+                document.querySelectorAll('.server-btn[data-server-url]').forEach(el => {
+                    const u = el.getAttribute('data-server-url');
+                    if (u) epUrls.push(u);
+                });
+
+                try {
+                    const res = await fetch('/api/stream', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ urls: epUrls })
+                    });
+                    const data = await res.json();
+                    if (!data.ok) {
+                        throw new Error(data.error || 'Server 3 stream उपलब्ध नहीं है');
+                    }
+
+                    const workerBase = CF_WORKER_URL.replace(/\/$/, '');
+                    const manifestUrl = `${workerBase}/manifest?url=${encodeURIComponent(data.m3u8_url)}&cookie=${encodeURIComponent(data.cookie_str)}&master=1`;
+
+                    artBox.innerHTML = '';
+
+                    // Intro / Outro skip timestamps (agar source me hon)
+                    const ts = data.timestamps || {};
+                    const introStart = Number(ts.intro_start || ts.op_start || 0);
+                    const introEnd = Number(ts.intro_end || ts.op_end || 0);
+                    let autoSkipIntro = localStorage.getItem('animeNestAutoSkip') === '1';
+
+                    // Skip Intro Floating Button
+                    const skipBtn = document.createElement('button');
+                    skipBtn.className = 'skip-intro-floating';
+                    skipBtn.innerHTML = '<i class="fas fa-forward"></i> Skip Intro';
+                    artBox.appendChild(skipBtn);
+
+                    const resumeKey = `animeNest_resume_${animeId}_${currentSeason}_${epNumFromUrl}`;
+                    const savedTime = parseFloat(localStorage.getItem(resumeKey) || '0');
+
+                    activeArtPlayer = new Artplayer({
+                        container: artBox,
+                        url: manifestUrl,
+                        type: 'm3u8',
+                        poster: animeData.image,
+                        autoplay: true,
+                        setting: true,
+                        playbackRate: true,
+                        aspectRatio: true,
+                        fullscreen: true,
+                        fullscreenWeb: true,
+                        pip: true,
+                        fastForward: true,
+                        lock: true,
+                        theme: '#a855f7',
+                        settings: [
+                            {
+                                html: 'Auto Skip Intro',
+                                switch: autoSkipIntro,
+                                onSwitch: function (item) {
+                                    autoSkipIntro = !item.switch;
+                                    localStorage.setItem('animeNestAutoSkip', autoSkipIntro ? '1' : '0');
+                                    return autoSkipIntro;
+                                },
+                            },
+                        ],
+                        customType: {
+                            m3u8: function (video, url, art) {
+                                if (Hls.isSupported()) {
+                                    if (art.hls) art.hls.destroy();
+                                    const hls = new Hls({
+                                        maxBufferLength: 30,
+                                        maxMaxBufferLength: 60,
+                                        startLevel: -1
+                                    });
+                                    hls.loadSource(url);
+                                    hls.attachMedia(video);
+                                    art.hls = hls;
+
+                                    hls.on(Hls.Events.MANIFEST_PARSED, function () {
+                                        // 1. Quality Selector
+                                        if (hls.levels && hls.levels.length > 1) {
+                                            const qualities = hls.levels.map((lvl, idx) => ({
+                                                html: lvl.height ? `${lvl.height}p` : `Level ${idx + 1}`,
+                                                level: idx,
+                                            }));
+                                            qualities.unshift({ default: true, html: 'Auto', level: -1 });
+
+                                            art.setting.add({
+                                                name: 'quality',
+                                                html: 'Quality',
+                                                tooltip: 'Auto',
+                                                selector: qualities,
+                                                onSelect: function (item) {
+                                                    hls.currentLevel = item.level;
+                                                    return item.html;
+                                                },
+                                            });
+                                        }
+
+                                        // 2. Multi-Audio Language Selector + Auto Memory
+                                        if (hls.audioTracks && hls.audioTracks.length > 1) {
+                                            const prefLang = (localStorage.getItem('animeNestPrefAudio') || '').toLowerCase();
+                                            let matchedIdx = hls.audioTrack;
+
+                                            if (prefLang) {
+                                                const found = hls.audioTracks.findIndex(t =>
+                                                    ((t.name || '') + ' ' + (t.lang || '')).toLowerCase().includes(prefLang)
+                                                );
+                                                if (found !== -1) {
+                                                    hls.audioTrack = found;
+                                                    matchedIdx = found;
+                                                }
+                                            }
+
+                                            const audios = hls.audioTracks.map((track, idx) => ({
+                                                default: idx === matchedIdx,
+                                                html: track.name || track.lang || `Audio ${idx + 1}`,
+                                                trackId: idx,
+                                            }));
+
+                                            art.setting.add({
+                                                name: 'audio',
+                                                html: 'Audio Language',
+                                                tooltip: audios[matchedIdx] ? audios[matchedIdx].html : audios[0].html,
+                                                selector: audios,
+                                                onSelect: function (item) {
+                                                    hls.audioTrack = item.trackId;
+                                                    localStorage.setItem('animeNestPrefAudio', item.html.toLowerCase());
+                                                    return item.html;
+                                                },
+                                            });
+                                        }
+                                    });
+                                } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                                    video.src = url;
+                                }
+                            },
+                        },
+                    });
+
+                    // Resume playback जहाँ छोड़ा था
+                    activeArtPlayer.on('ready', () => {
+                        if (savedTime > 10 && savedTime < (activeArtPlayer.duration - 20)) {
+                            activeArtPlayer.seek = savedTime;
+                            activeArtPlayer.notice.show = `Resumed from ${Math.floor(savedTime / 60)}m ${Math.floor(savedTime % 60)}s`;
+                        }
+                    });
+
+                    // Save progress + Handle Skip Intro
+                    let lastSaved = 0;
+                    activeArtPlayer.on('video:timeupdate', () => {
+                        const cur = activeArtPlayer.currentTime;
+                        if (Math.abs(cur - lastSaved) >= 5) {
+                            lastSaved = cur;
+                            localStorage.setItem(resumeKey, String(cur));
+                        }
+
+                        if (introEnd > introStart && cur >= introStart && cur < introEnd) {
+                            if (autoSkipIntro) {
+                                activeArtPlayer.seek = introEnd;
+                                activeArtPlayer.notice.show = '⏭️ Intro Auto-Skipped';
+                                skipBtn.style.display = 'none';
+                            } else {
+                                skipBtn.style.display = 'block';
+                            }
+                        } else {
+                            skipBtn.style.display = 'none';
+                        }
+                    });
+
+                    skipBtn.onclick = () => {
+                        if (introEnd > 0 && activeArtPlayer) {
+                            activeArtPlayer.seek = introEnd;
+                            skipBtn.style.display = 'none';
+                        }
+                    };
+
+                    // Auto Next Episode jab video khatam ho
+                    activeArtPlayer.on('video:ended', () => {
+                        localStorage.removeItem(resumeKey);
+                        if (nextEpNum) {
+                            activeArtPlayer.notice.show = '⏭️ Next Episode 3 सेकंड में चल रहा है...';
+                            setTimeout(() => {
+                                window.location.href = `/watch/${animeId}/${currentSeason}/${nextEpNum}`;
+                            }, 3000);
+                        }
+                    });
+
+                } catch (err) {
+                    artBox.innerHTML = `
+                        <div class="server3-loader">
+                            <i class="fas fa-exclamation-circle" style="font-size: 26px; color: #f87171;"></i>
+                            <div>${err.message}</div>
+                            <button type="button" onclick="document.querySelector('.server-btn[data-server-url]')?.click()" style="margin-top: 8px; background: #a855f7; color: #fff; border: none; padding: 7px 16px; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                                Server 1 पर वापस जाएं
+                            </button>
+                        </div>
+                    `;
+                }
+            };
 
             // 🟢 LIVE COMMENTS LOGIC 🟢
             const localGuestName = localStorage.getItem('animeNestUser') || "Guest" + Math.floor(Math.random() * 10000);
@@ -335,12 +659,10 @@
                 try {
                     const res = await fetch(`/api/comments/${animeId}`);
                     const comments = await res.json();
-                    
                     if (comments.length === 0) {
                         list.innerHTML = '<p style="color: #888; font-size: 13px; text-align: center; padding: 10px;">No comments yet. Be the first to comment!</p>';
                         return;
                     }
-
                     list.innerHTML = comments.map(c => `
                         <div class="comment-item">
                             <img src="https://ui-avatars.com/api/?name=${c.username}&background=${c.avatar_color || '0D8ABC'}&color=fff" alt="${c.username}" class="comment-avatar">
@@ -365,12 +687,9 @@
                 const input = document.getElementById('commentInput');
                 const btn = document.getElementById('commentSubmitBtn');
                 if (!input || !btn) return;
-                
                 const text = input.value.trim();
                 if (!text) return;
-                
                 btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
-                
                 try {
                     await fetch(`/api/comments/${animeId}`, {
                         method: 'POST',
@@ -397,38 +716,11 @@
                     });
                 }
             });
-            // 🟢 END OF COMMENTS LOGIC 🟢
 
             window.toggleSeasonDropdown = function() {
                 const menu = document.getElementById('season-dropdown-menu');
                 if (menu) {
-                    if (menu.style.display === 'none' || menu.style.display === '') {
-                        menu.style.display = 'block';
-                    } else {
-                        menu.style.display = 'none';
-                    }
-                }
-            };
-
-            window.changeServer = function(url, btn) {
-                const iframe = document.getElementById('videoIframe');
-                if(iframe) iframe.src = url;
-                
-                const btns = document.querySelectorAll('.server-btn');
-                btns.forEach(b => {
-                    b.classList.remove('active');
-                    b.style.background = 'rgba(255, 255, 255, 0.05)';
-                    b.style.color = '#aaa';
-                    b.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-                    b.style.boxShadow = 'none';
-                });
-                
-                if(btn) {
-                    btn.classList.add('active');
-                    btn.style.background = '#a855f7';
-                    btn.style.color = '#fff';
-                    btn.style.borderColor = '#a855f7';
-                    btn.style.boxShadow = '0 0 15px rgba(168, 85, 247, 0.4)';
+                    menu.style.display = (menu.style.display === 'none' || menu.style.display === '') ? 'block' : 'none';
                 }
             };
 
@@ -446,8 +738,8 @@
                     const newIframe = iframe.cloneNode(true);
                     iframe.parentNode.replaceChild(newIframe, iframe);
                 }
-                const firstBtn = document.querySelector('.server-btn');
-                if(firstBtn) firstBtn.click();
+                const firstBtn = document.querySelector('.server-btn[data-server-url]');
+                if (firstBtn) firstBtn.click();
             });
 
             window.switchTab = function(tabName, btn) {
@@ -456,7 +748,7 @@
                 if(btn) btn.classList.add('active');
                 const tabEl = document.getElementById('tab-' + tabName);
                 if (tabEl) tabEl.classList.add('active');
-            }
+            };
 
             let watchlist = JSON.parse(localStorage.getItem('animeWatchlist')) || [];
             const wlBtn = document.getElementById('watchlist-btn');
@@ -481,7 +773,7 @@
                     b.classList.add('active');
                 }
                 localStorage.setItem('animeWatchlist', JSON.stringify(list));
-            }
+            };
 
             let ratings = JSON.parse(localStorage.getItem('animeRatings')) || {};
             let currentRating = ratings[animeData.id] || 0;
@@ -533,7 +825,6 @@
                 localStorage.setItem('userGenrePrefs', JSON.stringify(userPrefs));
             }
 
-            // 🛠️ CONTINUE WATCHING TRACKING FIX
             const currentEpData = { 
                 id: animeData.id, 
                 title: animeData.title, 
@@ -549,9 +840,7 @@
             animeHistory.unshift(currentEpData);
             animeHistory = animeHistory.slice(0, 20);
             localStorage.setItem('animeHistory', JSON.stringify(animeHistory));
-            // 🛠️ END TRACKING FIX
 
-            // ⚠️ BROKEN VIDEO REPORT LOGIC ⚠️
             window.reportBrokenVideo = async function() {
                 const btn = document.getElementById('reportBrokenBtn');
                 const statusMsg = document.getElementById('reportStatusMsg');

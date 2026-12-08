@@ -1,26 +1,23 @@
 import json
 import os
 import random
-import re # 🛠️ Regex ke liye zaroori hai
+import re
+import time
 import requests
-import libsql_client # 🛠️ Turso ke liye zaroori hai
+import libsql_client
 
-# ✅ Turso (libSQL) Credentials - Render Environment Variables se aayenge
 TURSO_URL = os.environ.get("TURSO_DATABASE_URL")
 TURSO_TOKEN = os.environ.get("TURSO_AUTH_TOKEN")
 
-# 🛠️ FIX: Agar URL libsql:// se shuru ho raha hai, toh use https:// me badal do
 if TURSO_URL and TURSO_URL.startswith("libsql://"):
     TURSO_URL = TURSO_URL.replace("libsql://", "https://", 1)
 
-# ✅ GitHub से ताजा डेटा (Fallback ke liye)
 GITHUB_RAW_URL = "https://raw.githubusercontent.com/manojbarai376520-cell/animehub/main/database/storage.json"
 DB_PATH = os.path.join(os.getcwd(), 'database', 'storage.json')
 
-# 🛠️ CACHE VARIABLE: यह डेटा को सर्वर की मेमोरी (RAM) में सेव रखेगा
 _cached_anime_list = None
 
-# 🛠️ Turso Client banane ka function
+
 def get_turso_client():
     if not TURSO_URL or not TURSO_TOKEN:
         print("⚠️ Turso URL or Token missing in Environment Variables!")
@@ -31,17 +28,16 @@ def get_turso_client():
         print(f"⚠️ Turso Client Error: {e}")
         return None
 
-# 🛠️ UPDATED: अब हर साइज़ (w92, w185) को पकड़कर HD (w500) बनाएगा
+
 def optimize_image_url(url):
     """TMDB की इमेजेस को एकदम शार्प HD (w500) क्वालिटी में लोड करने के लिए"""
-    if not url: 
+    if not url:
         return url
     if 'image.tmdb.org' in url:
-        # यह Regex URL में /t/p/ के बाद जो भी साइज़ हो (w92, w154, original आदि), उसे w500 से बदल देगा
         return re.sub(r'/t/p/[^/]+/', '/t/p/w500/', url)
     return url
 
-# 🛠️ NEW FUNCTION: डेटाबेस की गलत भाषा (Language) को ठीक करने के लिए
+
 def fix_language_data(anime):
     """टाइटल के हिसाब से भाषा को सही करना (Auto-Fix Database)"""
     title = anime.get('title', '').lower()
@@ -67,20 +63,16 @@ def fix_language_data(anime):
 def get_all_anime():
     """Turso se data lao, agar nahi mile toh GitHub/Local se laakar Turso me save karo"""
     global _cached_anime_list
-    
-    # 1. Agar RAM me data hai, toh seedha do (Fastest)
+
     if _cached_anime_list is not None:
         return _cached_anime_list
 
-    # 2. Turso se data fetch karne ki koshish karo
     client = get_turso_client()
     if client:
         try:
-            # Table banado agar pehle se nahi hai
             client.execute("CREATE TABLE IF NOT EXISTS animenest_db (id INTEGER PRIMARY KEY, json_data TEXT)")
-            # Data fetch karo
             result = client.execute("SELECT json_data FROM animenest_db WHERE id = 1")
-            
+
             if result.rows and len(result.rows) > 0:
                 data = json.loads(result.rows[0][0]).get('anime_list', [])
                 for anime in data:
@@ -92,48 +84,44 @@ def get_all_anime():
                 return _cached_anime_list
         except Exception as e:
             print(f"⚠️ Turso Fetch Error: {e}")
+        finally:
+            try:
+                client.close()
+            except Exception:
+                pass
 
-    # 3. Agar Turso me data nahi mila, toh GitHub se lao
     print("🔄 Turso empty or failed. Fetching from GitHub...")
     try:
         response = requests.get(GITHUB_RAW_URL, timeout=10)
         if response.status_code == 200:
             data = response.json().get('anime_list', [])
-            
             for anime in data:
                 if 'image' in anime:
                     anime['image'] = optimize_image_url(anime['image'])
                 fix_language_data(anime)
-                    
             _cached_anime_list = data
-            
-            # 👇 Turso me save kar do taaki agli baar seedha wahi se mile
-            save_anime_list(_cached_anime_list) 
+            save_anime_list(_cached_anime_list)
             return _cached_anime_list
     except Exception as e:
         print(f"⚠️ GitHub fetch error: {e}")
-    
-    # 4. Agar sab fail ho jaye, toh Local file padho
+
     if not os.path.exists(DB_PATH):
         return []
     try:
         with open(DB_PATH, 'r', encoding='utf-8') as f:
             data = json.load(f).get('anime_list', [])
-            
             for anime in data:
                 if 'image' in anime:
                     anime['image'] = optimize_image_url(anime['image'])
                 fix_language_data(anime)
-                    
             _cached_anime_list = data
-            save_anime_list(_cached_anime_list) # Turso me save karo
+            save_anime_list(_cached_anime_list)
             return _cached_anime_list
-    except:
+    except Exception:
         return []
 
 
 def get_anime_by_id(anime_id):
-    """🛠️ FIX: ID को स्ट्रिंग और इंटीजर दोनों तरह से मैच करे"""
     anime_id_str = str(anime_id)
     for anime in get_all_anime():
         if str(anime.get('id')) == anime_id_str:
@@ -143,7 +131,8 @@ def get_anime_by_id(anime_id):
 
 def search_anime(query):
     anime_list = get_all_anime()
-    if not query: return anime_list
+    if not query:
+        return anime_list
     query = query.lower()
     return [a for a in anime_list if query in a['title'].lower()]
 
@@ -167,34 +156,41 @@ def get_top_anime(count=10):
 
 def get_hero_anime_list(count=5):
     anime_list = get_all_anime()
-    if not anime_list: return []
+    if not anime_list:
+        return []
     top_pool = anime_list[:30]
-    if len(top_pool) <= count: return top_pool
+    if len(top_pool) <= count:
+        return top_pool
     return random.sample(top_pool, count)
 
 
 def get_anime_by_genre(genre):
     anime_list = get_all_anime()
-    if not genre: return anime_list
+    if not genre:
+        return anime_list
     genre = genre.lower()
     results = []
-    action_keywords = ['demon slayer', 'jujutsu kaisen', 'one punch man', 'attack on titan', 
-                      'solo leveling', 'naruto', 'one piece', 'black clover', 'my hero academia',
-                      'hunter x hunter', 'bleach', 'dragon ball', 'chainsaw man', 'tokyo revengers']
-    comedy_keywords = ['spy x family', 'grand blue', 'kaguya', 'komi', 'nichijou', 
-                      'gintama', 'konosuba', 'daily life', 'horimiya', 'fruits basket']
+    action_keywords = ['demon slayer', 'jujutsu kaisen', 'one punch man', 'attack on titan',
+                       'solo leveling', 'naruto', 'one piece', 'black clover', 'my hero academia',
+                       'hunter x hunter', 'bleach', 'dragon ball', 'chainsaw man', 'tokyo revengers']
+    comedy_keywords = ['spy x family', 'grand blue', 'kaguya', 'komi', 'nichijou',
+                       'gintama', 'konosuba', 'daily life', 'horimiya', 'fruits basket']
     fantasy_keywords = ['reincarnated', 'isekai', 'mushoku tensei', 'that time i got',
-                       'overlord', 'slime', 're:zero', 'sword art online', 'fate',
-                       'immortal king', 'frontier lord', 'wistoria', 'frieren', 'dungeon']
+                        'overlord', 'slime', 're:zero', 'sword art online', 'fate',
+                        'immortal king', 'frontier lord', 'wistoria', 'frieren', 'dungeon']
     romance_keywords = ['horimiya', 'kaguya', 'toradora', 'love is war', 'rent-a-girlfriend',
-                       'my dress-up darling', 'fruits basket', 'tomo-chan', 'uzaki', 'quintessential']
-    
+                        'my dress-up darling', 'fruits basket', 'tomo-chan', 'uzaki', 'quintessential']
+
     for anime in anime_list:
         title_lower = anime['title'].lower()
-        if genre == 'action' and any(k in title_lower for k in action_keywords): results.append(anime)
-        elif genre == 'comedy' and any(k in title_lower for k in comedy_keywords): results.append(anime)
-        elif genre == 'fantasy' and any(k in title_lower for k in fantasy_keywords): results.append(anime)
-        elif genre == 'romance' and any(k in title_lower for k in romance_keywords): results.append(anime)
+        if genre == 'action' and any(k in title_lower for k in action_keywords):
+            results.append(anime)
+        elif genre == 'comedy' and any(k in title_lower for k in comedy_keywords):
+            results.append(anime)
+        elif genre == 'fantasy' and any(k in title_lower for k in fantasy_keywords):
+            results.append(anime)
+        elif genre == 'romance' and any(k in title_lower for k in romance_keywords):
+            results.append(anime)
     if not results:
         results = [a for a in anime_list if genre in a['title'].lower()]
     return results
@@ -206,24 +202,25 @@ def get_single_random_anime():
 
 
 def save_anime_list(anime_list):
-    """Data ko RAM, Turso Cloud aur Local file teeno jagah save karega"""
     global _cached_anime_list
     _cached_anime_list = anime_list
     data = {"anime_list": anime_list}
     json_string = json.dumps(data, ensure_ascii=False)
-    
-    # 1. Turso Cloud me save karo
+
     client = get_turso_client()
     if client:
         try:
             client.execute("CREATE TABLE IF NOT EXISTS animenest_db (id INTEGER PRIMARY KEY, json_data TEXT)")
-            # id = 1 par poora data save/replace kar do
             client.execute("INSERT OR REPLACE INTO animenest_db (id, json_data) VALUES (1, ?)", [json_string])
             print("✅ Data saved to Turso Cloud successfully!")
         except Exception as e:
             print(f"⚠️ Turso Save Error: {e}")
-            
-    # 2. Local file me backup ke liye save karo
+        finally:
+            try:
+                client.close()
+            except Exception:
+                pass
+
     try:
         os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
         with open(DB_PATH, 'w', encoding='utf-8') as f:
@@ -240,3 +237,77 @@ def update_anime_episodes(anime_id, episodes):
             anime['episodes'] = episodes
             break
     save_anime_list(anime_list)
+
+
+# ==========================================
+# 🚀 SERVER 3: TURSO STREAM CACHE (1.5 HOURS)
+# ==========================================
+def get_cached_stream(video_id):
+    """Turso se valid .m3u8 aur cookie lao (agar expire nahi hui hai)"""
+    client = get_turso_client()
+    if not client or not video_id:
+        return None
+    try:
+        client.execute(
+            "CREATE TABLE IF NOT EXISTS stream_cache ("
+            "video_id TEXT PRIMARY KEY, "
+            "m3u8_url TEXT, "
+            "cookie_str TEXT, "
+            "timestamps_json TEXT, "
+            "expires_at INTEGER)"
+        )
+        res = client.execute(
+            "SELECT m3u8_url, cookie_str, timestamps_json, expires_at FROM stream_cache WHERE video_id = ?",
+            [str(video_id)]
+        )
+        if res.rows and len(res.rows) > 0:
+            m3u8_url, cookie_str, timestamps_json, expires_at = res.rows[0]
+            if expires_at and int(expires_at) > int(time.time()) + 300:
+                timestamps = {}
+                try:
+                    if timestamps_json:
+                        timestamps = json.loads(timestamps_json)
+                except Exception:
+                    pass
+                return {
+                    "m3u8_url": m3u8_url,
+                    "cookie_str": cookie_str,
+                    "timestamps": timestamps,
+                }
+    except Exception as e:
+        print(f"⚠️ Stream Cache Fetch Error: {e}")
+    finally:
+        try:
+            client.close()
+        except Exception:
+            pass
+    return None
+
+
+def save_cached_stream(video_id, m3u8_url, cookie_str, timestamps=None, ttl_seconds=5400):
+    """Naya .m3u8 aur cookie 1.5 ghante (5400s) ke liye Turso me save karo"""
+    client = get_turso_client()
+    if not client or not video_id or not m3u8_url:
+        return
+    try:
+        client.execute(
+            "CREATE TABLE IF NOT EXISTS stream_cache ("
+            "video_id TEXT PRIMARY KEY, "
+            "m3u8_url TEXT, "
+            "cookie_str TEXT, "
+            "timestamps_json TEXT, "
+            "expires_at INTEGER)"
+        )
+        expires_at = int(time.time()) + ttl_seconds
+        ts_str = json.dumps(timestamps or {})
+        client.execute(
+            "INSERT OR REPLACE INTO stream_cache (video_id, m3u8_url, cookie_str, timestamps_json, expires_at) VALUES (?, ?, ?, ?, ?)",
+            [str(video_id), m3u8_url, cookie_str, ts_str, expires_at]
+        )
+    except Exception as e:
+        print(f"⚠️ Stream Cache Save Error: {e}")
+    finally:
+        try:
+            client.close()
+        except Exception:
+            pass
