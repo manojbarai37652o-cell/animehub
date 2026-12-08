@@ -11,7 +11,7 @@
 {% endblock %}
 
 {% block content %}
-<!-- 🚀 ARTPLAYER & HLS.JS (Direct inside content block so it always loads) -->
+<!-- 🚀 ARTPLAYER & HLS.JS -->
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.7/dist/hls.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/artplayer/dist/artplayer.js"></script>
 <style>
@@ -67,7 +67,7 @@
 
     {% if ep_number is not none and current_ep and current_ep.video_url %}
     
-    <!-- 🛠️ NEW ADSTERRA BANNER AD (Video ke upar) -->
+    <!-- 🛠️ ADSTERRA BANNER AD -->
     <div style="display: flex; justify-content: center; align-items: center; width: 100%; padding: 10px 0; margin-bottom: 5px;">
         <script>
           atOptions = {
@@ -109,7 +109,7 @@
         <p id="reportStatusMsg" style="display: none; font-size: 12px; margin-top: 6px; font-weight: 600;"></p>
     </div>
 
-    <!-- 🟢 SERVER BUTTONS (Server 1, 2 + Naya Server 3) 🟢 -->
+    <!-- 🟢 SERVER BUTTONS 🟢 -->
     <div class="server-selection-wrapper">
         {% if current_ep.servers and current_ep.servers|length > 0 %}
             {% for server in current_ep.servers %}
@@ -340,8 +340,7 @@
 <!-- 🟢 JAVASCRIPT 🟢 -->
 <script>
     (function() {
-        // ⚠️ YAHAN APNA CLOUDFLARE WORKER URL DAALO:
-        const CF_WORKER_URL ="https://animenest-stream.manojbarai37652o.workers.dev";
+        const CF_WORKER_URL = "https://animenest-stream.manojbarai37652o.workers.dev";
         let activeArtPlayer = null;
 
         window.triggerAdAndReport = function() {
@@ -388,6 +387,23 @@
                 }
             }
 
+            function showPlayerError(artBox, message) {
+                if (activeArtPlayer) {
+                    activeArtPlayer.destroy(false);
+                    activeArtPlayer = null;
+                }
+                artBox.style.display = 'block';
+                artBox.innerHTML = `
+                    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0f19;color:#fff;gap:10px;padding:16px;text-align:center;font-size:14px;">
+                        <i class="fas fa-exclamation-circle" style="font-size:28px;color:#f87171;"></i>
+                        <span style="color:#fca5a5;font-weight:600;max-width:90%;">${message}</span>
+                        <button type="button" onclick="document.querySelector('.server-btn[data-server-url]')?.click()" style="margin-top:6px;background:#a855f7;color:#fff;border:none;padding:8px 18px;border-radius:8px;cursor:pointer;font-weight:600;font-size:13px;">
+                            Server 1 पर वापस जाएं
+                        </button>
+                    </div>
+                `;
+            }
+
             // 🟢 SERVER 1 & 2 (Purana Iframe Mode)
             window.changeServer = function(url, btn) {
                 const iframe = document.getElementById('videoIframe');
@@ -408,7 +424,7 @@
                 highlightServerBtn(btn);
             };
 
-            // 🚀 SERVER 3 (Ad-Free Custom Artplayer + Multi-Audio + Auto-Skip + Resume)
+            // 🚀 SERVER 3 (Ad-Free Custom Artplayer)
             window.activateServer3 = async function(btn) {
                 const iframe = document.getElementById('videoIframe');
                 const artBox = document.getElementById('artplayerContainer');
@@ -444,18 +460,41 @@
                         throw new Error('Player script load nahi hui. Page refresh karein.');
                     }
 
-                    const res = await fetch('/api/stream', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ urls: epUrls })
-                    });
-                    const data = await res.json();
-                    if (!data.ok) {
-                        throw new Error(data.error || 'Server 3 stream उपलब्ध नहीं है');
+                    const workerBase = CF_WORKER_URL.replace(/\/$/, '');
+                    let data = null;
+
+                    // 1. पहले Cloudflare Worker के ही IP से लिंक निकालो (IP-Lock से बचने के लिए)
+                    try {
+                        const wRes = await fetch(`${workerBase}/extract`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ urls: epUrls })
+                        });
+                        const wJson = await wRes.json();
+                        if (wJson && wJson.ok) data = wJson;
+                    } catch (_) {}
+
+                    // 2. अगर Worker से न मिले तो Render API से लो
+                    if (!data) {
+                        const res = await fetch('/api/stream', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ urls: epUrls })
+                        });
+                        const rawText = await res.text();
+                        try {
+                            data = JSON.parse(rawText);
+                        } catch (e) {
+                            throw new Error(`Server API error (${res.status})`);
+                        }
                     }
 
-                    const workerBase = CF_WORKER_URL.replace(/\/$/, '');
-                    const manifestUrl = `${workerBase}/manifest?url=${encodeURIComponent(data.m3u8_url)}&cookie=${encodeURIComponent(data.cookie_str)}&master=1`;
+                    if (!data || !data.ok) {
+                        throw new Error((data && data.error) || 'Server 3 stream उपलब्ध नहीं है');
+                    }
+
+                    const refUrl = data.embed_url || epUrls[0] || 'https://ravok.buzz/';
+                    const manifestUrl = `${workerBase}/manifest?url=${encodeURIComponent(data.m3u8_url)}&cookie=${encodeURIComponent(data.cookie_str || '')}&ref=${encodeURIComponent(refUrl)}`;
 
                     artBox.innerHTML = '';
 
@@ -510,6 +549,13 @@
                                     hls.loadSource(url);
                                     hls.attachMedia(video);
                                     art.hls = hls;
+
+                                    hls.on(Hls.Events.ERROR, function (event, errData) {
+                                        if (errData && errData.fatal) {
+                                            const code = errData.response ? ` (HTTP ${errData.response.code})` : '';
+                                            showPlayerError(artBox, `वीडियो स्ट्रीम लोड नहीं हो सकी: ${errData.details}${code}`);
+                                        }
+                                    });
 
                                     hls.on(Hls.Events.MANIFEST_PARSED, function () {
                                         if (hls.levels && hls.levels.length > 1) {
@@ -617,15 +663,7 @@
                     });
 
                 } catch (err) {
-                    artBox.innerHTML = `
-                        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0f19;color:#fff;gap:10px;padding:16px;text-align:center;font-size:14px;">
-                            <i class="fas fa-exclamation-circle" style="font-size:28px;color:#f87171;"></i>
-                            <span style="color:#fca5a5;font-weight:600;max-width:90%;">${err.message}</span>
-                            <button type="button" onclick="document.querySelector('.server-btn[data-server-url]')?.click()" style="margin-top:6px;background:#a855f7;color:#fff;border:none;padding:8px 18px;border-radius:8px;cursor:pointer;font-weight:600;font-size:13px;">
-                                Server 1 पर वापस जाएं
-                            </button>
-                        </div>
-                    `;
+                    showPlayerError(artBox, err.message);
                 }
             };
 
