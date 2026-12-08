@@ -12,6 +12,7 @@ from config import Config
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 import libsql_client
+from curl_cffi import requests as curl_requests # 🛠️ NAYA: Extraction ke liye
 
 from .services.db_manager import (get_all_anime, get_anime_by_id, search_anime,
                                    get_random_anime, get_featured_anime,
@@ -194,7 +195,49 @@ def create_app(config_class=Config):
         return Response(_CACHED_SITEMAP, mimetype='application/xml')
 
     # ==========================================
-    # 🛠️ NAYA: CHAT API ROUTES
+    # 🛠️ NAYA: STREAM EXTRACTION API (FOR SERVER 3)
+    # ==========================================
+    @app.route('/api/extract_stream', methods=['POST'])
+    def extract_stream():
+        data = request.get_json()
+        target_url = data.get('url')
+        
+        if not target_url or 'ravok.buzz' not in target_url:
+            return jsonify({'error': 'Invalid URL'}), 400
+
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://animesalt.cx/"
+        }
+
+        try:
+            # 1. Page fetch karo
+            res = curl_requests.get(target_url, headers=headers, impersonate="chrome", timeout=15)
+            if res.status_code != 200:
+                return jsonify({'error': 'Failed to load source page'}), 500
+            
+            html = res.text
+            
+            # 2. HTML me se m3u8 dhoondo (regex se)
+            m3u8_match = re.search(r'(https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*)', html)
+            
+            if m3u8_match:
+                return jsonify({'m3u8_url': m3u8_match.group(1)})
+            
+            # 3. Agar direct na mile, toh script tag me dhoondo (file: "...")
+            file_match = re.search(r'file\s*:\s*["\']([^"\']+\.m3u8[^"\']*)["\']', html)
+            if file_match:
+                return jsonify({'m3u8_url': file_match.group(1)})
+
+            return jsonify({'error': 'm3u8 link not found in HTML'}), 404
+
+        except Exception as e:
+            print(f"Extraction Error: {e}")
+            return jsonify({'error': str(e)}), 500
+
+    # ==========================================
+    # EXISTING ROUTES
     # ==========================================
     @app.route('/api/chat/messages', methods=['GET'])
     def get_chat_messages():
@@ -238,7 +281,6 @@ def create_app(config_class=Config):
                     "INSERT INTO community_chat (username, text, timestamp, avatar_color) VALUES (?, ?, ?, ?)",
                     [username, text, timestamp, avatar_color]
                 )
-                # Auto-cleanup: Keep only latest 100 messages
                 client.execute("""
                     DELETE FROM community_chat 
                     WHERE id NOT IN (
@@ -253,9 +295,6 @@ def create_app(config_class=Config):
                 client.close()
         return jsonify({'error': 'Database connection failed'}), 500
 
-    # ==========================================
-    # EXISTING ROUTES
-    # ==========================================
     @app.route('/api/comments/<anime_id>', methods=['GET', 'POST'])
     def handle_comments(anime_id):
         if request.method == 'GET':

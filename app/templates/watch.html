@@ -1,612 +1,683 @@
-{% extends 'base.html' %}
+from flask import Flask, render_template, abort, request, redirect, jsonify, send_from_directory, Response
+import random
+import os
+import re
+import json
+import requests
+import math
+import urllib.parse
+from datetime import datetime
+import threading
+from config import Config
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
+import libsql_client
+from curl_cffi import requests as curl_requests # 🛠️ NAYA: Extraction ke liye
 
-{% block title %}{{ anime.title }} - AnimeNest{% endblock %}
-{% block description %}{{ description }}{% endblock %}
-{% block og_title %}{{ anime.title }} - AnimeNest{% endblock %}
+from .services.db_manager import (get_all_anime, get_anime_by_id, search_anime,
+                                   get_random_anime, get_featured_anime,
+                                   get_anime_by_genre, get_single_random_anime,
+                                   get_top_anime, get_hero_anime_list)
 
-{# 🛠️ SEO FIX (2026-11): Episode/season pages ko noindex - thin content #}
-{% block head %}
-{% if not is_canonical_watch_page %}
-<meta name="robots" content="noindex, follow">
-{% endif %}
-{% endblock %}
+TURSO_URL = os.environ.get('TURSO_DATABASE_URL')
+TURSO_TOKEN = os.environ.get('TURSO_AUTH_TOKEN')
 
-{% block content %}
-<div class="watch-page">
+if TURSO_URL and TURSO_URL.startswith("libsql://"):
+    TURSO_URL = TURSO_URL.replace("libsql://", "https://", 1)
 
-    <!-- 🛠️ HIDDEN DATA -->
-    <div id="animeMetaData" style="display: none;"
-         data-id="{{ anime.id }}"
-         data-title="{{ anime.title }}"
-         data-image="{{ anime.image }}"
-         data-genres="{{ genres_text }}" 
-         data-ep-title="{{ current_ep.title if current_ep and current_ep.title else 'Episode 1' }}"
-         data-season="{{ current_season.season_number if current_season else 1 }}"
-         data-ep-num="{{ ep_number if ep_number is not none else 1 }}">
-    </div>
+COMMENTS_FILE = os.path.join(os.getcwd(), 'database', 'comments.json')
+_CACHED_SITEMAP = None
 
-    {% if ep_number is not none and current_ep and current_ep.video_url %}
+def get_turso_client():
+    if not TURSO_URL or not TURSO_TOKEN:
+        return None
+    try:
+        return libsql_client.create_client_sync(url=TURSO_URL, auth_token=TURSO_TOKEN)
+    except Exception as e:
+        print(f"Turso Client Error: {e}")
+        return None
+
+# ==========================================
+# 🛠️ NAYA: CHAT DB INIT & SPAM FILTER
+# ==========================================
+def init_chat_db():
+    client = get_turso_client()
+    if client:
+        try:
+            client.execute("""
+                CREATE TABLE IF NOT EXISTS community_chat (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    username TEXT,
+                    text TEXT,
+                    timestamp TEXT,
+                    avatar_color TEXT
+                )
+            """)
+        except Exception as e:
+            print(f"Chat DB Init Error: {e}")
+        finally:
+            client.close()
+
+def contains_link(text):
+    pattern = r'(https?://|www\.|\.com|\.in|\.net|\.org|t\.me|wa\.me)'
+    return bool(re.search(pattern, text, re.IGNORECASE))
+
+# ==========================================
+# EXISTING COMMENTS LOGIC
+# ==========================================
+def get_comments_data(anime_id):
+    anime_id_str = str(anime_id)
+    client = get_turso_client()
+    if client:
+        try:
+            client.execute("CREATE TABLE IF NOT EXISTS comments (anime_id TEXT PRIMARY KEY, data TEXT)")
+            res = client.execute("SELECT data FROM comments WHERE anime_id = ?", [anime_id_str])
+            if res.rows and len(res.rows) > 0:
+                return json.loads(res.rows[0][0])
+        except Exception as e:
+            print(f"Turso Comments Fetch Error: {e}")
+        finally:
+            client.close()
     
-    <!-- 🛠️ NEW ADSTERRA BANNER AD (Video ke upar) -->
-    <div style="display: flex; justify-content: center; align-items: center; width: 100%; padding: 10px 0; margin-bottom: 5px;">
-        <script>
-          atOptions = {
-            'key' : 'f1086b4c6fb35f4c8cfee37163f839f5',
-            'format' : 'iframe',
-            'height' : 50,
-            'width' : 320,
-            'params' : {}
-          };
-        </script>
-        <script src="https://bancadeltempoidea.org/22/f1086b4c6fb35f4c8cfee37163f839f5"></script>
-    </div>
+    if not os.path.exists(COMMENTS_FILE):
+        return []
+    try:
+        with open(COMMENTS_FILE, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+            return data.get(anime_id_str, [])
+    except:
+        return []
 
-    <!-- 🟢 VIDEO PLAYER SECTION 🟢 -->
-    <div class="video-section-wrapper" id="videoSectionWrapper">
-        <div class="video-player-crunchy" id="mainVideoPlayer">
-            <iframe id="videoIframe" src="{{ current_ep.video_url }}"
-                    width="100%"
-                    height="100%"
-                    frameborder="0"
-                    allow="autoplay; fullscreen; encrypted-media"
-                    allowfullscreen>
-            </iframe>
-        </div>
-        <div class="video-info-bar">
-            <span class="video-info-title">{{ anime.title }}</span>
-            <span class="video-info-meta">Season {{ current_season.season_number if current_season else 1 }} • Episode {{ ep_number }}</span>
-        </div>
-    </div>
-
-    <!-- ⚠️ यूजर के लिए चेतावनी + Broken Video Report -->
-    <div style="text-align: center; font-size: 12px; color: #888; margin-top: 5px; margin-bottom: 15px;">
-        <p style="margin-bottom: 8px;">⚠️ Note: If the video redirects you to another site, please press the <b>"Back"</b> button.</p>
-        <button id="reportBrokenBtn" type="button" onclick="window.triggerAdAndReport()" style="background: rgba(239, 68, 68, 0.12); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;">
-            <i class="fas fa-exclamation-triangle"></i> Video not working? Report
-        </button>
-        <p id="reportStatusMsg" style="display: none; font-size: 12px; margin-top: 6px; font-weight: 600;"></p>
-    </div>
-
-    <!-- 🟢 SERVER BUTTONS 🟢 -->
-    {% if current_ep.servers and current_ep.servers|length > 1 %}
-    <div class="server-selection-wrapper">
-        {% for server in current_ep.servers %}
-        <button class="server-btn" onclick="window.changeServer('{{ server.url }}', this)">
-            <i class="fas fa-server"></i> {{ server.name }}
-        </button>
-        {% endfor %}
-    </div>
-    {% endif %}
+def save_comment_data(anime_id, new_comment):
+    anime_id_str = str(anime_id)
+    comments = get_comments_data(anime_id)
+    if 'anime_id' in new_comment: del new_comment['anime_id']
+    comments.insert(0, new_comment)
+    comments = comments[:500] 
     
-    {% else %}
-    <!-- 🟡 HERO BANNER 🟡 -->
-    <div class="hero-detail hero-fade-in">
-        <img src="{{ anime.image }}" alt="{{ anime.title }}" class="hero-bg-image" onerror="this.src='https://via.placeholder.com/800x400?text=No+Poster';">
-        <div class="hero-detail-overlay"></div>
-        <div class="hero-detail-content">
-            <span class="featured-badge">FEATURED</span>
-            <h1 class="hero-anime-title">{{ anime.title }}</h1>
-
-            <div class="hero-meta-row">
-                {% if anime.language and anime.language != 'Unknown' %}
-                <span class="lang-badge">{{ anime.language }}</span>
-                {% endif %}
-                <span class="rating-badge">★ {{ anime.rating|default('8.0') }}</span>
-                <span class="genre-text">{{ genres_text }}</span>
-            </div>
-
-            <p class="hero-description">{{ description }}</p>
-
-            <div class="hero-action-buttons">
-                <!-- Watch Now Button (No Ad here) -->
-                <a href="/watch/{{ anime.id }}/{{ current_season.season_number if current_season else 1 }}/1" class="btn-watch-hero">
-                    <i class="fas fa-play"></i> Watch Now
-                </a>
-                <button onclick="toggleWatchlist()" id="watchlist-btn" class="btn-watch-hero btn-outline-hero">
-                    <i class="fas fa-plus"></i> My List
-                </button>
-            </div>
-        </div>
-    </div>
-    {% endif %}
-
-    <!-- 🟢 TABS 🟢 -->
-    <div class="watch-tabs">
-        <button class="watch-tab active" onclick="switchTab('episodes', this)">Episodes</button>
-        <button class="watch-tab" onclick="switchTab('details', this)">Details</button>
-        <button class="watch-tab" onclick="switchTab('similar', this)">Similar</button>
-    </div>
-
-    <!-- 🟢 EPISODES TAB 🟢 -->
-    <div id="tab-episodes" class="tab-content active">
-        {% if seasons|length > 0 %}
-        <div class="season-dropdown-wrapper" id="seasonWrapper">
-            <button class="season-toggle-btn" onclick="event.preventDefault(); event.stopPropagation(); window.toggleSeasonDropdown();" type="button">
-                <i class="fas fa-layer-group"></i>
-                <span>Season {{ current_season.season_number if current_season else 1 }}</span>
-                <i class="fas fa-chevron-down"></i>
-            </button>
-            <span class="total-eps-label">Total {{ current_season.episodes|length if current_season else 0 }} Episodes</span>
+    client = get_turso_client()
+    turso_success = False
+    if client:
+        try:
+            client.execute("CREATE TABLE IF NOT EXISTS comments (anime_id TEXT PRIMARY KEY, data TEXT)")
+            client.execute("INSERT OR REPLACE INTO comments (anime_id, data) VALUES (?, ?)", [anime_id_str, json.dumps(comments, ensure_ascii=False)])
+            turso_success = True
+        except Exception as e:
+            print(f"Turso Comments Save Error: {e}")
+        finally:
+            client.close()
             
-            <div id="season-dropdown-menu" class="season-dropdown-menu" style="display: none;">
-                <div class="dropdown-header">
-                    <i class="fas fa-layer-group"></i> Select Season
-                </div>
-                {% for season in seasons %}
-                <a href="/watch/{{ anime.id }}/{{ season.season_number }}" class="season-option">
-                    <img src="{{ anime.image }}" alt="Season {{ season.season_number }}" class="season-thumb">
-                    <div class="season-option-info">
-                        <strong>Season {{ season.season_number }}</strong>
-                        <span>{{ season.episodes|length }} Episodes</span>
-                    </div>
-                    {% if current_season and current_season.season_number|string == season.season_number|string %}
-                    <i class="fas fa-check check-icon"></i>
-                    {% endif %}
-                </a>
-                {% endfor %}
-            </div>
-        </div>
-        {% endif %}
+    data = {}
+    if os.path.exists(COMMENTS_FILE):
+        try:
+            with open(COMMENTS_FILE, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+        except: pass
+    data[anime_id_str] = comments
+    try:
+        os.makedirs(os.path.dirname(COMMENTS_FILE), exist_ok=True)
+        with open(COMMENTS_FILE, 'w', encoding='utf-8') as f:
+            json.dump(data, f, indent=4, ensure_ascii=False)
+    except: pass
 
-        {% if episodes %}
-        <div class="episodes-list-crunchy">
-            {% for episode in episodes %}
-            {% set ep_num = loop.index %}
-            {% set db_ep_num = episode.ep_num if episode.ep_num else ep_num %}
-            
-            <div class="ep-card-new {% if current_ep and current_ep.title == episode.title and current_ep.video_url == episode.video_url %}active{% endif %}">
+    return True if (turso_success or data) else False
+
+def generate_smart_rating(title):
+    if not title: return "8.0"
+    total = sum(ord(c) for c in title)
+    rating = 7.5 + (total % 24) / 10.0 
+    return f"{rating:.1f}"
+
+def send_telegram_bg(bot_token, admin_chat_id, text):
+    try:
+        tg_url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
+        requests.post(
+            tg_url,
+            json={'chat_id': admin_chat_id, 'text': text, 'parse_mode': 'HTML', 'disable_web_page_preview': True},
+            timeout=10
+        )
+    except Exception as e:
+        print(f"Background Telegram Error: {e}")
+
+def create_app(config_class=Config):
+    app = Flask(__name__)
+    app.config.from_object(config_class)
+    app.secret_key = app.config['SECRET_KEY']
+    
+    # 🛠️ Init Chat DB on Startup
+    init_chat_db()
+
+    limiter = Limiter(
+        get_remote_address,
+        app=app,
+        default_limits=[app.config.get("RATELIMIT_DEFAULT", "200 per minute")],
+        storage_uri=app.config.get("RATELIMIT_STORAGE_URI", "memory://")
+    )
+
+    @app.after_request
+    def add_security_headers(response):
+        response.headers['X-XSS-Protection'] = '1; mode=block'
+        response.headers['X-Frame-Options'] = 'SAMEORIGIN'
+        response.headers['X-Content-Type-Options'] = 'nosniff'
+        response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
+        return response
+
+    @app.route('/robots.txt')
+    def robots_txt():
+        lines = [
+            "User-agent: *", "Allow: /", "Disallow: /api/", "Disallow: /watchlist", "Disallow: /history",
+            "Sitemap: https://animenest.co.in/sitemap.xml"
+        ]
+        return Response("\n".join(lines), mimetype="text/plain")
+
+    @app.route('/sitemap.xml', methods=['GET'])
+    def sitemap():
+        global _CACHED_SITEMAP
+        if _CACHED_SITEMAP is None:
+            try:
+                all_anime = get_all_anime()
+                base_url = 'https://animenest.co.in'
+                xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                static_pages = ['/', '/trending', '/movies', '/cartoons', '/top-rated', '/popular', '/categories', '/about', '/contact', '/privacy', '/dmca']
                 
-                <div class="ep-thumb-new">
-                    <img src="{{ anime.image }}" alt="Episode {{ ep_num }}">
-                    <div class="play-overlay-new">
-                        <i class="fas fa-play"></i>
-                    </div>
-                </div>
+                for page in static_pages:
+                    xml += f'  <url>\n    <loc>{base_url}{page}</loc>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>\n'
+                
+                for anime in all_anime:
+                    anime_id = anime.get('id')
+                    if not anime_id: continue
+                    safe_id = urllib.parse.quote(str(anime_id))
+                    xml += f'  <url>\n    <loc>{base_url}/watch/{safe_id}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n'
+                xml += '</urlset>'
+                _CACHED_SITEMAP = xml
+            except Exception as e:
+                return Response("Error generating sitemap", status=500)
+        return Response(_CACHED_SITEMAP, mimetype='application/xml')
 
-                <div class="ep-details-new">
-                    <div class="ep-title-row-new">
-                        <span class="ep-num-new">{{ loop.index }}.</span>
-                        <span class="ep-name-new">Episode {{ ep_num }}</span>
-                    </div>
-                    
-                    <div class="ep-meta-row-new">
-                        <span><i class="far fa-clock"></i> 24m</span>
-                        <span class="meta-divider">|</span>
-                        <span>Season {{ current_season.season_number if current_season else 1 }}</span>
-                    </div>
-
-                    <div class="ep-tag-new">
-                        <i class="fas fa-language"></i> Multi Audio
-                    </div>
-                </div>
-
-                <div class="ep-action-new">
-                    <!-- Play Button (No Ad here) -->
-                    <a href="/watch/{{ anime.id }}/{{ current_season.season_number if current_season else 1 }}/{{ db_ep_num }}" class="play-btn-new">
-                        <i class="fas fa-play"></i>
-                    </a>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-        {% else %}
-        <div class="no-video-msg">
-            <h3>No Episodes Available 😔</h3>
-            <p>इस एनीमे के एपिसोड अभी उपलब्ध नहीं हैं।</p>
-        </div>
-        {% endif %}
-
-        <div class="episode-nav-bottom">
-            {% if prev_ep_num %}
-            <a href="/watch/{{ anime.id }}/{{ current_season.season_number if current_season else 1 }}/{{ prev_ep_num }}" class="nav-btn-bottom">« Previous</a>
-            {% else %}
-            <span class="nav-btn-bottom disabled">« Previous</span>
-            {% endif %}
-
-            <span class="current-ep-label">Episode {{ ep_number if ep_number is not none else 1 }}</span>
-
-            {% if next_ep_num %}
-            <a href="/watch/{{ anime.id }}/{{ current_season.season_number if current_season else 1 }}/{{ next_ep_num }}" class="nav-btn-bottom">Next »</a>
-            {% else %}
-            <span class="nav-btn-bottom disabled">Next »</span>
-            {% endif %}
-        </div>
-
-        <!-- 🟢 LIVE DYNAMIC COMMENTS SECTION 🟢 -->
-        <div class="comments-wrapper">
-            <div class="comments-header">
-                <h3><i class="fas fa-comment-dots"></i> Comments</h3>
-            </div>
-            
-            <div class="add-comment-box">
-                <img src="" alt="User" class="comment-avatar" id="currentUserAvatar">
-                <input type="text" placeholder="Add a comment..." class="comment-input" id="commentInput">
-                <button class="comment-submit-btn" id="commentSubmitBtn"><i class="fas fa-paper-plane"></i></button>
-            </div>
-            
-            <div class="comment-list" id="commentsList">
-                <p style="color: #888; font-size: 13px; text-align: center; padding: 10px;">Loading comments...</p>
-            </div>
-        </div>
-
-        <!-- 🟢 ANIMEKA / RELATED SERIES 🟢 -->
-        <div class="animeka-section">
-            <div class="animeka-header">
-                <h3>🔥 Animeka</h3>
-                <a href="/trending">See All <i class="fas fa-chevron-right"></i></a>
-            </div>
-            <div class="animeka-scroll">
-                {% for rec in related_anime %}
-                <a href="/watch/{{ rec.id }}" class="animeka-card">
-                    <img src="{{ rec.image }}" alt="{{ rec.title }}" loading="lazy" onerror="this.src='https://via.placeholder.com/120x160?text=No+Image';">
-                    <h4>{{ rec.title }}</h4>
-                    <span class="rating">★ {{ rec.rating|default('8.0') }}</span>
-                </a>
-                {% endfor %}
-            </div>
-        </div>
-
-    </div>
-
-    <!-- 🟢 DETAILS TAB 🟢 -->
-    <div id="tab-details" class="tab-content">
-        <div class="details-box">
-            <h3>About {{ anime.title }}</h3>
-            <p>{{ description }}</p>
-            <div class="details-meta">
-                <div><strong>Genres:</strong> {{ genres_text }}</div>
-                <div><strong>Total Episodes:</strong> 
-                    {% set total = namespace(count=0) %}
-                    {% for s in seasons %}{% set total.count = total.count + s.episodes|length %}{% endfor %}
-                    {{ total.count }}
-                </div>
-            </div>
-            
-            <div class="rating-section" id="rating-section">
-                <h3>Rate this Anime</h3>
-                <div class="stars" id="star-rating">
-                    <i class="far fa-star" data-rating="1"></i>
-                    <i class="far fa-star" data-rating="2"></i>
-                    <i class="far fa-star" data-rating="3"></i>
-                    <i class="far fa-star" data-rating="4"></i>
-                    <i class="far fa-star" data-rating="5"></i>
-                </div>
-                <p id="rating-text" class="rating-text">Click on a star to rate</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- 🟢 SIMILAR TAB 🟢 -->
-    <div id="tab-similar" class="tab-content">
-        {% if related_anime %}
-        <div class="similar-grid">
-            {% for rec in related_anime %}
-            <a href="/watch/{{ rec.id }}" class="similar-card">
-                <img src="{{ rec.image }}" alt="{{ rec.title }}" loading="lazy">
-                <h4>{{ rec.title }}</h4>
-            </a>
-            {% endfor %}
-        </div>
-        {% endif %}
-    </div>
-
-</div>
-
-<!-- 🟢 JAVASCRIPT 🟢 -->
-<script>
-    // 🛠️ IIFE (Immediately Invoked Function Expression) - Yeh SPA crash ko rokega
-    (function() {
-        // 🛠️ ADSTERRA DIRECT LINK TRIGGER FUNCTION
-        window.triggerAdAndReport = function() {
-            const adsterraDirectLink = "https://directyp.org/4/d2b39fbde15d7b68b44abb33ed83e114"; 
-            window.open(adsterraDirectLink, '_blank', 'noopener,noreferrer');
-            window.reportBrokenVideo();
-        };
-
-        const metaData = document.getElementById('animeMetaData');
+    # ==========================================
+    # 🛠️ NAYA: STREAM EXTRACTION API (FOR SERVER 3)
+    # ==========================================
+    @app.route('/api/extract_stream', methods=['POST'])
+    def extract_stream():
+        data = request.get_json()
+        target_url = data.get('url')
         
-        if (metaData) {
-            const animeData = {
-                id: metaData.dataset.id,
-                title: metaData.dataset.title,
-                image: metaData.dataset.image
-            };
-            
-            const epNumFromUrl = metaData.dataset.epNum || '1';
-            const currentEp = {
-                title: metaData.dataset.epTitle,
-                num: epNumFromUrl
-            };
-            
-            const animeId = metaData.dataset.id;
-            const currentSeason = metaData.dataset.season;
-            const animeGenres = metaData.dataset.genres;
+        if not target_url or 'ravok.buzz' not in target_url:
+            return jsonify({'error': 'Invalid URL'}), 400
 
-            // 🟢 LIVE COMMENTS LOGIC 🟢
-            const localGuestName = localStorage.getItem('animeNestUser') || "Guest" + Math.floor(Math.random() * 10000);
-            const avatarEl = document.getElementById('currentUserAvatar');
-            if (avatarEl) {
-                avatarEl.src = `https://ui-avatars.com/api/?name=${localGuestName}&background=a855f7&color=fff`;
-            }
-
-            async function loadComments() {
-                const list = document.getElementById('commentsList');
-                if (!list) return;
-                try {
-                    const res = await fetch(`/api/comments/${animeId}`);
-                    const comments = await res.json();
-                    
-                    if (comments.length === 0) {
-                        list.innerHTML = '<p style="color: #888; font-size: 13px; text-align: center; padding: 10px;">No comments yet. Be the first to comment!</p>';
-                        return;
-                    }
-
-                    list.innerHTML = comments.map(c => `
-                        <div class="comment-item">
-                            <img src="https://ui-avatars.com/api/?name=${c.username}&background=${c.avatar_color || '0D8ABC'}&color=fff" alt="${c.username}" class="comment-avatar">
-                            <div class="comment-content">
-                                <div class="comment-user">${c.username} <i class="fas fa-check-circle verified-tick"></i></div>
-                                <div class="comment-time">${c.timestamp}</div>
-                                <p class="comment-text">${c.text}</p>
-                                <div class="comment-actions">
-                                    <span><i class="far fa-thumbs-up"></i> ${c.likes}</span>
-                                    <span><i class="far fa-thumbs-down"></i></span>
-                                    <span><i class="far fa-comment"></i> Reply</span>
-                                </div>
-                            </div>
-                        </div>
-                    `).join('');
-                } catch(e) {
-                    list.innerHTML = '<p style="color: red; font-size: 13px; text-align: center; padding: 10px;">Failed to load comments.</p>';
-                }
-            }
-
-            async function submitComment() {
-                const input = document.getElementById('commentInput');
-                const btn = document.getElementById('commentSubmitBtn');
-                if (!input || !btn) return;
-                
-                const text = input.value.trim();
-                if (!text) return;
-                
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
-                
-                try {
-                    await fetch(`/api/comments/${animeId}`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ text: text, username: localGuestName, avatar_color: 'a855f7' })
-                    });
-                    input.value = '';
-                    await loadComments();
-                } catch(e) {
-                    alert("Error posting comment!");
-                } finally {
-                    btn.innerHTML = '<i class="fas fa-paper-plane"></i>';
-                }
-            }
-
-            document.addEventListener('DOMContentLoaded', () => {
-                loadComments();
-                const submitBtn = document.getElementById('commentSubmitBtn');
-                const inputEl = document.getElementById('commentInput');
-                if (submitBtn) submitBtn.addEventListener('click', submitComment);
-                if (inputEl) {
-                    inputEl.addEventListener('keypress', (e) => {
-                        if(e.key === 'Enter') submitComment();
-                    });
-                }
-            });
-            // 🟢 END OF COMMENTS LOGIC 🟢
-
-            window.toggleSeasonDropdown = function() {
-                const menu = document.getElementById('season-dropdown-menu');
-                if (menu) {
-                    if (menu.style.display === 'none' || menu.style.display === '') {
-                        menu.style.display = 'block';
-                    } else {
-                        menu.style.display = 'none';
-                    }
-                }
-            };
-
-            window.changeServer = function(url, btn) {
-                const iframe = document.getElementById('videoIframe');
-                if(iframe) iframe.src = url;
-                
-                const btns = document.querySelectorAll('.server-btn');
-                btns.forEach(b => {
-                    b.classList.remove('active');
-                    b.style.background = 'rgba(255, 255, 255, 0.05)';
-                    b.style.color = '#aaa';
-                    b.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-                    b.style.boxShadow = 'none';
-                });
-                
-                if(btn) {
-                    btn.classList.add('active');
-                    btn.style.background = '#a855f7';
-                    btn.style.color = '#fff';
-                    btn.style.borderColor = '#a855f7';
-                    btn.style.boxShadow = '0 0 15px rgba(168, 85, 247, 0.4)';
-                }
-            };
-
-            document.addEventListener('click', function(e) {
-                const wrapper = document.getElementById('seasonWrapper');
-                const menu = document.getElementById('season-dropdown-menu');
-                if (wrapper && menu && !wrapper.contains(e.target)) {
-                    menu.style.display = 'none';
-                }
-            });
-
-            document.addEventListener('DOMContentLoaded', function() {
-                const iframe = document.getElementById('videoIframe');
-                if (iframe) {
-                    const newIframe = iframe.cloneNode(true);
-                    iframe.parentNode.replaceChild(newIframe, iframe);
-                }
-                const firstBtn = document.querySelector('.server-btn');
-                if(firstBtn) firstBtn.click();
-            });
-
-            window.switchTab = function(tabName, btn) {
-                document.querySelectorAll('.watch-tab').forEach(t => t.classList.remove('active'));
-                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-                if(btn) btn.classList.add('active');
-                const tabEl = document.getElementById('tab-' + tabName);
-                if (tabEl) tabEl.classList.add('active');
-            }
-
-            let watchlist = JSON.parse(localStorage.getItem('animeWatchlist')) || [];
-            const wlBtn = document.getElementById('watchlist-btn');
-            const inList = watchlist.some(item => item.id === animeData.id);
-            if (wlBtn && inList) {
-                wlBtn.innerHTML = '<i class="fas fa-check"></i> In My List';
-                wlBtn.classList.add('active');
-            }
-
-            window.toggleWatchlist = function() {
-                let list = JSON.parse(localStorage.getItem('animeWatchlist')) || [];
-                const index = list.findIndex(item => item.id === animeData.id);
-                const b = document.getElementById('watchlist-btn');
-                if (!b) return;
-                if (index > -1) {
-                    list.splice(index, 1);
-                    b.innerHTML = '<i class="fas fa-plus"></i> My List';
-                    b.classList.remove('active');
-                } else {
-                    list.push({ id: animeData.id, title: animeData.title, image: animeData.image });
-                    b.innerHTML = '<i class="fas fa-check"></i> In My List';
-                    b.classList.add('active');
-                }
-                localStorage.setItem('animeWatchlist', JSON.stringify(list));
-            }
-
-            let ratings = JSON.parse(localStorage.getItem('animeRatings')) || {};
-            let currentRating = ratings[animeData.id] || 0;
-            const starElements = document.querySelectorAll('#star-rating i');
-
-            function renderStars(rating) {
-                starElements.forEach((s, i) => {
-                    if (i < rating) s.className = 'fas fa-star';
-                    else s.className = 'far fa-star';
-                });
-                const text = document.getElementById('rating-text');
-                if (text) {
-                    if (rating > 0) text.innerText = 'You rated this ' + rating + '/5';
-                    else text.innerText = 'Click on a star to rate';
-                }
-            }
-            if(starElements.length > 0) {
-                renderStars(currentRating);
-                starElements.forEach(star => {
-                    star.addEventListener('click', function() {
-                        const rating = parseInt(this.getAttribute('data-rating'));
-                        ratings[animeData.id] = rating;
-                        localStorage.setItem('animeRatings', JSON.stringify(ratings));
-                        currentRating = rating;
-                        renderStars(rating);
-                    });
-                    star.addEventListener('mouseover', function() {
-                        const rating = parseInt(this.getAttribute('data-rating'));
-                        starElements.forEach((s, i) => {
-                            if (i < rating) s.className = 'fas fa-star';
-                            else s.className = 'far fa-star';
-                        });
-                    });
-                });
-                const sr = document.getElementById('star-rating');
-                if (sr) {
-                    sr.addEventListener('mouseleave', function() {
-                        renderStars(currentRating);
-                    });
-                }
-            }
-
-            if (animeGenres) {
-                let userPrefs = JSON.parse(localStorage.getItem('userGenrePrefs')) || {};
-                let genresArray = animeGenres.split('•').map(g => g.trim());
-                genresArray.forEach(genre => {
-                    userPrefs[genre] = (userPrefs[genre] || 0) + 1;
-                });
-                localStorage.setItem('userGenrePrefs', JSON.stringify(userPrefs));
-            }
-
-            // 🛠️ CONTINUE WATCHING TRACKING FIX
-            const currentEpData = { 
-                id: animeData.id, 
-                title: animeData.title, 
-                image: animeData.image,
-                season: currentSeason,
-                ep_num: currentEp.num,
-                ep_url: window.location.pathname, 
-                timestamp: new Date().getTime() 
-            };
-            
-            let animeHistory = JSON.parse(localStorage.getItem('animeHistory')) || [];
-            animeHistory = animeHistory.filter(item => item.id !== currentEpData.id);
-            animeHistory.unshift(currentEpData);
-            animeHistory = animeHistory.slice(0, 20);
-            localStorage.setItem('animeHistory', JSON.stringify(animeHistory));
-            // 🛠️ END TRACKING FIX
-
-            // ⚠️ BROKEN VIDEO REPORT LOGIC ⚠️
-            window.reportBrokenVideo = async function() {
-                const btn = document.getElementById('reportBrokenBtn');
-                const statusMsg = document.getElementById('reportStatusMsg');
-                if (!btn || !metaData) return;
-
-                const cooldownKey = `report_cd_${metaData.dataset.id}_${metaData.dataset.season}_${metaData.dataset.epNum}`;
-                const lastReport = parseInt(localStorage.getItem(cooldownKey) || '0', 10);
-                const now = Date.now();
-                const fiveMins = 5 * 60 * 1000;
-
-                if (now - lastReport < fiveMins) {
-                    const minsLeft = Math.ceil((fiveMins - (now - lastReport)) / 60000);
-                    statusMsg.style.display = 'block';
-                    statusMsg.style.color = '#fbbf24';
-                    statusMsg.textContent = `⏳ Report already sent! Please wait ${minsLeft} min(s).`;
-                    return;
-                }
-
-                btn.disabled = true;
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending report...';
-
-                try {
-                    const res = await fetch('/api/telegram-alert', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            type: 'broken_video',
-                            title: metaData.dataset.title,
-                            season: metaData.dataset.season,
-                            episode: metaData.dataset.epNum,
-                            url: window.location.href
-                        })
-                    });
-                    const data = await res.json();
-                    if (data.ok) {
-                        localStorage.setItem(cooldownKey, String(now));
-                        btn.innerHTML = '<i class="fas fa-check"></i> Reported';
-                        btn.style.background = 'rgba(34, 197, 94, 0.15)';
-                        btn.style.color = '#4ade80';
-                        btn.style.borderColor = 'rgba(34, 197, 94, 0.4)';
-                        statusMsg.style.display = 'block';
-                        statusMsg.style.color = '#4ade80';
-                        statusMsg.textContent = '✅ Thanks! Report sent to Admin.';
-                    } else {
-                        throw new Error(data.error || 'Failed');
-                    }
-                } catch (err) {
-                    btn.disabled = false;
-                    btn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Video not working? Report';
-                    statusMsg.style.display = 'block';
-                    statusMsg.style.color = '#f87171';
-                    statusMsg.textContent = '❌ Failed to send report. Try again.';
-                }
-            };
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+            "Accept": "*/*",
+            "Referer": "https://animesalt.cx/"
         }
-    })();
-</script>
-{% endblock %}
+
+        try:
+            # 1. Page fetch karo
+            res = curl_requests.get(target_url, headers=headers, impersonate="chrome", timeout=15)
+            if res.status_code != 200:
+                return jsonify({'error': 'Failed to load source page'}), 500
+            
+            html = res.text
+            
+            # 2. HTML me se m3u8 dhoondo (regex se)
+            m3u8_match = re.search(r'(https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*)', html)
+            
+            if m3u8_match:
+                return jsonify({'m3u8_url': m3u8_match.group(1)})
+            
+            # 3. Agar direct na mile, toh script tag me dhoondo (file: "...")
+            file_match = re.search(r'file\s*:\s*["\']([^"\']+\.m3u8[^"\']*)["\']', html)
+            if file_match:
+                return jsonify({'m3u8_url': file_match.group(1)})
+
+            return jsonify({'error': 'm3u8 link not found in HTML'}), 404
+
+        except Exception as e:
+            print(f"Extraction Error: {e}")
+            return jsonify({'error': str(e)}), 500
+
+    # ==========================================
+    # EXISTING ROUTES
+    # ==========================================
+    @app.route('/api/chat/messages', methods=['GET'])
+    def get_chat_messages():
+        client = get_turso_client()
+        messages = []
+        if client:
+            try:
+                res = client.execute("SELECT username, text, timestamp, avatar_color FROM community_chat ORDER BY id ASC LIMIT 100")
+                for row in res.rows:
+                    messages.append({
+                        'username': row[0], 'text': row[1], 
+                        'timestamp': row[2], 'avatar_color': row[3]
+                    })
+            except Exception as e:
+                print(f"Chat Fetch Error: {e}")
+            finally:
+                client.close()
+        return jsonify(messages)
+
+    @app.route('/api/chat/send', methods=['POST'])
+    @limiter.limit("1 per 3 seconds")
+    def send_chat_message():
+        data = request.get_json()
+        text = data.get('text', '').strip()
+        username = data.get('username', 'Guest').strip()[:20]
+        
+        if not text or len(text) > 200:
+            return jsonify({'error': 'Message is empty or too long'}), 400
+            
+        if contains_link(text):
+            return jsonify({'error': 'Links are not allowed in chat!'}), 400
+
+        colors = ['a855f7', 'ef4444', '3b82f6', '22c55e', 'eab308', 'f97316']
+        avatar_color = random.choice(colors)
+        timestamp = datetime.now().strftime("%I:%M %p")
+
+        client = get_turso_client()
+        if client:
+            try:
+                client.execute(
+                    "INSERT INTO community_chat (username, text, timestamp, avatar_color) VALUES (?, ?, ?, ?)",
+                    [username, text, timestamp, avatar_color]
+                )
+                client.execute("""
+                    DELETE FROM community_chat 
+                    WHERE id NOT IN (
+                        SELECT id FROM community_chat ORDER BY id DESC LIMIT 100
+                    )
+                """)
+                return jsonify({'ok': True})
+            except Exception as e:
+                print(f"Chat Send Error: {e}")
+                return jsonify({'error': 'Database error'}), 500
+            finally:
+                client.close()
+        return jsonify({'error': 'Database connection failed'}), 500
+
+    @app.route('/api/comments/<anime_id>', methods=['GET', 'POST'])
+    def handle_comments(anime_id):
+        if request.method == 'GET':
+            return jsonify(get_comments_data(anime_id))
+        
+        elif request.method == 'POST':
+            req_data = request.get_json()
+            text = req_data.get('text', '').strip()
+            username = req_data.get('username', 'Guest')
+            avatar_color = req_data.get('avatar_color', 'a855f7')
+            
+            if not text:
+                return jsonify({'error': 'Comment cannot be empty'}), 400
+                
+            new_comment = {
+                'id': str(datetime.now().timestamp()),
+                'username': username,
+                'text': text,
+                'timestamp': datetime.now().strftime("%d/%m/%Y, %I:%M %p"),
+                'timestamp_raw': datetime.now().timestamp(),
+                'likes': 0,
+                'avatar_color': avatar_color
+            }
+            
+            if save_comment_data(anime_id, new_comment):
+                return jsonify(new_comment), 201
+            return jsonify({'error': 'Failed to save comment'}), 500
+
+    @app.route('/google284a1cf6abd21b7d.html')
+    def google_verification():
+        return send_from_directory(app.static_folder, 'google284a1cf6abd21b7d.html')
+
+    @app.route('/llms.txt')
+    def serve_llms_txt():
+        return send_from_directory(os.getcwd(), 'llms.txt', mimetype='text/plain')
+
+    @app.route('/api/live_search')
+    def live_search():
+        query = request.args.get('q', '').strip()
+        if not query or len(query) < 2:
+            return jsonify([])
+        
+        try:
+            results = search_anime(query)
+            formatted_results = []
+            for a in results[:8]:
+                formatted_results.append({
+                    'id': a.get('id'),
+                    'title': a.get('title'),
+                    'image': a.get('image'),
+                    'rating': a.get('rating', '8.0')
+                })
+            return jsonify(formatted_results)
+        except Exception as e:
+            print(f"Live Search Error: {e}")
+            return jsonify([])
+
+    @app.route('/api/telegram-alert', methods=['POST'])
+    @limiter.limit("10 per minute")
+    def telegram_alert():
+        bot_token = os.environ.get('TELEGRAM_BOT_TOKEN')
+        admin_chat_id = os.environ.get('ADMIN_CHAT_ID')
+
+        if not bot_token or not admin_chat_id:
+            return jsonify({'ok': False, 'error': 'Telegram config missing'}), 500
+
+        data = request.get_json(silent=True) or {}
+        alert_type = data.get('type', 'general')
+
+        def esc(val):
+            return str(val or '').replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+        if alert_type == 'broken_video':
+            title = esc(data.get('title', 'Unknown'))
+            season = esc(data.get('season', '1'))
+            episode = esc(data.get('episode', '1'))
+            page_url = esc(data.get('url', ''))
+            text = (
+                f"⚠️ <b>Broken Video Report</b>\n\n"
+                f"🎬 <b>Anime:</b> {title}\n"
+                f"📺 <b>Season:</b> {season} | <b>Episode:</b> {episode}\n"
+                f"🔗 <b>Link:</b> {page_url}"
+            )
+        elif alert_type == 'anime_request':
+            anime_name = esc(data.get('anime_name', '')).strip()
+            if not anime_name or len(anime_name) < 2:
+                return jsonify({'ok': False, 'error': 'Invalid anime name'}), 400
+            text = (
+                f"📩 <b>New Anime Request</b>\n\n"
+                f"✨ <b>Requested Anime:</b> {anime_name}"
+            )
+        else:
+            return jsonify({'ok': False, 'error': 'Invalid request type'}), 400
+
+        threading.Thread(target=send_telegram_bg, args=(bot_token, admin_chat_id, text)).start()
+        return jsonify({'ok': True})
+
+    _cached_filtered_data = None
+    _cached_inject_data = None
+
+    def get_filtered_anime():
+        nonlocal _cached_filtered_data
+        if _cached_filtered_data is not None:
+            return _cached_filtered_data
+
+        all_anime = get_all_anime()
+        for anime in all_anime:
+            if 'rating' not in anime or anime['rating'] == '8.0' or not anime['rating']:
+                anime['rating'] = generate_smart_rating(anime.get('title', ''))
+
+        cartoon_keywords = ['ben 10', 'tom and jerry', 'tom & jerry', 'scooby', 'looney tunes', 'popeye', 'pink panther', 'mr bean', 'oggy', 'zig & sharko', 'grizzy', 'ed edd', 'ed, edd n eddy', 'johnny test', 'powerpuff', 'dexter', 'courage', 'cow and chicken', 'adventure time', 'regular show', 'gumball', 'rick and morty', 'simpsons', 'family guy', 'spongebob', 'avatar', 'teen titans', 'justice league', 'x-men', 'ninja turtles', 'transformers', 'my little pony', 'care bears', 'johnny bravo', 'fosters home', 'chowder', 'steven universe', 'gravity falls', 'phineas and ferb', 'kim possible', 'danny phantom', 'fairly oddparents', 'jimmy neutron', 'rugrats', 'hey arnold', 'catdog', 'rockos modern life', 'ren and stimpy', 'animaniacs', 'tale spin', 'duck tales', 'darkwing duck', 'chip n dale', 'aladdin', 'hercules', 'tarzan', 'lilo and stitch', 'doraemon', 'shinchan', 'shin chan', 'kiteretsu', 'perman', 'ninja hattori', 'chhota bheem', 'motu patlu', 'pokemon', 'pokémon', 'beyblade', 'bakugan', 'digimon', 'yugioh', 'cardcaptor', 'roll no 21', 'keymon', 'vir the robot boy', 'rudra', 'gaju bhai', 'barbie', 'chikame', 'kochikame', 'sgt. frog', 'sgt frog', 'kiteretsu', 'ninja hattori', 'perman', 'tensai bakabon', 'chibi maruko', 'spiderman', 'spider-man', 'batman', 'superman', 'marvel', 'avengers', 'iron man', 'hulk', 'captain america', 'thor', 'doctor strange', 'flash', 'green lantern', 'aquaman', 'wonder woman', 'toy story', 'finding nemo', 'frozen', 'shrek', 'madagascar', 'kung fu panda', 'how to train your dragon', 'princess and the frog', '1001 nights', 'hotel transylvania', 'despicable me', 'minions', 'ice age', 'cars', 'moana', 'coco', 'up', 'wall-e', 'ratatouille', 'the incredibles', 'zootopia', 'big hero 6', 'encanto', 'brave', 'tangled', 'wreck-it ralph', 'mulan', 'pocahontas', 'beauty and the beast', 'the lion king', 'the little mermaid', 'peter pan', 'pinocchio', 'bambi', 'dumbo']
+        anime_blacklist = ['cuckoos', 'kamen rider', 'tokusatsu', 'anime', 'senpai']
+
+        cartoon_regex = re.compile(r'\b(' + '|'.join(map(re.escape, cartoon_keywords)) + r')\b', re.IGNORECASE)
+        blacklist_regex = re.compile(r'\b(' + '|'.join(map(re.escape, anime_blacklist)) + r')\b', re.IGNORECASE)
+
+        cartoons_list = []
+        movies_list = []
+        series_list = []
+
+        for a in all_anime:
+            title = a['title']
+            
+            is_cartoon = bool(cartoon_regex.search(title))
+            if is_cartoon and blacklist_regex.search(title):
+                is_cartoon = False
+
+            is_movie = False
+            if a.get('episodes') and len(a['episodes']) > 0:
+                first_ep_title = a['episodes'][0].get('title', '').lower()
+                if 'full movie' in first_ep_title or 'movie' in first_ep_title:
+                    is_movie = True
+
+            if is_movie:
+                movies_list.append(a)
+            elif is_cartoon:
+                cartoons_list.append(a)
+            else:
+                series_list.append(a)
+        
+        trending_full = sorted(series_list, key=lambda x: float(x.get('rating', 0) or 0), reverse=True)
+        popular_full = sorted(series_list, key=lambda x: len(x.get('episodes', [])), reverse=True)
+        
+        _cached_filtered_data = (all_anime, trending_full, popular_full, movies_list, series_list, cartoons_list)
+        return _cached_filtered_data
+
+    @app.context_processor
+    def inject_search_data():
+        nonlocal _cached_inject_data
+        if _cached_inject_data is not None:
+            return _cached_inject_data
+            
+        try:
+            all_anime = get_all_anime()
+            for anime in all_anime:
+                if 'rating' not in anime or anime['rating'] == '8.0' or not anime['rating']:
+                    anime['rating'] = generate_smart_rating(anime.get('title', ''))
+
+            popular = sorted(all_anime, key=lambda x: len(x.get('episodes', [])), reverse=True)[:10]
+            top_rated = sorted(all_anime, key=lambda x: float(x.get('rating', 0) or 0), reverse=True)[:10]
+            trending_searches = [a['title'] for a in popular[:6]] 
+            
+            _cached_inject_data = dict(popular_anime_overlay=popular, top_rated_anime_overlay=top_rated, trending_searches=trending_searches)
+            return _cached_inject_data
+        except:
+            return dict(popular_anime_overlay=[], top_rated_anime_overlay=[], trending_searches=[])
+
+    @app.route('/api/recommend')
+    @limiter.limit("60 per minute")
+    def api_recommend():
+        genres_param = request.args.get('genres', 'Action')
+        user_genres = [g.strip().lower() for g in genres_param.split(',') if g.strip()]
+        all_anime = get_all_anime()
+        
+        recommended = []
+        genre_keywords = {
+            'action': ['slayer', 'jujutsu', 'naruto', 'piece', 'leveling', 'titan', 'fight', 'battle', 'action', 'hero', 'hunter'],
+            'romance': ['love', 'romance', 'couple', 'girlfriend', 'kaguya', 'wedding', 'darling', 'horimiya'],
+            'fantasy': ['reincarnated', 'isekai', 'magic', 'dungeon', 'king', 'sword', 'fantasy', 'witch', 'demon'],
+            'comedy': ['comedy', 'life', 'school', 'family', 'spy', 'funny', 'slice', 'club']
+        }
+        for anime in all_anime:
+            title_lower = anime['title'].lower()
+            for g in user_genres:
+                if g in genre_keywords:
+                    if any(k in title_lower for k in genre_keywords[g]):
+                        recommended.append(anime)
+                        break
+        if not recommended:
+            recommended = random.sample(all_anime, min(12, len(all_anime)))
+        else:
+            random.shuffle(recommended)
+        return jsonify(recommended[:12])
+
+    @app.route('/home')
+    def home_redirect():
+        return redirect('/', code=301)
+
+    @app.route('/')
+    def home():
+        all_anime, trending_full, popular_full, movies_full, series_full, cartoons_full = get_filtered_anime()
+        trending = random.sample(trending_full[:50], min(len(trending_full[:50]), 12)) if trending_full else []
+        popular = random.sample(popular_full[:50], min(len(popular_full[:50]), 12)) if popular_full else []
+        movies = movies_full[:12]
+        cartoons = cartoons_full[:12]
+        hero_anime_list = get_hero_anime_list(5)
+        random_series = random.sample(series_full, min(len(series_full), 10)) if series_full else []
+        random_movies = random.sample(movies_full, min(len(movies_full), 10)) if movies_full else []
+
+        return render_template('index.html', trending=trending, popular=popular, movies=movies, cartoons=cartoons, 
+                               hero_anime_list=hero_anime_list, random_series=random_series, random_movies=random_movies, page_title='Home')
+
+    @app.route('/trending')
+    def trending_page():
+        _, trending_full, _, _, _, _ = get_filtered_anime()
+        return render_template('index.html', anime_list=trending_full, page_title="Trending Anime")
+
+    @app.route('/movies')
+    def movies_page():
+        _, _, _, movies_full, _, _ = get_filtered_anime()
+        return render_template('index.html', anime_list=movies_full, page_title="Anime Movies")
+
+    @app.route('/cartoons')
+    def cartoons_page():
+        _, _, _, _, _, cartoons_full = get_filtered_anime()
+        return render_template('index.html', anime_list=cartoons_full, page_title="Cartoons")
+
+    @app.route('/categories')
+    def categories_page():
+        all_anime, _, _, _, _, _ = get_filtered_anime()
+        return render_template('index.html', anime_list=all_anime, page_title="All Categories")
+
+    @app.route('/top-rated')
+    def top_rated_page():
+        all_anime, _, _, _, _, _ = get_filtered_anime()
+        return render_template('index.html', anime_list=all_anime, page_title="Top Rated")
+
+    @app.route('/popular')
+    def popular_page():
+        _, _, popular_full, _, _, _ = get_filtered_anime()
+        return render_template('index.html', anime_list=popular_full, page_title="Popular Anime")
+
+    @app.route('/az')
+    def az_redirect():
+        return redirect('/categories')
+
+    @app.route('/az/<letter>')
+    def az_page(letter):
+        letter = letter.upper()
+        page = request.args.get('page', 1, type=int)
+        per_page = 30 
+        
+        all_anime, _, _, _, _, _ = get_filtered_anime()
+        
+        if letter == '#':
+            filtered = [a for a in all_anime if not a['title'][0].isalpha()]
+        else:
+            filtered = [a for a in all_anime if a['title'].upper().startswith(letter)]
+            
+        filtered.sort(key=lambda x: x['title'].lower())
+        total_items = len(filtered)
+        total_pages = math.ceil(total_items / per_page) if total_items > 0 else 1
+        start = (page - 1) * per_page
+        end = start + per_page
+        paginated_anime = filtered[start:end]
+        
+        return render_template('index.html', 
+                               anime_list=paginated_anime, 
+                               page_title=f"Anime starting with '{letter}'",
+                               current_page=page,
+                               total_pages=total_pages,
+                               current_letter=letter)
+
+    @app.route('/search')
+    def search():
+        query = request.args.get('q', '')
+        anime_list = search_anime(query) if query else get_all_anime()
+        return render_template('search.html', anime_list=anime_list, search_query=query, page_title=f"Search Results")
+
+    @app.route('/random')
+    def random_anime():
+        anime = get_single_random_anime()
+        if anime: return redirect(f"/watch/{anime['id']}")
+        return redirect('/')
+
+    @app.route('/history')
+    def history():
+        return render_template('history.html', page_title='History')
+
+    @app.route('/watchlist')
+    def watchlist():
+        return render_template('watchlist.html', page_title='Watchlist')
+
+    @app.route('/about')
+    def about_page():
+        return render_template('about.html', page_title='About Us')
+
+    @app.route('/contact')
+    def contact_page():
+        return render_template('contact.html', page_title='Contact Us')
+
+    @app.route('/privacy')
+    def privacy_page():
+        return render_template('privacy.html', page_title='Privacy Policy')
+
+    @app.route('/dmca')
+    def dmca_page():
+        return render_template('dmca.html', page_title='DMCA / Disclaimer')
+
+    @app.route('/watch/<path:anime_id>')
+    @app.route('/watch/<path:anime_id>/<int:season_number>')
+    @app.route('/watch/<path:anime_id>/<int:season_number>/<path:ep_number>')
+    def watch(anime_id, season_number=1, ep_number=None):
+        decoded_anime_id = urllib.parse.unquote(anime_id)
+        
+        anime = get_anime_by_id(decoded_anime_id)
+        if not anime and decoded_anime_id != anime_id:
+            anime = get_anime_by_id(anime_id)
+            
+        if not anime: abort(404)
+        
+        if 'rating' not in anime or anime['rating'] == '8.0' or not anime['rating']:
+            anime['rating'] = generate_smart_rating(anime.get('title', ''))
+
+        is_canonical_watch_page = (request.path.rstrip('/') == f'/watch/{anime_id}')
+
+        seasons = anime.get('seasons', [])
+        if not seasons:
+            episodes = anime.get('episodes', [])
+            if episodes:
+                seasons = [{"season_number": 1, "episodes": episodes}]
+        
+        season_number_str = str(season_number)
+        current_season = next((s for s in seasons if str(s.get('season_number')) == season_number_str), None)
+        
+        if not current_season and seasons:
+            current_season = seasons[0]
+            season_number = current_season.get('season_number', 1)
+            
+        episodes = current_season.get('episodes', []) if current_season else []
+        
+        current_ep, current_index = None, 0
+        if episodes and ep_number is not None:
+            ep_number_str = str(ep_number)
+            for i, ep in enumerate(episodes):
+                ep_num_db = str(ep.get('ep_num', ''))
+                ep_title = ep.get('title', '').lower()
+                if ep_num_db == ep_number_str or f"episode {ep_number_str}" in ep_title or ep_title == ep_number_str:
+                    current_ep = ep
+                    current_index = i
+                    break
+                    
+            if not current_ep:
+                current_ep = episodes[0]
+                current_index = 0
+                ep_number = current_ep.get('ep_num', 1)
+                
+        prev_ep_num, next_ep_num = None, None
+        if episodes and current_ep is not None:
+            if current_index > 0: prev_ep_num = episodes[current_index - 1].get('ep_num', current_index)
+            if current_index < len(episodes) - 1: next_ep_num = episodes[current_index + 1].get('ep_num', current_index + 2)
+                
+        title_lower = anime['title'].lower()
+        if any(k in title_lower for k in ['slayer', 'jujutsu', 'naruto', 'piece', 'leveling', 'titan']): genres_text = "Action • Adventure • Fantasy"
+        elif any(k in title_lower for k in ['love', 'romance', 'couple', 'girlfriend', 'kaguya']): genres_text = "Romance • Comedy • Drama"
+        elif any(k in title_lower for k in ['reincarnated', 'isekai', 'magic', 'dungeon', 'king']): genres_text = "Fantasy • Isekai • Adventure"
+        elif any(k in title_lower for k in ['comedy', 'life', 'school', 'family', 'spy']): genres_text = "Comedy • Slice of Life • Drama"
+        else: genres_text = "Action • Adventure • Drama"
+            
+        real_desc = anime.get('description', '')
+        if real_desc and len(real_desc) > 20 and real_desc != "No description available.":
+            description = real_desc
+        else:
+            description = f"Watch {anime['title']} online in Hindi Dub and English Sub. Stream all episodes of {anime['title']} for free in HD quality on AnimeNest."
+
+        related_anime = get_random_anime(anime_id, count=4)
+        
+        return render_template('watch.html', anime=anime, seasons=seasons, current_season=current_season,
+                               episodes=episodes, current_ep=current_ep, prev_ep=prev_ep_num, next_ep=next_ep_num,
+                               related_anime=related_anime, genres_text=genres_text, description=description,
+                               ep_number=ep_number, is_canonical_watch_page=is_canonical_watch_page)
+
+    @app.errorhandler(404)
+    def page_not_found(e): return render_template('404.html'), 404
+
+    return app
