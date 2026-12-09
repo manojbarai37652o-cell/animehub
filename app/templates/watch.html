@@ -50,70 +50,26 @@
         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
         display: none;
     }
-    /* 🎬 YouTube-style Theater Mode & Controls */
-    .video-section-wrapper.yt-theater-mode {
-        max-width: 100% !important;
-        width: 100% !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-        border-radius: 0 !important;
+    .yt-dtap-badge {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 45;
+        background: rgba(15, 23, 42, 0.82);
+        color: #fff;
+        border: 1px solid rgba(168, 85, 247, 0.55);
+        padding: 10px 16px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.18s ease;
     }
-    .yt-player-toolbar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding: 8px 12px;
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 10px;
-        margin-top: 8px;
-        font-size: 12px;
-        color: #cbd5e1;
-    }
-    .yt-toolbar-btn {
-        background: rgba(255, 255, 255, 0.06);
-        color: #e2e8f0;
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        padding: 6px 12px;
-        border-radius: 8px;
-        font-size: 12px;
-        font-weight: 600;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        transition: all 0.2s ease;
-    }
-    .yt-toolbar-btn.active {
-        background: rgba(168, 85, 247, 0.22);
-        border-color: #a855f7;
-        color: #f3e8ff;
-    }
-    .yt-toggle-label {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        cursor: pointer;
-        user-select: none;
-        font-weight: 600;
-    }
-    .yt-comment-controls {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin-left: auto;
-    }
-    .yt-sort-select {
-        background: #141824;
-        color: #e2e8f0;
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        border-radius: 8px;
-        padding: 5px 10px;
-        font-size: 12px;
-        cursor: pointer;
-    }
+    .yt-dtap-badge.left { left: 12%; }
+    .yt-dtap-badge.center { left: 50%; transform: translate(-50%, -50%); }
+    .yt-dtap-badge.right { right: 12%; }
+    .yt-dtap-badge.show { opacity: 1; }
 </style>
 
 <div class="watch-page">
@@ -164,26 +120,10 @@
             <span class="video-info-title">{{ anime.title }}</span>
             <span class="video-info-meta">Season {{ current_season.season_number if current_season else 1 }} • Episode {{ ep_number }}</span>
         </div>
-
-        <!-- 🎬 YOUTUBE-STYLE ACTION BAR -->
-        <div class="yt-player-toolbar">
-            <button type="button" class="yt-toolbar-btn" id="theaterToggleBtn" onclick="window.toggleTheaterMode()">
-                <i class="fas fa-tv"></i> Theater Mode
-            </button>
-
-            <label class="yt-toggle-label" for="autoplayNextToggle">
-                <input type="checkbox" id="autoplayNextToggle" checked>
-                <span>Autoplay Next</span>
-            </label>
-
-            <span style="color: #94a3b8; font-size: 11px;">
-                Shortcuts: <b>K/Space</b> Play/Pause • <b>F</b> Fullscreen • <b>Shift+N</b> Next Ep
-            </span>
-        </div>
     </div>
 
     <!-- ⚠️ यूजर के लिए चेतावनी + Broken Video Report -->
-    <div style="text-align: center; font-size: 12px; color: #888; margin-top: 8px; margin-bottom: 15px;">
+    <div style="text-align: center; font-size: 12px; color: #888; margin-top: 5px; margin-bottom: 15px;">
         <p id="playerTipMsg" style="margin-bottom: 8px;">⚠️ Note: If the video redirects you to another site, please press the <b>"Back"</b> button (or try <b>Server 3 Ad-Free</b>).</p>
         <button id="reportBrokenBtn" type="button" onclick="window.triggerAdAndReport()" style="background: rgba(239, 68, 68, 0.12); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;">
             <i class="fas fa-exclamation-triangle"></i> Video not working? Report
@@ -342,14 +282,8 @@
 
         <!-- 🟢 LIVE DYNAMIC COMMENTS SECTION 🟢 -->
         <div class="comments-wrapper">
-            <div class="comments-header" style="display:flex;align-items:center;gap:10px;">
+            <div class="comments-header">
                 <h3><i class="fas fa-comment-dots"></i> Comments</h3>
-                <div class="yt-comment-controls">
-                    <select id="commentSortSelect" class="yt-sort-select" aria-label="Sort comments">
-                        <option value="newest">Newest first</option>
-                        <option value="top">Top liked</option>
-                    </select>
-                </div>
             </div>
             
             <div class="add-comment-box">
@@ -430,7 +364,6 @@
     (function() {
         const CF_WORKER_URL = "https://animenest-stream.manojbarai37652o.workers.dev";
         let activeArtPlayer = null;
-        let cachedComments = [];
 
         const AUDIO_LANG_ICON = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;">
             <path d="M5 8l6 6"/>
@@ -467,63 +400,6 @@
             const animeId = metaData.dataset.id;
             const currentSeason = metaData.dataset.season;
             const animeGenres = metaData.dataset.genres;
-
-            // 🎬 YouTube Theater Mode & Autoplay Next setup
-            const theaterBtn = document.getElementById('theaterToggleBtn');
-            const videoSection = document.getElementById('videoSectionWrapper');
-            const autoplayToggle = document.getElementById('autoplayNextToggle');
-
-            function applyTheaterMode(enabled) {
-                if (!videoSection) return;
-                videoSection.classList.toggle('yt-theater-mode', enabled);
-                if (theaterBtn) theaterBtn.classList.toggle('active', enabled);
-                localStorage.setItem('animeNestTheaterMode', enabled ? '1' : '0');
-            }
-
-            window.toggleTheaterMode = function() {
-                const isOn = videoSection ? videoSection.classList.contains('yt-theater-mode') : false;
-                applyTheaterMode(!isOn);
-            };
-
-            if (localStorage.getItem('animeNestTheaterMode') === '1') {
-                applyTheaterMode(true);
-            }
-
-            if (autoplayToggle) {
-                const savedAutoplay = localStorage.getItem('animeNestAutoplayNext');
-                if (savedAutoplay !== null) {
-                    autoplayToggle.checked = savedAutoplay === '1';
-                }
-                autoplayToggle.addEventListener('change', () => {
-                    localStorage.setItem('animeNestAutoplayNext', autoplayToggle.checked ? '1' : '0');
-                });
-            }
-
-            // ⌨️ YouTube-like Keyboard Shortcuts
-            document.addEventListener('keydown', (e) => {
-                const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
-                if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target.isContentEditable) {
-                    return;
-                }
-
-                const key = e.key.toLowerCase();
-                if (key === ' ' || key === 'k') {
-                    if (activeArtPlayer) {
-                        e.preventDefault();
-                        activeArtPlayer.toggle();
-                    }
-                } else if (key === 'f') {
-                    e.preventDefault();
-                    if (activeArtPlayer) {
-                        activeArtPlayer.fullscreen = !activeArtPlayer.fullscreen;
-                    } else if (videoSection && videoSection.requestFullscreen) {
-                        videoSection.requestFullscreen().catch(() => {});
-                    }
-                } else if (e.shiftKey && key === 'n' && nextEpNum) {
-                    e.preventDefault();
-                    window.location.href = `/watch/${animeId}/${currentSeason}/${nextEpNum}`;
-                }
-            });
 
             function highlightServerBtn(btn) {
                 const btns = document.querySelectorAll('.server-btn');
@@ -581,6 +457,56 @@
                         }
                         return AUDIO_LANG_ICON;
                     },
+                });
+            }
+
+            // 👆 प्लेयर के अंदर डबल टैप (Left -10s, Center Play/Pause, Right +10s)
+            function attachInsideDoubleTap(art, container) {
+                let lastTapTime = 0;
+                let lastTapX = 0;
+                let badgeTimer = null;
+
+                const badge = document.createElement('div');
+                badge.className = 'yt-dtap-badge';
+                container.appendChild(badge);
+
+                function showBadge(text, zone) {
+                    badge.textContent = text;
+                    badge.classList.remove('left', 'center', 'right');
+                    badge.classList.add(zone, 'show');
+                    clearTimeout(badgeTimer);
+                    badgeTimer = setTimeout(() => {
+                        badge.classList.remove('show');
+                    }, 550);
+                }
+
+                container.addEventListener('pointerup', (e) => {
+                    if (e.target.closest('.art-controls, .art-setting, .art-layer, .skip-intro-floating, button')) {
+                        return;
+                    }
+                    const rect = container.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const now = Date.now();
+                    const isDoubleTap = (now - lastTapTime < 300) && (Math.abs(x - lastTapX) < 90);
+
+                    if (isDoubleTap) {
+                        const ratio = x / rect.width;
+                        if (ratio < 0.35) {
+                            art.seek = Math.max(0, art.currentTime - 10);
+                            showBadge('⏪ -10s', 'left');
+                        } else if (ratio > 0.65) {
+                            const maxDur = art.duration > 0 ? art.duration : art.currentTime + 10;
+                            art.seek = Math.min(maxDur, art.currentTime + 10);
+                            showBadge('⏩ +10s', 'right');
+                        } else {
+                            art.toggle();
+                            showBadge(art.playing ? '⏸ Pause' : '▶ Play', 'center');
+                        }
+                        lastTapTime = 0;
+                    } else {
+                        lastTapTime = now;
+                        lastTapX = x;
+                    }
                 });
             }
 
@@ -853,6 +779,8 @@
                         },
                     });
 
+                    attachInsideDoubleTap(activeArtPlayer, artBox);
+
                     if (workerAudioTracks.length > 1) {
                         const langSelector = workerAudioTracks.map((track, idx) => ({
                             default: idx === defaultWorkerIdx,
@@ -906,8 +834,7 @@
 
                     activeArtPlayer.on('video:ended', () => {
                         localStorage.removeItem(resumeKey);
-                        const shouldAutoplay = autoplayToggle ? autoplayToggle.checked : true;
-                        if (nextEpNum && shouldAutoplay) {
+                        if (nextEpNum) {
                             activeArtPlayer.notice.show = '⏭️ Next Episode 3 सेकंड में चल रहा है...';
                             setTimeout(() => {
                                 window.location.href = `/watch/${animeId}/${currentSeason}/${nextEpNum}`;
@@ -920,51 +847,11 @@
                 }
             };
 
-            // 🟢 LIVE COMMENTS LOGIC + YT SORT/REPLY 🟢
+            // 🟢 LIVE COMMENTS LOGIC 🟢
             const localGuestName = localStorage.getItem('animeNestUser') || "Guest" + Math.floor(Math.random() * 10000);
             const avatarEl = document.getElementById('currentUserAvatar');
             if (avatarEl) {
                 avatarEl.src = `https://ui-avatars.com/api/?name=${localGuestName}&background=a855f7&color=fff`;
-            }
-
-            window.replyToCommentUser = function(username) {
-                const input = document.getElementById('commentInput');
-                if (!input) return;
-                input.value = `@${username} `;
-                input.focus();
-                input.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            };
-
-            function renderCommentsList() {
-                const list = document.getElementById('commentsList');
-                const sortEl = document.getElementById('commentSortSelect');
-                if (!list) return;
-
-                if (!cachedComments || cachedComments.length === 0) {
-                    list.innerHTML = '<p style="color: #888; font-size: 13px; text-align: center; padding: 10px;">No comments yet. Be the first to comment!</p>';
-                    return;
-                }
-
-                const sorted = [...cachedComments];
-                if (sortEl && sortEl.value === 'top') {
-                    sorted.sort((a, b) => (Number(b.likes) || 0) - (Number(a.likes) || 0));
-                }
-
-                list.innerHTML = sorted.map(c => `
-                    <div class="comment-item">
-                        <img src="https://ui-avatars.com/api/?name=${c.username}&background=${c.avatar_color || '0D8ABC'}&color=fff" alt="${c.username}" class="comment-avatar">
-                        <div class="comment-content">
-                            <div class="comment-user">${c.username} <i class="fas fa-check-circle verified-tick"></i></div>
-                            <div class="comment-time">${c.timestamp}</div>
-                            <p class="comment-text">${c.text}</p>
-                            <div class="comment-actions">
-                                <span><i class="far fa-thumbs-up"></i> ${c.likes}</span>
-                                <span><i class="far fa-thumbs-down"></i></span>
-                                <span style="cursor:pointer;" onclick="window.replyToCommentUser('${c.username}')"><i class="far fa-comment"></i> Reply</span>
-                            </div>
-                        </div>
-                    </div>
-                `).join('');
             }
 
             async function loadComments() {
@@ -973,8 +860,25 @@
                 try {
                     const res = await fetch(`/api/comments/${animeId}`);
                     const comments = await res.json();
-                    cachedComments = Array.isArray(comments) ? comments : [];
-                    renderCommentsList();
+                    if (comments.length === 0) {
+                        list.innerHTML = '<p style="color: #888; font-size: 13px; text-align: center; padding: 10px;">No comments yet. Be the first to comment!</p>';
+                        return;
+                    }
+                    list.innerHTML = comments.map(c => `
+                        <div class="comment-item">
+                            <img src="https://ui-avatars.com/api/?name=${c.username}&background=${c.avatar_color || '0D8ABC'}&color=fff" alt="${c.username}" class="comment-avatar">
+                            <div class="comment-content">
+                                <div class="comment-user">${c.username} <i class="fas fa-check-circle verified-tick"></i></div>
+                                <div class="comment-time">${c.timestamp}</div>
+                                <p class="comment-text">${c.text}</p>
+                                <div class="comment-actions">
+                                    <span><i class="far fa-thumbs-up"></i> ${c.likes}</span>
+                                    <span><i class="far fa-thumbs-down"></i></span>
+                                    <span><i class="far fa-comment"></i> Reply</span>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
                 } catch(e) {
                     list.innerHTML = '<p style="color: red; font-size: 13px; text-align: center; padding: 10px;">Failed to load comments.</p>';
                 }
@@ -1006,15 +910,11 @@
                 loadComments();
                 const submitBtn = document.getElementById('commentSubmitBtn');
                 const inputEl = document.getElementById('commentInput');
-                const sortEl = document.getElementById('commentSortSelect');
                 if (submitBtn) submitBtn.addEventListener('click', submitComment);
                 if (inputEl) {
                     inputEl.addEventListener('keypress', (e) => {
                         if(e.key === 'Enter') submitComment();
                     });
-                }
-                if (sortEl) {
-                    sortEl.addEventListener('change', renderCommentsList);
                 }
             });
 
