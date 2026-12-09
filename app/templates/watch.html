@@ -61,6 +61,7 @@
          data-image="{{ anime.image }}"
          data-genres="{{ genres_text }}" 
          data-ep-title="{{ current_ep.title if current_ep and current_ep.title else 'Episode 1' }}"
+         data-ep-url="{{ current_ep.url if current_ep and current_ep.url else '' }}"
          data-season="{{ current_season.season_number if current_season else 1 }}"
          data-ep-num="{{ ep_number if ep_number is not none else 1 }}"
          data-next-ep="{{ next_ep_num if next_ep_num is not none else '' }}">
@@ -344,7 +345,6 @@
         const CF_WORKER_URL = "https://animenest-stream.manojbarai37652o.workers.dev";
         let activeArtPlayer = null;
 
-        // Settings ke bagal wala custom '文A' Language SVG icon
         const AUDIO_LANG_ICON = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;">
             <path d="M5 8l6 6"/>
             <path d="M4 14l6-6 2-3"/>
@@ -371,6 +371,7 @@
             
             const epNumFromUrl = metaData.dataset.epNum || '1';
             const nextEpNum = metaData.dataset.nextEp || '';
+            const epPageUrl = (metaData.dataset.epUrl || '').trim();
             const currentEp = {
                 title: metaData.dataset.epTitle,
                 num: epNumFromUrl
@@ -415,7 +416,6 @@
                 `;
             }
 
-            // Custom '文A' button add/update helper (Settings icon ke theek bagal mein)
             function setAudioLanguageButton(art, selectorList, onSelectHandler) {
                 if (!art || !selectorList || selectorList.length === 0) return;
                 try {
@@ -427,7 +427,7 @@
                 art.controls.add({
                     name: 'audio-lang',
                     position: 'right',
-                    index: 35, // Settings (40) ke theek left mein
+                    index: 35,
                     html: AUDIO_LANG_ICON,
                     tooltip: 'Audio Language',
                     selector: selectorList,
@@ -435,7 +435,6 @@
                         if (typeof onSelectHandler === 'function') {
                             onSelectHandler(item);
                         }
-                        // Return SVG taaki icon text mein badal na jaye
                         return AUDIO_LANG_ICON;
                     },
                 });
@@ -486,11 +485,14 @@
                     </div>
                 `;
 
-                const epUrls = [];
+                const epSources = [];
                 document.querySelectorAll('.server-btn[data-server-url]').forEach(el => {
                     const u = el.getAttribute('data-server-url');
-                    if (u) epUrls.push(u);
+                    if (u && !epSources.includes(u)) epSources.push(u);
                 });
+                if (epPageUrl && !epSources.includes(epPageUrl)) {
+                    epSources.push(epPageUrl);
+                }
 
                 try {
                     if (typeof Artplayer === 'undefined' || typeof Hls === 'undefined') {
@@ -504,7 +506,7 @@
                         const wRes = await fetch(`${workerBase}/extract`, {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ urls: epUrls })
+                            body: JSON.stringify({ urls: epSources })
                         });
                         const wJson = await wRes.json();
                         if (wJson && wJson.ok) data = wJson;
@@ -514,7 +516,7 @@
                         const res = await fetch('/api/stream', {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ urls: epUrls })
+                            body: JSON.stringify({ urls: epSources })
                         });
                         const rawText = await res.text();
                         try {
@@ -528,14 +530,13 @@
                         throw new Error((data && data.error) || 'Server 3 stream उपलब्ध नहीं है');
                     }
 
-                    const refUrl = data.embed_url || epUrls[0] || 'https://ravok.buzz/';
+                    const refUrl = data.embed_url || epSources[0] || 'https://ravok.buzz/';
                     const buildManifestUrl = (rawM3u8) =>
                         `${workerBase}/manifest?url=${encodeURIComponent(rawM3u8)}&cookie=${encodeURIComponent(data.cookie_str || '')}&ref=${encodeURIComponent(refUrl)}`;
 
                     const workerAudioTracks = Array.isArray(data.audio_tracks) ? data.audio_tracks : [];
                     const prefLang = (localStorage.getItem('animeNestPrefAudio') || '').toLowerCase();
 
-                    // Initial URL: agar worker se multiple tracks aaye hain to saved language match karo
                     let initialStreamUrl = buildManifestUrl(data.m3u8_url);
                     let defaultWorkerIdx = 0;
 
@@ -569,9 +570,7 @@
                     const resumeKey = `animeNest_resume_${animeId}_${currentSeason}_${epNumFromUrl}`;
                     const savedTime = parseFloat(localStorage.getItem(resumeKey) || '0');
 
-                    // Native HLS multi-audio tracks sync helper
                     function syncHlsAudioTracks(hls, art) {
-                        // Agar Worker ne already alag-alag language streams de rakhe hain to unhi ko priority do
                         if (workerAudioTracks.length > 1) return;
 
                         const tracks = hls.audioTracks || [];
@@ -599,7 +598,6 @@
                                 art.notice.show = `Audio: ${item.html}`;
                             });
                         } else if (!art.controls['audio-lang']) {
-                            // Single audio episode mein bhi button dikhe taaki UI consistent rahe
                             const singleLabel = (tracks[0] && (tracks[0].name || tracks[0].lang)) || 'Default Audio';
                             setAudioLanguageButton(
                                 art,
@@ -665,14 +663,12 @@
                                     });
 
                                     hls.on(Hls.Events.MANIFEST_PARSED, function () {
-                                        // Language switch ke baad purane timestamp par wapas jao
                                         if (pendingSeekTime > 0) {
                                             video.currentTime = pendingSeekTime;
                                             pendingSeekTime = 0;
                                             if (pendingAutoPlay) video.play().catch(() => {});
                                         }
 
-                                        // Quality selector safely update karo
                                         if (hls.levels && hls.levels.length > 1) {
                                             const qualities = hls.levels.map((lvl, idx) => ({
                                                 html: lvl.height ? `${lvl.height}p` : `Level ${idx + 1}`,
@@ -699,7 +695,6 @@
                                         syncHlsAudioTracks(hls, art);
                                     });
                                 } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-                                    // Safari / iOS fallback
                                     video.src = url;
                                     video.addEventListener('loadedmetadata', function onMeta() {
                                         if (pendingSeekTime > 0) {
@@ -714,7 +709,6 @@
                         },
                     });
 
-                    // Mode 2: Agar Worker se alag-alag language ke .m3u8 URLs aaye hain
                     if (workerAudioTracks.length > 1) {
                         const langSelector = workerAudioTracks.map((track, idx) => ({
                             default: idx === defaultWorkerIdx,
