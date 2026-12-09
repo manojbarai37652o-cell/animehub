@@ -535,7 +535,7 @@
                 highlightServerBtn(btn);
             };
 
-            // 🚀 SERVER 3 (Ad-Free Custom Artplayer + Multi-Audio + OP/ED Skip Inside Player)
+            // 🚀 SERVER 3 (Direct Upstream Priority + Custom Artplayer + Multi-Audio + OP/ED Skip)
             window.activateServer3 = async function(btn) {
                 const iframe = document.getElementById('videoIframe');
                 const artBox = document.getElementById('artplayerContainer');
@@ -560,14 +560,21 @@
                     </div>
                 `;
 
-                const epSources = [];
+                const rawSources = [];
                 document.querySelectorAll('.server-btn[data-server-url]').forEach(el => {
                     const u = el.getAttribute('data-server-url');
-                    if (u && !epSources.includes(u)) epSources.push(u);
+                    if (u && !rawSources.includes(u)) rawSources.push(u);
                 });
-                if (epPageUrl && !epSources.includes(epPageUrl)) {
-                    epSources.push(epPageUrl);
+                if (epPageUrl && !rawSources.includes(epPageUrl)) {
+                    rawSources.push(epPageUrl);
                 }
+
+                // Direct upstream hosts first so we bypass gateway pages whenever a direct host URL exists
+                const isDirectHost = (u) => /rubystm|nuvorel|streamruby|rubyvid|ravok\.buzz/i.test(u);
+                const epSources = [
+                    ...rawSources.filter(isDirectHost),
+                    ...rawSources.filter(u => !isDirectHost(u))
+                ];
 
                 try {
                     if (typeof Artplayer === 'undefined' || typeof Hls === 'undefined') {
@@ -584,7 +591,7 @@
                             body: JSON.stringify({ urls: epSources })
                         });
                         const wJson = await wRes.json();
-                        if (wJson && wJson.ok) data = wJson;
+                        if (wJson && wJson.ok && wJson.m3u8_url) data = wJson;
                     } catch (_) {}
 
                     if (!data) {
@@ -601,7 +608,7 @@
                         }
                     }
 
-                    if (!data || !data.ok) {
+                    if (!data || !data.ok || !data.m3u8_url) {
                         throw new Error((data && data.error) || 'Server 3 stream उपलब्ध नहीं है');
                     }
 
@@ -634,7 +641,6 @@
 
                     // 🎵 OP (शुरू का गाना) और ED (आखिर का गाना) टाइमिंग
                     const ts = data.timestamps || {};
-                    const hasCustomOp = ts.intro_end !== undefined || ts.op_end !== undefined;
                     const hasCustomEd = ts.outro_start !== undefined || ts.ed_start !== undefined;
 
                     const opStart = Number(ts.intro_start ?? ts.op_start ?? 0);
@@ -651,7 +657,6 @@
                     let activeSkipTarget = null;
 
                     function getActiveSongSkip(curTime, duration) {
-                        // 1. Opening song window
                         if (opEnd > opStart && curTime >= opStart && curTime < opEnd) {
                             return {
                                 label: 'Skip OP',
@@ -660,7 +665,6 @@
                             };
                         }
 
-                        // 2. Ending song window (custom timestamps if provided, else last 90s fallback)
                         let edStart = edStartRaw;
                         let edEnd = edEndRaw;
 
