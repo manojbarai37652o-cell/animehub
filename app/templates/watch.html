@@ -34,12 +34,12 @@
         margin-left: 4px;
         font-weight: 700;
     }
-    .skip-intro-floating {
+    .skip-song-floating {
         position: absolute;
         right: 16px;
         bottom: 64px;
         z-index: 50;
-        background: rgba(168, 85, 247, 0.92);
+        background: rgba(168, 85, 247, 0.94);
         color: #fff;
         border: 1px solid rgba(255, 255, 255, 0.35);
         padding: 8px 16px;
@@ -47,8 +47,13 @@
         font-size: 13px;
         font-weight: 700;
         cursor: pointer;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.55);
         display: none;
+        align-items: center;
+        gap: 6px;
+    }
+    .skip-song-floating:hover {
+        background: rgba(147, 51, 234, 0.98);
     }
     .yt-dtap-badge {
         position: absolute;
@@ -481,7 +486,7 @@
                 }
 
                 container.addEventListener('pointerup', (e) => {
-                    if (e.target.closest('.art-controls, .art-setting, .art-layer, .skip-intro-floating, button')) {
+                    if (e.target.closest('.art-controls, .art-setting, .art-layer, .skip-song-floating, button')) {
                         return;
                     }
                     const rect = container.getBoundingClientRect();
@@ -530,7 +535,7 @@
                 highlightServerBtn(btn);
             };
 
-            // 🚀 SERVER 3 (Ad-Free Custom Artplayer + Multi-Audio Switcher)
+            // 🚀 SERVER 3 (Ad-Free Custom Artplayer + Multi-Audio + OP/ED Skip Inside Player)
             window.activateServer3 = async function(btn) {
                 const iframe = document.getElementById('videoIframe');
                 const artBox = document.getElementById('artplayerContainer');
@@ -627,15 +632,55 @@
 
                     artBox.innerHTML = '';
 
+                    // 🎵 OP (शुरू का गाना) और ED (आखिर का गाना) टाइमिंग
                     const ts = data.timestamps || {};
-                    const introStart = Number(ts.intro_start || ts.op_start || 0);
-                    const introEnd = Number(ts.intro_end || ts.op_end || 0);
-                    let autoSkipIntro = localStorage.getItem('animeNestAutoSkip') === '1';
+                    const hasCustomOp = ts.intro_end !== undefined || ts.op_end !== undefined;
+                    const hasCustomEd = ts.outro_start !== undefined || ts.ed_start !== undefined;
 
-                    const skipBtn = document.createElement('button');
-                    skipBtn.className = 'skip-intro-floating';
-                    skipBtn.innerHTML = '<i class="fas fa-forward"></i> Skip Intro';
-                    artBox.appendChild(skipBtn);
+                    const opStart = Number(ts.intro_start ?? ts.op_start ?? 0);
+                    const opEnd = Number(ts.intro_end ?? ts.op_end ?? 90);
+                    const edStartRaw = Number(ts.outro_start ?? ts.ed_start ?? -1);
+                    const edEndRaw = Number(ts.outro_end ?? ts.ed_end ?? -1);
+
+                    let autoSkipSongs = localStorage.getItem('animeNestAutoSkipSongs') === '1';
+
+                    const skipSongBtn = document.createElement('button');
+                    skipSongBtn.className = 'skip-song-floating';
+                    artBox.appendChild(skipSongBtn);
+
+                    let activeSkipTarget = null;
+
+                    function getActiveSongSkip(curTime, duration) {
+                        // 1. Opening song window
+                        if (opEnd > opStart && curTime >= opStart && curTime < opEnd) {
+                            return {
+                                label: 'Skip OP',
+                                targetTime: opEnd,
+                                notice: '⏭️ Opening Song Skipped'
+                            };
+                        }
+
+                        // 2. Ending song window (custom timestamps if provided, else last 90s fallback)
+                        let edStart = edStartRaw;
+                        let edEnd = edEndRaw;
+
+                        if (!hasCustomEd && duration > 150) {
+                            edStart = Math.max(opEnd + 10, duration - 90);
+                            edEnd = duration;
+                        } else if (hasCustomEd && edStart >= 0 && (edEnd <= edStart) && duration > edStart) {
+                            edEnd = duration;
+                        }
+
+                        if (edStart >= 0 && edEnd > edStart && curTime >= edStart && curTime < edEnd) {
+                            return {
+                                label: 'Skip ED',
+                                targetTime: edEnd,
+                                notice: '⏭️ Ending Song Skipped'
+                            };
+                        }
+
+                        return null;
+                    }
 
                     const resumeKey = `animeNest_resume_${animeId}_${currentSeason}_${epNumFromUrl}`;
                     const savedTime = parseFloat(localStorage.getItem(resumeKey) || '0');
@@ -696,12 +741,12 @@
                         theme: '#a855f7',
                         settings: [
                             {
-                                html: 'Auto Skip Intro',
-                                switch: autoSkipIntro,
+                                html: 'Auto Skip OP/ED',
+                                switch: autoSkipSongs,
                                 onSwitch: function (item) {
-                                    autoSkipIntro = !item.switch;
-                                    localStorage.setItem('animeNestAutoSkip', autoSkipIntro ? '1' : '0');
-                                    return autoSkipIntro;
+                                    autoSkipSongs = !item.switch;
+                                    localStorage.setItem('animeNestAutoSkipSongs', autoSkipSongs ? '1' : '0');
+                                    return autoSkipSongs;
                                 },
                             },
                         ],
@@ -807,28 +852,37 @@
                     let lastSaved = 0;
                     activeArtPlayer.on('video:timeupdate', () => {
                         const cur = activeArtPlayer.currentTime;
+                        const dur = activeArtPlayer.duration || 0;
+
                         if (Math.abs(cur - lastSaved) >= 5) {
                             lastSaved = cur;
                             localStorage.setItem(resumeKey, String(cur));
                         }
 
-                        if (introEnd > introStart && cur >= introStart && cur < introEnd) {
-                            if (autoSkipIntro) {
-                                activeArtPlayer.seek = introEnd;
-                                activeArtPlayer.notice.show = '⏭️ Intro Auto-Skipped';
-                                skipBtn.style.display = 'none';
+                        const songSkip = getActiveSongSkip(cur, dur);
+                        activeSkipTarget = songSkip;
+
+                        if (songSkip) {
+                            if (autoSkipSongs) {
+                                activeArtPlayer.seek = songSkip.targetTime;
+                                activeArtPlayer.notice.show = songSkip.notice;
+                                skipSongBtn.style.display = 'none';
                             } else {
-                                skipBtn.style.display = 'block';
+                                skipSongBtn.innerHTML = `<i class="fas fa-forward"></i> ${songSkip.label}`;
+                                skipSongBtn.style.display = 'inline-flex';
                             }
                         } else {
-                            skipBtn.style.display = 'none';
+                            skipSongBtn.style.display = 'none';
                         }
                     });
 
-                    skipBtn.onclick = () => {
-                        if (introEnd > 0 && activeArtPlayer) {
-                            activeArtPlayer.seek = introEnd;
-                            skipBtn.style.display = 'none';
+                    skipSongBtn.onclick = () => {
+                        if (activeSkipTarget && activeArtPlayer) {
+                            const dur = activeArtPlayer.duration || 0;
+                            const target = dur > 0 ? Math.min(dur, activeSkipTarget.targetTime) : activeSkipTarget.targetTime;
+                            activeArtPlayer.seek = target;
+                            activeArtPlayer.notice.show = activeSkipTarget.notice;
+                            skipSongBtn.style.display = 'none';
                         }
                     };
 
