@@ -344,6 +344,16 @@
         const CF_WORKER_URL = "https://animenest-stream.manojbarai37652o.workers.dev";
         let activeArtPlayer = null;
 
+        // Settings ke bagal wala custom '文A' Language SVG icon
+        const AUDIO_LANG_ICON = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;">
+            <path d="M5 8l6 6"/>
+            <path d="M4 14l6-6 2-3"/>
+            <path d="M2 5h12"/>
+            <path d="M7 2h1"/>
+            <path d="M22 22l-5-10-5 10"/>
+            <path d="M14 18h6"/>
+        </svg>`;
+
         window.triggerAdAndReport = function() {
             const adsterraDirectLink = "https://directyp.org/4/d2b39fbde15d7b68b44abb33ed83e114"; 
             window.open(adsterraDirectLink, '_blank', 'noopener,noreferrer');
@@ -405,6 +415,32 @@
                 `;
             }
 
+            // Custom '文A' button add/update helper (Settings icon ke theek bagal mein)
+            function setAudioLanguageButton(art, selectorList, onSelectHandler) {
+                if (!art || !selectorList || selectorList.length === 0) return;
+                try {
+                    if (art.controls['audio-lang']) {
+                        art.controls.remove('audio-lang');
+                    }
+                } catch (_) {}
+
+                art.controls.add({
+                    name: 'audio-lang',
+                    position: 'right',
+                    index: 35, // Settings (40) ke theek left mein
+                    html: AUDIO_LANG_ICON,
+                    tooltip: 'Audio Language',
+                    selector: selectorList,
+                    onSelect: function (item) {
+                        if (typeof onSelectHandler === 'function') {
+                            onSelectHandler(item);
+                        }
+                        // Return SVG taaki icon text mein badal na jaye
+                        return AUDIO_LANG_ICON;
+                    },
+                });
+            }
+
             // 🟢 SERVER 1 & 2 (Purana Iframe Mode)
             window.changeServer = function(url, btn) {
                 const iframe = document.getElementById('videoIframe');
@@ -425,7 +461,7 @@
                 highlightServerBtn(btn);
             };
 
-            // 🚀 SERVER 3 (Ad-Free Custom Artplayer)
+            // 🚀 SERVER 3 (Ad-Free Custom Artplayer + Multi-Audio Switcher)
             window.activateServer3 = async function(btn) {
                 const iframe = document.getElementById('videoIframe');
                 const artBox = document.getElementById('artplayerContainer');
@@ -493,7 +529,30 @@
                     }
 
                     const refUrl = data.embed_url || epUrls[0] || 'https://ravok.buzz/';
-                    const manifestUrl = `${workerBase}/manifest?url=${encodeURIComponent(data.m3u8_url)}&cookie=${encodeURIComponent(data.cookie_str || '')}&ref=${encodeURIComponent(refUrl)}`;
+                    const buildManifestUrl = (rawM3u8) =>
+                        `${workerBase}/manifest?url=${encodeURIComponent(rawM3u8)}&cookie=${encodeURIComponent(data.cookie_str || '')}&ref=${encodeURIComponent(refUrl)}`;
+
+                    const workerAudioTracks = Array.isArray(data.audio_tracks) ? data.audio_tracks : [];
+                    const prefLang = (localStorage.getItem('animeNestPrefAudio') || '').toLowerCase();
+
+                    // Initial URL: agar worker se multiple tracks aaye hain to saved language match karo
+                    let initialStreamUrl = buildManifestUrl(data.m3u8_url);
+                    let defaultWorkerIdx = 0;
+
+                    if (workerAudioTracks.length > 1) {
+                        if (prefLang) {
+                            const matched = workerAudioTracks.findIndex(t =>
+                                (t.name || '').toLowerCase().includes(prefLang)
+                            );
+                            if (matched !== -1) defaultWorkerIdx = matched;
+                        }
+                        if (workerAudioTracks[defaultWorkerIdx] && workerAudioTracks[defaultWorkerIdx].url) {
+                            initialStreamUrl = buildManifestUrl(workerAudioTracks[defaultWorkerIdx].url);
+                        }
+                    }
+
+                    let pendingSeekTime = 0;
+                    let pendingAutoPlay = true;
 
                     artBox.innerHTML = '';
 
@@ -510,9 +569,51 @@
                     const resumeKey = `animeNest_resume_${animeId}_${currentSeason}_${epNumFromUrl}`;
                     const savedTime = parseFloat(localStorage.getItem(resumeKey) || '0');
 
+                    // Native HLS multi-audio tracks sync helper
+                    function syncHlsAudioTracks(hls, art) {
+                        // Agar Worker ne already alag-alag language streams de rakhe hain to unhi ko priority do
+                        if (workerAudioTracks.length > 1) return;
+
+                        const tracks = hls.audioTracks || [];
+                        if (tracks.length > 1) {
+                            let matchedIdx = hls.audioTrack >= 0 ? hls.audioTrack : 0;
+                            if (prefLang) {
+                                const found = tracks.findIndex(t =>
+                                    ((t.name || '') + ' ' + (t.lang || '')).toLowerCase().includes(prefLang)
+                                );
+                                if (found !== -1) {
+                                    hls.audioTrack = found;
+                                    matchedIdx = found;
+                                }
+                            }
+
+                            const audios = tracks.map((track, idx) => ({
+                                default: idx === matchedIdx,
+                                html: track.name || track.lang || `Audio ${idx + 1}`,
+                                trackId: idx,
+                            }));
+
+                            setAudioLanguageButton(art, audios, function (item) {
+                                hls.audioTrack = item.trackId;
+                                localStorage.setItem('animeNestPrefAudio', item.html.toLowerCase());
+                                art.notice.show = `Audio: ${item.html}`;
+                            });
+                        } else if (!art.controls['audio-lang']) {
+                            // Single audio episode mein bhi button dikhe taaki UI consistent rahe
+                            const singleLabel = (tracks[0] && (tracks[0].name || tracks[0].lang)) || 'Default Audio';
+                            setAudioLanguageButton(
+                                art,
+                                [{ default: true, html: singleLabel }],
+                                function (item) {
+                                    art.notice.show = `Audio: ${item.html}`;
+                                }
+                            );
+                        }
+                    }
+
                     activeArtPlayer = new Artplayer({
                         container: artBox,
-                        url: manifestUrl,
+                        url: initialStreamUrl,
                         type: 'm3u8',
                         poster: animeData.image,
                         autoplay: true,
@@ -539,7 +640,10 @@
                         customType: {
                             m3u8: function (video, url, art) {
                                 if (Hls.isSupported()) {
-                                    if (art.hls) art.hls.destroy();
+                                    if (art.hls) {
+                                        art.hls.destroy();
+                                        art.hls = null;
+                                    }
                                     const hls = new Hls({
                                         maxBufferLength: 30,
                                         maxMaxBufferLength: 60,
@@ -556,13 +660,29 @@
                                         }
                                     });
 
+                                    hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, function () {
+                                        syncHlsAudioTracks(hls, art);
+                                    });
+
                                     hls.on(Hls.Events.MANIFEST_PARSED, function () {
+                                        // Language switch ke baad purane timestamp par wapas jao
+                                        if (pendingSeekTime > 0) {
+                                            video.currentTime = pendingSeekTime;
+                                            pendingSeekTime = 0;
+                                            if (pendingAutoPlay) video.play().catch(() => {});
+                                        }
+
+                                        // Quality selector safely update karo
                                         if (hls.levels && hls.levels.length > 1) {
                                             const qualities = hls.levels.map((lvl, idx) => ({
                                                 html: lvl.height ? `${lvl.height}p` : `Level ${idx + 1}`,
                                                 level: idx,
                                             }));
                                             qualities.unshift({ default: true, html: 'Auto', level: -1 });
+
+                                            try {
+                                                art.setting.remove('quality');
+                                            } catch (_) {}
 
                                             art.setting.add({
                                                 name: 'quality',
@@ -576,45 +696,40 @@
                                             });
                                         }
 
-                                        if (hls.audioTracks && hls.audioTracks.length > 1) {
-                                            const prefLang = (localStorage.getItem('animeNestPrefAudio') || '').toLowerCase();
-                                            let matchedIdx = hls.audioTrack;
-
-                                            if (prefLang) {
-                                                const found = hls.audioTracks.findIndex(t =>
-                                                    ((t.name || '') + ' ' + (t.lang || '')).toLowerCase().includes(prefLang)
-                                                );
-                                                if (found !== -1) {
-                                                    hls.audioTrack = found;
-                                                    matchedIdx = found;
-                                                }
-                                            }
-
-                                            const audios = hls.audioTracks.map((track, idx) => ({
-                                                default: idx === matchedIdx,
-                                                html: track.name || track.lang || `Audio ${idx + 1}`,
-                                                trackId: idx,
-                                            }));
-
-                                            art.setting.add({
-                                                name: 'audio',
-                                                html: 'Audio Language',
-                                                tooltip: audios[matchedIdx] ? audios[matchedIdx].html : audios[0].html,
-                                                selector: audios,
-                                                onSelect: function (item) {
-                                                    hls.audioTrack = item.trackId;
-                                                    localStorage.setItem('animeNestPrefAudio', item.html.toLowerCase());
-                                                    return item.html;
-                                                },
-                                            });
-                                        }
+                                        syncHlsAudioTracks(hls, art);
                                     });
                                 } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                                    // Safari / iOS fallback
                                     video.src = url;
+                                    video.addEventListener('loadedmetadata', function onMeta() {
+                                        if (pendingSeekTime > 0) {
+                                            video.currentTime = pendingSeekTime;
+                                            pendingSeekTime = 0;
+                                            if (pendingAutoPlay) video.play().catch(() => {});
+                                        }
+                                        video.removeEventListener('loadedmetadata', onMeta);
+                                    });
                                 }
                             },
                         },
                     });
+
+                    // Mode 2: Agar Worker se alag-alag language ke .m3u8 URLs aaye hain
+                    if (workerAudioTracks.length > 1) {
+                        const langSelector = workerAudioTracks.map((track, idx) => ({
+                            default: idx === defaultWorkerIdx,
+                            html: track.name || `Audio ${idx + 1}`,
+                            streamUrl: buildManifestUrl(track.url),
+                        }));
+
+                        setAudioLanguageButton(activeArtPlayer, langSelector, function (item) {
+                            pendingSeekTime = activeArtPlayer.currentTime;
+                            pendingAutoPlay = activeArtPlayer.playing;
+                            localStorage.setItem('animeNestPrefAudio', item.html.toLowerCase());
+                            activeArtPlayer.switchUrl(item.streamUrl);
+                            activeArtPlayer.notice.show = `Audio: ${item.html}`;
+                        });
+                    }
 
                     activeArtPlayer.on('ready', () => {
                         if (savedTime > 10 && savedTime < (activeArtPlayer.duration - 20)) {
