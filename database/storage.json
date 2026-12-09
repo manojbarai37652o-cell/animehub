@@ -57279,6 +57279,18 @@
                                     "url": "https://ravok.buzz/video/c5daf8f412cb6470ad672ceb57717192"
                                 }
                             ]
+                        },
+                        {
+                            "title": "A Wild Last Boss Appeared! 2x8",
+                            "ep_num": "8",
+                            "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-2x8/",
+                            "video_url": "https://ravok.buzz/video/7a456d7f29b4e7e92bb9a14c24dce430",
+                            "servers": [
+                                {
+                                    "name": "Server 1",
+                                    "url": "https://ravok.buzz/video/7a456d7f29b4e7e92bb9a14c24dce430"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -57549,6 +57561,18 @@
                         {
                             "name": "Server 1",
                             "url": "https://ravok.buzz/video/c5daf8f412cb6470ad672ceb57717192"
+                        }
+                    ]
+                },
+                {
+                    "title": "A Wild Last Boss Appeared! 2x8",
+                    "ep_num": "8",
+                    "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-2x8/",
+                    "video_url": "https://ravok.buzz/video/7a456d7f29b4e7e92bb9a14c24dce430",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/7a456d7f29b4e7e92bb9a14c24dce430"
                         }
                     ]
                 }
@@ -335552,6 +335576,18 @@
                                     "url": "https://ravok.buzz/video/61dee0400b6103176dbc54320450c12f"
                                 }
                             ]
+                        },
+                        {
+                            "title": "Blue Box 2x9",
+                            "ep_num": "9",
+                            "url": "https://animesalt.cx/episode/blue-box-2x9/",
+                            "video_url": "https://ravok.buzz/video/39acb542878b92997468cd17aa72399e",
+                            "servers": [
+                                {
+                                    "name": "Server 1",
+                                    "url": "https://ravok.buzz/video/39acb542878b92997468cd17aa72399e"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -336058,6 +336094,18 @@
                         {
                             "name": "Server 1",
                             "url": "https://ravok.buzz/video/61dee0400b6103176dbc54320450c12f"
+                        }
+                    ]
+                },
+                {
+                    "title": "Blue Box 2x9",
+                    "ep_num": "9",
+                    "url": "https://animesalt.cx/episode/blue-box-2x9/",
+                    "video_url": "https://ravok.buzz/video/39acb542878b92997468cd17aa72399e",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/39acb542878b92997468cd17aa72399e"
                         }
                     ]
                 }
@@ -466612,6 +466660,21 @@
                                     "url": "https://filesforever.link/embed/ge3k0ro"
                                 }
                             ]
+                        },
+                        {
+                            "title": "1x11",
+                            "url": "https://toonstream.us/episode/overgeared-1x11/",
+                            "video_url": "https://rubystm.com/e/8ab5e08ruym2.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/8ab5e08ruym2.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesforever.link/embed/z3ex5if"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -466764,6 +466827,21 @@
                         {
                             "server": "Server 2",
                             "url": "https://filesforever.link/embed/ge3k0ro"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x11",
+                    "url": "https://toonstream.us/episode/overgeared-1x11/",
+                    "video_url": "https://rubystm.com/e/8ab5e08ruym2.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/8ab5e08ruym2.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/z3ex5if"
                         }
                     ]
                 }
@@ -467751,6 +467829,21 @@
                                     "url": "https://vidmoly.net/embed-t08wn3voakv8.html"
                                 }
                             ]
+                        },
+                        {
+                            "title": "1x10",
+                            "url": "https://toonstream.us/episode/the-seven-knights-of-the-marronnier-kingdom-1x10/",
+                            "video_url": "https://rubystm.com/e/4yq5gxohm721.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/4yq5gxohm721.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesforever.link/embed/vr092qx"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -467888,6 +467981,21 @@
                         {
                             "server": "Server 2",
                             "url": "https://vidmoly.net/embed-t08wn3voakv8.html"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x10",
+                    "url": "https://toonstream.us/episode/the-seven-knights-of-the-marronnier-kingdom-1x10/",
+                    "video_url": "https://rubystm.com/e/4yq5gxohm721.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/4yq5gxohm721.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/vr092qx"
                         }
                     ]
                 }
@@ -521038,6 +521146,21 @@
                                     "url": "https://filesforever.link/embed/dqb1q4v"
                                 }
                             ]
+                        },
+                        {
+                            "title": "1x10",
+                            "url": "https://toonstream.us/episode/the-laid-off-cheat-granting-mage-enjoys-a-second-lease-on-life-1x10/",
+                            "video_url": "https://rubystm.com/e/xinzyd19aihr.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/xinzyd19aihr.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesforever.link/embed/e4d9cr2"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -521175,6 +521298,21 @@
                         {
                             "server": "Server 2",
                             "url": "https://filesforever.link/embed/dqb1q4v"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x10",
+                    "url": "https://toonstream.us/episode/the-laid-off-cheat-granting-mage-enjoys-a-second-lease-on-life-1x10/",
+                    "video_url": "https://rubystm.com/e/xinzyd19aihr.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/xinzyd19aihr.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/e4d9cr2"
                         }
                     ]
                 }
@@ -611899,6 +612037,21 @@
                                     "url": "https://filesforever.link/embed/frirqwz"
                                 }
                             ]
+                        },
+                        {
+                            "title": "1x7",
+                            "url": "https://toonstream.us/episode/even-though-i'm-a-super-timid-noble-girl,-i-accepted-the-bet-from-my-cunning-fiancé-1x7/",
+                            "video_url": "https://rubystm.com/e/0527fkpkl3c7.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/0527fkpkl3c7.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesforever.link/embed/rccceut"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -611991,6 +612144,21 @@
                         {
                             "server": "Server 2",
                             "url": "https://filesforever.link/embed/frirqwz"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x7",
+                    "url": "https://toonstream.us/episode/even-though-i'm-a-super-timid-noble-girl,-i-accepted-the-bet-from-my-cunning-fiancé-1x7/",
+                    "video_url": "https://rubystm.com/e/0527fkpkl3c7.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/0527fkpkl3c7.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/rccceut"
                         }
                     ]
                 }
@@ -617898,6 +618066,21 @@
                                     "url": "https://filesforever.link/embed/mgicos0"
                                 }
                             ]
+                        },
+                        {
+                            "title": "1x6",
+                            "url": "https://toonstream.us/episode/psyren-1x6/",
+                            "video_url": "https://rubystm.com/e/jermf5r50q16.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/jermf5r50q16.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesforever.link/embed/qjwge0z"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -617975,6 +618158,21 @@
                         {
                             "server": "Server 2",
                             "url": "https://filesforever.link/embed/mgicos0"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x6",
+                    "url": "https://toonstream.us/episode/psyren-1x6/",
+                    "video_url": "https://rubystm.com/e/jermf5r50q16.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/jermf5r50q16.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/qjwge0z"
                         }
                     ]
                 }
