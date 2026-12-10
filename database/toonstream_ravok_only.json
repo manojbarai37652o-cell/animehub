@@ -1,0 +1,4454 @@
+{
+  "source": "toonstream",
+  "items": [
+    {
+      "anime_key": "591737379428688065",
+      "title": "As a Reincarnated Aristocrat",
+      "source": "toonstream",
+      "anime_url": "https://toonstream.us/series/as-a-reincarnated-aristocrat",
+      "episodes": [
+        {
+          "season": "1",
+          "episode_index": 0,
+          "title": "1x1",
+          "ep_url": "https://toonstream.us/episode/as-a-reincarnated-aristocrat-1x1/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/845375903f6dbadda379558e905089f2",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 1,
+          "title": "1x2",
+          "ep_url": "https://toonstream.us/episode/as-a-reincarnated-aristocrat-1x2/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/08b1366504a4a5a1e679e2eaad38b595",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 2,
+          "title": "1x3",
+          "ep_url": "https://toonstream.us/episode/as-a-reincarnated-aristocrat-1x3/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/2ac4692cb4f636b0769d2c291af6aa88",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 3,
+          "title": "1x4",
+          "ep_url": "https://toonstream.us/episode/as-a-reincarnated-aristocrat-1x4/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/1170a3c51dddd240000189d1884dfb1b",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 4,
+          "title": "1x5",
+          "ep_url": "https://toonstream.us/episode/as-a-reincarnated-aristocrat-1x5/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/0702fc76fff062da3472e2794b6b6285",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 5,
+          "title": "1x6",
+          "ep_url": "https://toonstream.us/episode/as-a-reincarnated-aristocrat-1x6/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/c97d0fb623809a739977f3cf12cba70c",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 6,
+          "title": "1x7",
+          "ep_url": "https://toonstream.us/episode/as-a-reincarnated-aristocrat-1x7/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/1bff3f64f354e35b89422273e74cab8f",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 7,
+          "title": "1x8",
+          "ep_url": "https://toonstream.us/episode/as-a-reincarnated-aristocrat-1x8/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/a0f92eb7964639eff4effce7901714bc",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 8,
+          "title": "1x9",
+          "ep_url": "https://toonstream.us/episode/as-a-reincarnated-aristocrat-1x9/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/0bf04bee73b4f705123f3183a081ce28",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 9,
+          "title": "1x10",
+          "ep_url": "https://toonstream.us/episode/as-a-reincarnated-aristocrat-1x10/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/6fbb698655e6b0fdd299a543951c27ec",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 10,
+          "title": "1x11",
+          "ep_url": "https://toonstream.us/episode/as-a-reincarnated-aristocrat-1x11/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/b252e54edce965ac4408effd7ce41fb7",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 11,
+          "title": "1x12",
+          "ep_url": "https://toonstream.us/episode/as-a-reincarnated-aristocrat-1x12/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/3be14122a3c78d9070cae09a16adcbb1",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 0,
+          "title": "3x1",
+          "ep_url": "https://toonstream.us/episode/as-a-reincarnated-aristocrat-3x1/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/5f6fc587ba2a036b38affbb8c0a42008",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 1,
+          "title": "3x2",
+          "ep_url": "https://toonstream.us/episode/as-a-reincarnated-aristocrat-3x2/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/1961aadca386eb5de3a75111cdffcbed",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 2,
+          "title": "3x3",
+          "ep_url": "https://toonstream.us/episode/as-a-reincarnated-aristocrat-3x3/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/141bd48b3fcfa157981a2155709ad6a7",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 3,
+          "title": "3x4",
+          "ep_url": "https://toonstream.us/episode/as-a-reincarnated-aristocrat-3x4/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/523d0b250cf3fc7a5a04aec43fd55e43",
+            "type": "iframe"
+          }
+        }
+      ]
+    },
+    {
+      "anime_key": "8527205608666466240",
+      "title": "Overgeared",
+      "source": "toonstream",
+      "anime_url": "https://toonstream.us/series/overgeared",
+      "episodes": [
+        {
+          "season": "1",
+          "episode_index": 0,
+          "title": "1x1",
+          "ep_url": "https://toonstream.us/episode/overgeared-1x1/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/62613c47c3a7f9155e2ff2dbf6e5f4a7",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 1,
+          "title": "1x2",
+          "ep_url": "https://toonstream.us/episode/overgeared-1x2/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/0dd94870032028c3e946fab7a07a912d",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 2,
+          "title": "1x3",
+          "ep_url": "https://toonstream.us/episode/overgeared-1x3/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/c7550aa992da57915ff925bf923825fa",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 3,
+          "title": "1x4",
+          "ep_url": "https://toonstream.us/episode/overgeared-1x4/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/3b66c4570863b65a0f844ce9825968f9",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 4,
+          "title": "1x5",
+          "ep_url": "https://toonstream.us/episode/overgeared-1x5/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/4a381f06f401489920c2ed5650ac4915",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 5,
+          "title": "1x6",
+          "ep_url": "https://toonstream.us/episode/overgeared-1x6/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/cbf66d053fa53ff5ad8a9e83e2f864be",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 6,
+          "title": "1x7",
+          "ep_url": "https://toonstream.us/episode/overgeared-1x7/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/a8cbe7cb86fe200a4a8040b74844af2a",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 7,
+          "title": "1x8",
+          "ep_url": "https://toonstream.us/episode/overgeared-1x8/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/55f333b00c3cd872e9afc52918b0fd46",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 8,
+          "title": "1x9",
+          "ep_url": "https://toonstream.us/episode/overgeared-1x9/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/cbccf404f52466bc599c6fb168c1f9f8",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 9,
+          "title": "1x10",
+          "ep_url": "https://toonstream.us/episode/overgeared-1x10/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/0e11c5d19204c3c8e967811d54adbede",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 10,
+          "title": "1x11",
+          "ep_url": "https://toonstream.us/episode/overgeared-1x11/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/caec17d84884addeec35c3610645ab63",
+            "type": "iframe"
+          }
+        }
+      ]
+    },
+    {
+      "anime_key": "1444532109949670813",
+      "title": "Ranma1/2",
+      "source": "toonstream",
+      "anime_url": "https://toonstream.us/series/ranma1-2",
+      "episodes": [
+        {
+          "season": "1",
+          "episode_index": 0,
+          "title": "1x1",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-1x1/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/7bee77d38f5089708e786b75b0b61748",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 1,
+          "title": "1x2",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-1x2/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/1a2ba93313d0d654d3974d09654b4559",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 2,
+          "title": "1x3",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-1x3/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/f7ab113fb2bdb9d5674ef9ab826d7979",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 3,
+          "title": "1x4",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-1x4/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/fada3d8ed2d4a4ace2863798fece05ac",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 4,
+          "title": "1x5",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-1x5/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/42dac78c17149caac83296b32af38f59",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 5,
+          "title": "1x6",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-1x6/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/72be476187889df5a41b67e8365203f5",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 6,
+          "title": "1x7",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-1x7/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/278343ac714751e68175058a9bfb4e43",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 7,
+          "title": "1x8",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-1x8/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/dfd079e3f84300e65dea6b55d0c8e158",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 8,
+          "title": "1x9",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-1x9/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/0b823d8b45ee3eaf26e538b6cff6f451",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 9,
+          "title": "1x10",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-1x10/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/4c40792e5998965f300247b4b43a879b",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 10,
+          "title": "1x11",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-1x11/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/f8aee2c37235d0f679aa23371280367e",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 11,
+          "title": "1x12",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-1x12/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/aa43cf733f0e3e7a02ce7a6faf7c9e07",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 0,
+          "title": "2x1",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-2x1/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/ab43c4e87d82d0c6b0f9b02654aaf23c",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 1,
+          "title": "2x2",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-2x2/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/e46060ebe60134e00b6c6bbcfe77e1f6",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 2,
+          "title": "2x3",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-2x3/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/d5a4eb6752402a76b54dc91c36852ca8",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 3,
+          "title": "2x4",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-2x4/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/fd185653133c8f9e0b33040ff252b481",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 4,
+          "title": "2x5",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-2x5/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/a85dfcdc20a09f0a5d1799d902d1ce94",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 5,
+          "title": "2x6",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-2x6/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/6070e54fb69614dce3d06d1ae4682d37",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 6,
+          "title": "2x7",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-2x7/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/32b31047bf68aefa8bb491d46a432e8c",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 7,
+          "title": "2x8",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-2x8/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/d7678df0f1716c9893c21506a07c809d",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 8,
+          "title": "2x9",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-2x9/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/863a76ba2c63cb56d4e4c40508ac3de0",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 9,
+          "title": "2x10",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-2x10/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/708633e902f815941088bda74ddfa8d8",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 10,
+          "title": "2x11",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-2x11/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/b09e9b8f288432a0628bf7a6f1b8ed42",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 11,
+          "title": "2x12",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-2x12/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/63537aa78867273a6b7dac4b391a9eef",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 0,
+          "title": "3x1",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-3x1/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/60f24162e3a72b51963ce5956bda2ab4",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 1,
+          "title": "3x2",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-3x2/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/b4c740208036d64c467b9cb682edb0c5",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 2,
+          "title": "3x3",
+          "ep_url": "https://toonstream.us/episode/ranma1-2-3x3/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/042b0f3dc6ef1da5755f972bcce7c1cc",
+            "type": "iframe"
+          }
+        }
+      ]
+    },
+    {
+      "anime_key": "2806763842997868291",
+      "title": "The Seven Knights of the Marronnier Kingdom",
+      "source": "toonstream",
+      "anime_url": "https://toonstream.us/series/the-seven-knights-of-the-marronnier-kingdom",
+      "episodes": [
+        {
+          "season": "1",
+          "episode_index": 0,
+          "title": "1x1",
+          "ep_url": "https://toonstream.us/episode/the-seven-knights-of-the-marronnier-kingdom-1x1/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/c1b8c48c660ae44b22e250b32acae44f",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 1,
+          "title": "1x2",
+          "ep_url": "https://toonstream.us/episode/the-seven-knights-of-the-marronnier-kingdom-1x2/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/ae9950b87ffc3b372739ad468bb2a676",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 2,
+          "title": "1x3",
+          "ep_url": "https://toonstream.us/episode/the-seven-knights-of-the-marronnier-kingdom-1x3/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/aa92f6f6672f194117f62fb5babddf3f",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 3,
+          "title": "1x4",
+          "ep_url": "https://toonstream.us/episode/the-seven-knights-of-the-marronnier-kingdom-1x4/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/04ab1f885b52adc7a11278073b3c4f74",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 4,
+          "title": "1x5",
+          "ep_url": "https://toonstream.us/episode/the-seven-knights-of-the-marronnier-kingdom-1x5/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/55ae2484d29529c6925ac39b67603516",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 5,
+          "title": "1x6",
+          "ep_url": "https://toonstream.us/episode/the-seven-knights-of-the-marronnier-kingdom-1x6/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/b03e8bef90a87a63643cb663e2b5bc1c",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 6,
+          "title": "1x7",
+          "ep_url": "https://toonstream.us/episode/the-seven-knights-of-the-marronnier-kingdom-1x7/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/7eb9e62d8ab75192146e99c863a08119",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 7,
+          "title": "1x8",
+          "ep_url": "https://toonstream.us/episode/the-seven-knights-of-the-marronnier-kingdom-1x8/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/59349d7c8145846439782da8c2d78754",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 8,
+          "title": "1x9",
+          "ep_url": "https://toonstream.us/episode/the-seven-knights-of-the-marronnier-kingdom-1x9/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/a352147f3aad581bed027339ac1d5dd9",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 9,
+          "title": "1x10",
+          "ep_url": "https://toonstream.us/episode/the-seven-knights-of-the-marronnier-kingdom-1x10/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/5b32eb1adf7d661dfc01777ed24cc7ad",
+            "type": "iframe"
+          }
+        }
+      ]
+    },
+    {
+      "anime_key": "103164831992551656",
+      "title": "Bleach Dub",
+      "source": "toonstream",
+      "anime_url": "https://toonstream.us/series/bleach-dub",
+      "episodes": [
+        {
+          "season": "1",
+          "episode_index": 0,
+          "title": "1x1",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x1/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/5cec9e1e2fc34196c7c6574825863d16",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 1,
+          "title": "1x2",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x2/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/9deac1b9659067d923084003d2ee75ff",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 2,
+          "title": "1x3",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x3/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/87cbdccd7c4f57001c682af769ef9b15",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 3,
+          "title": "1x4",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x4/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/1ae6ef6d58b4b5c4120321a9786c100d",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 4,
+          "title": "1x5",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x5/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/ea4617226119a78dda076158cbaef41d",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 5,
+          "title": "1x6",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x6/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/8108e7580d35a6df529b4cd78137c5aa",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 6,
+          "title": "1x7",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x7/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/a4cfff2f82da85e81bb59f671dc8bb1d",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 7,
+          "title": "1x8",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x8/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/8012c113f03996cd9a5511baa835b83e",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 8,
+          "title": "1x9",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x9/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/68fc61f6fd79afe9607a3ec58f2e6ad1",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 9,
+          "title": "1x10",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x10/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/55c6017b10a9755ef3681b09ccb01e94",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 10,
+          "title": "1x11",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x11/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/01044cfd18dd5c0cde26733c11a3b542",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 11,
+          "title": "1x12",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x12/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/d7c72809ba7006a048edb6a05f31bca5",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 12,
+          "title": "1x13",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x13/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/c35624e2cceae64a8589f7aa04c411b2",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 13,
+          "title": "1x14",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x14/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/4effc08cc893c51a48f840e0b6e8e2b8",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 14,
+          "title": "1x15",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x15/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/f2a40c043c478051e6230e5c6be59d0f",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 15,
+          "title": "1x16",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x16/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/3c1cd7b4cdd34596a73422ca7845c207",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 16,
+          "title": "1x17",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x17/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/fbff791ef0770855e599ea6f87d41653",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 17,
+          "title": "1x18",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x18/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/4ac61d3ece467a154921be8eb908680d",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 18,
+          "title": "1x19",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x19/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/bb663c3fb7a7738d173d9625eb7e34e1",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 19,
+          "title": "1x20",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x20/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/307c9b78e38a1992064cb0d9318b9102",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 20,
+          "title": "1x21",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x21/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/d108ce39d7f265448f15d0a68683ed17",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 21,
+          "title": "1x22",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x22/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/468fcab5a34b87b67951ec18c257f13a",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 22,
+          "title": "1x23",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x23/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/07b9384642f8b2168c0f43aca65f9580",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 23,
+          "title": "1x24",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x24/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/df6a6e36561c763b1f1ef7984bdb5124",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 24,
+          "title": "1x25",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x25/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/b8719842648c05533160cb28de3df4aa",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 25,
+          "title": "1x26",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x26/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/5a0835b21387fd03f958d1a655749c4c",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 26,
+          "title": "1x27",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x27/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/f3e473999b625855bdf3f6a75f7b8f3a",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 27,
+          "title": "1x28",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x28/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/d71b1233f519e433457aadcb2ebdc66e",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 28,
+          "title": "1x29",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x29/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/b99c61acedb54c5253819b7b4f2d88c6",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 29,
+          "title": "1x30",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x30/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/8c5c3183cdd8d97e052a133bf8c39e60",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 30,
+          "title": "1x31",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x31/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/febd49482c498ba0786ae291bbc2e9cb",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 31,
+          "title": "1x32",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x32/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/b3b7e214bca4bf6610aa460d9383bda8",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 32,
+          "title": "1x33",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x33/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/a59e802e5d70af6b5169be0514427a4e",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 33,
+          "title": "1x34",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x34/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/146e984733b19bf173f9e7552ecd933b",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 34,
+          "title": "1x35",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x35/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/241dfe5e876da942ca1dc3cd5986e093",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 35,
+          "title": "1x36",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x36/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/ed86eaf4f8b892e9f596c77943561db3",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 36,
+          "title": "1x37",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x37/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/3f2624ba9ffc5ebd40c98284e1379e99",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 37,
+          "title": "1x38",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x38/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/f543cf8c172c7e78a2420a2d7555c2f1",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 38,
+          "title": "1x39",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x39/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/965b31e51d54c2d604af3f8008dc1db6",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 39,
+          "title": "1x40",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x40/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/a607946dc79f1013740366224ff2b175",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 40,
+          "title": "1x41",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x41/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/cfa3cd042a8f3e4fef1c323e4496c7d9",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 41,
+          "title": "1x42",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x42/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/a3301f2aa1d198cf589d59c5b76d2df4",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 42,
+          "title": "1x43",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x43/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/6c19fec38725c11d5983f36ecf92f93a",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 43,
+          "title": "1x44",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x44/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/befa3b5d70e5d2e3ddf42758d16554ab",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 44,
+          "title": "1x45",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x45/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/bdd94213eae5e5178f6b2b8653b9b22f",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 45,
+          "title": "1x46",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x46/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/751867da54051e8825bb700aec021413",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 46,
+          "title": "1x47",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x47/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/0d01feff1aceccc2c637e4e0a7d302d2",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 47,
+          "title": "1x48",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x48/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/cb2b01a7f6fb5da3ed42be4fcf80e4be",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 48,
+          "title": "1x49",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x49/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/f12de3887632b43871d23c31ab73902b",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 49,
+          "title": "1x50",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x50/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/7f55db33fbb1aeb3132ef7151d50c9d9",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 50,
+          "title": "1x51",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x51/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/b2d480a4453ebdf16df158c05281fe0a",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 51,
+          "title": "1x52",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x52/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/794c58ac5bc1a201c0dd171621d565bd",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 52,
+          "title": "1x53",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x53/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/bac5c16e8ddd5aba46bf99b19c05fe93",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 53,
+          "title": "1x54",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x54/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/83ceae014fabf2e56e69da4b132f4f6b",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 54,
+          "title": "1x55",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x55/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/6b6fc5fd25aa13116ac6f9bbb1812fb8",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 55,
+          "title": "1x56",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x56/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/89c44761d7bafba48b64d0477dfb544e",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 57,
+          "title": "1x58",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x58/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/cfe04034c4af619cfabd5f2c785131d2",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 58,
+          "title": "1x59",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x59/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/851fd85e0c2baf63f6042123c2b4aac7",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 59,
+          "title": "1x60",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x60/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/dff828a2db2702a3b0d2790e23acd705",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 60,
+          "title": "1x61",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x61/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/1e360e456bb346d5ec2e9d6b411a323f",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 61,
+          "title": "1x62",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x62/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/2da535ad78bb2e93aa448b1a4a61134e",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 62,
+          "title": "1x63",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x63/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/7ff4b6021c6a582ae204924c3e9a181f",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 63,
+          "title": "1x64",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x64/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/3e50e8000abcae07f804133720d7d172",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 64,
+          "title": "1x65",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x65/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/9c300b9f50804a3f7d559bf20f64a1c8",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 65,
+          "title": "1x66",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x66/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/2a761fd073d0a07a6caccc3ac5dd5b33",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 66,
+          "title": "1x67",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x67/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/9d87fd8b5cbe7f5251c9e8cc5b58b52c",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 67,
+          "title": "1x68",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x68/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/9ea06a8d8fab507a3061e3b60382bc96",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 68,
+          "title": "1x69",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x69/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/2ae37b9b6dbf54d62803cb376824fe38",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 69,
+          "title": "1x70",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x70/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/df35ddf90fe44c0afd1a334f5d2aa398",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 71,
+          "title": "1x72",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x72/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/82afe738e1cd207f17505cc80d19b0b8",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 72,
+          "title": "1x73",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x73/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/b62fc92a2561538525c89be63f36bf7b",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 73,
+          "title": "1x74",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x74/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/3afb012b9305852ff2d460b5aabd071d",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 74,
+          "title": "1x75",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x75/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/f8c28d67e9d2c4d82c8d25f4c4678104",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 75,
+          "title": "1x76",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x76/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/8c8053309e8638d59c4531d6da1e00be",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 76,
+          "title": "1x77",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x77/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/9ca688b61d4c5f20cab24ef1287e2bad",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 77,
+          "title": "1x78",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x78/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/c91c68898d52729db7e6168dcd9b2845",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 78,
+          "title": "1x79",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x79/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/5e93e97910814feb7ea0902bad6182fb",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 79,
+          "title": "1x80",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x80/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/861180853c3c32a9d29791a80a8f21ec",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 80,
+          "title": "1x81",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x81/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/e11c667b4ee37a4d0ff7a34695f07405",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 82,
+          "title": "1x83",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x83/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/2a6b82244c72e226480452c163136992",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 83,
+          "title": "1x84",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x84/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/eadb38098fddecbe319d0d83c840134a",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 84,
+          "title": "1x85",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x85/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/29a3101057addf321ba7e44920e4f23b",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 85,
+          "title": "1x86",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x86/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/af7ea05940553f46a0aec14fdaf0d2e7",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 86,
+          "title": "1x87",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x87/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/d916d57cb76b24368db917a7f40e0484",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 87,
+          "title": "1x88",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x88/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/ca4f76fc1601927e425f9487890361a6",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 88,
+          "title": "1x89",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x89/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/76565ca91f9be8650a0f81f0d5de106b",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 89,
+          "title": "1x90",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x90/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/902c747a0d415560ebd0cfb9f8e01794",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 90,
+          "title": "1x91",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x91/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/b02e588aac5fb0396ed0293ebaba8326",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 0,
+          "title": "2x1",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-2x1/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/28b805f5645425ce44eaf6bcba79a40c",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 1,
+          "title": "2x2",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-2x2/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/3fefa7bea6f56955b72610cda97bc45b",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 2,
+          "title": "2x3",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-2x3/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/a2b15837edac15df90721968986f7f8e",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 3,
+          "title": "2x4",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-2x4/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/0d85eb24e2add96ff1a7021f83c1abc9",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 4,
+          "title": "2x5",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-2x5/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/01c6fc8bc32f1237be039ceb6b4b4b2d",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 5,
+          "title": "2x6",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-2x6/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/2c2fb9efd4b8a1f837bf47004a49ce45",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 6,
+          "title": "2x7",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-2x7/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/a44ba9086b2b83ccf2baf7c678723449",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 7,
+          "title": "2x8",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-2x8/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/f655e8f9339af2b629ebed05b585423a",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 8,
+          "title": "2x9",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-2x9/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/b367e525a7e574817c19ad24b7b35607",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 9,
+          "title": "2x10",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-2x10/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/d82d678e9583c1f5f283ec56fbf1abb7",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 10,
+          "title": "2x11",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-2x11/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/ca5150ff1c65880ded50f92ed067c95e",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 11,
+          "title": "2x12",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-2x12/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/6c7de1f27f7de61a6daddfffbe05c058",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 12,
+          "title": "2x13",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-2x13/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/9fd5e502c1640f62738c8a908d3eb0f7",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 40,
+          "title": "2x41",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-2x41/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/6a0e4d2996f4d0a603dbbb30d0b0f17b",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 41,
+          "title": "2x42",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-2x42/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/e8f4d8f59f34ac30a908af58d123135a",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 42,
+          "title": "2x43",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-2x43/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/0ea2cf87ee4b92cb47512acffc14da9d",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 43,
+          "title": "2x44",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-2x44/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/925e3987f7ed37663f47d36d5749bb48",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 44,
+          "title": "2x45",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-2x45/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/75f4b15635b6362df162948b296aaef7",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 45,
+          "title": "2x46",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-2x46/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/0655abec90588edb235cad1134cda40f",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 46,
+          "title": "2x47",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-2x47/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/31073475fc4fe0f27c6b876472f0888e",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "0",
+          "episode_index": 56,
+          "title": "1x57",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x57/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/06105c85f981efa401be2fb19ae27fbe",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "0",
+          "episode_index": 70,
+          "title": "1x71",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x71/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/e81fbbc0f74685dfb845057e10587be2",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "0",
+          "episode_index": 81,
+          "title": "1x82",
+          "ep_url": "https://toonstream.us/episode/bleach-dub-1x82/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/605ceeb06db02fc8a0bf1ec291ea2399",
+            "type": "iframe"
+          }
+        }
+      ]
+    },
+    {
+      "anime_key": "2843604729104940099",
+      "title": "Spider-Man",
+      "source": "toonstream",
+      "anime_url": "https://toonstream.us/series/spider-man",
+      "episodes": [
+        {
+          "season": "1",
+          "episode_index": 0,
+          "title": "1x1",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x1/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/5dedb42b34e50082065a783265ce28a8",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 1,
+          "title": "1x2",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x2/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/1d0787d664c95f8c2adb1da311af3c78",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 2,
+          "title": "1x3",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x3/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/1d3b7f1f8a7625f8d5e700dcf0d9ae68",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 3,
+          "title": "1x4",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x4/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/c5c1bda1194f9423d744e0ef67df94ee",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 4,
+          "title": "1x5",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x5/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/48c00ae965e23b2869f8eaa13d2dcefa",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 5,
+          "title": "1x6",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x6/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/6adbe8b2ab3a52e619c526eff905468a",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 6,
+          "title": "1x7",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x7/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/9a02387b02ce7de2dac4b925892f68fb",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 7,
+          "title": "1x8",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x8/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/b87517992f7dce71b674976b280257d2",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 8,
+          "title": "1x9",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x9/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/4ff3e350028d0cfcb92c3a87a57585b1",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 9,
+          "title": "1x10",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x10/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/b28d8e3ccb1ff9d46fa2d9e70222c9e7",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 10,
+          "title": "1x11",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x11/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/18a4e1366eb78af25ed5cfc306e8f873",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 11,
+          "title": "1x12",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x12/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/adf7ee2dcf142b0e11888e72b43fcb75",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 12,
+          "title": "1x13",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x13/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/c96ebeee051996333b6d70b2da6191b0",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 13,
+          "title": "1x14",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x14/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/cede2d63a7c04ebd4cb55a2228c7141a",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 14,
+          "title": "1x15",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x15/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/d6317f80523fdf2a7375da19c9a006b8",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 15,
+          "title": "1x16",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x16/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/fecc3a370a23d13b1cf91ac3c1e1ca92",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 16,
+          "title": "1x17",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x17/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/0c4a4df48a930b56e7d71ec5a34b8257",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 17,
+          "title": "1x18",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x18/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/0c7119e3a6a2209da6a5b90e5b5b75bd",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 18,
+          "title": "1x19",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x19/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/137bdd55f159c4f5556391f53e608f2e",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 19,
+          "title": "1x20",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x20/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/2912bbeedc16c67bd0529ab7d438c1ac",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 20,
+          "title": "1x21",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x21/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/45c68484c6fc509cb25bdfca881e5cd8",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 21,
+          "title": "1x22",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x22/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/a821a161aa4214f5ff5b8ca372960ebb",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 22,
+          "title": "1x23",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x23/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/1cc8a8ea51cd0adddf5dab504a285915",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 23,
+          "title": "1x24",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x24/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/f7dafc45da369f8581fdf3bd599075aa",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 24,
+          "title": "1x25",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x25/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/22f2729737ae3dc9702e4cee0eb3e900",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 25,
+          "title": "1x26",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-1x26/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/a5bad363fc47f424ddf5091c8471480a",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 0,
+          "title": "3x1",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x1/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/fd1d83de2517a02d4e221ede9a681432",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 1,
+          "title": "3x2",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x2/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/901797aebf0b23ecbab534d61ad33bb1",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 2,
+          "title": "3x3",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x3/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/373e4c5d8edfa8b74fd4b6791d0cf6dc",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 3,
+          "title": "3x4",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x4/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/a512294422de868f8474d22344636f16",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 4,
+          "title": "3x5",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x5/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/8df6a65941e4c9da40a4fb899de65c55",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 5,
+          "title": "3x6",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x6/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/b22ed7eafe03b63112ef3ff52f0b99db",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 6,
+          "title": "3x7",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x7/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/c2e06e9a80370952f6ec5463c77cbace",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 7,
+          "title": "3x8",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x8/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/f3507289cfdc8c9ae93f4098111a13f9",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 8,
+          "title": "3x9",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x9/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/0f304eddb4ad6007a3093fd6d963a1d2",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 9,
+          "title": "3x10",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x10/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/a5585a4d4b12277fee5cad0880611bc6",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 10,
+          "title": "3x11",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x11/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/d80126524c1e9641333502c664fc6ca1",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 11,
+          "title": "3x12",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x12/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/a0205b87490c847182672e8d371e9948",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 12,
+          "title": "3x13",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x13/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/db9e6eef2eb4f0d8c55ecc7beaf2d78d",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 13,
+          "title": "3x14",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x14/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/42778ef0b5805a96f9511e20b5611fce",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 14,
+          "title": "3x15",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x15/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/01b6397888c09d84f3dc89d807aa1004",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 15,
+          "title": "3x16",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x16/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/de905148259ea27fa49e2303ef2e0017",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 16,
+          "title": "3x17",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x17/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/b645e524a1512ce68947d3b9c948aa46",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 17,
+          "title": "3x18",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x18/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/b65f2ecd2900ba6ae49a14d9c4b16fb4",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 18,
+          "title": "3x19",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x19/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/91665c93b72f55b2e4f1048fc8289d04",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 19,
+          "title": "3x20",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x20/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/39dd987a9d27f1045aa0ad3ed5995dd2",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 20,
+          "title": "3x21",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x21/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/ebad33b3c9fa1d10327bb55f9e79e2f3",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 21,
+          "title": "3x22",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x22/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/91299a41773c667d2ee8cddc3f6eeb64",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 22,
+          "title": "3x23",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x23/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/dfc6aa246e88ab3e32caeaaecf433550",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 23,
+          "title": "3x24",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x24/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/84899ae725ba49884f4c85c086f1b340",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "3",
+          "episode_index": 24,
+          "title": "3x25",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-3x25/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/a7c628dced6a691f1fd31aebc647a0a8",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 0,
+          "title": "4x1",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x1/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/daad8d509446c856e52d79f897232876",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 1,
+          "title": "4x2",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x2/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/9fd98f856d3ca2086168f264a117ed7c",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 2,
+          "title": "4x3",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x3/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/db182d2552835bec774847e06406bfa2",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 3,
+          "title": "4x4",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x4/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/bc9c8c705927bf419147ab7491c54896",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 4,
+          "title": "4x5",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x5/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/a78e17c964d3593d89cde3fb678f6a14",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 5,
+          "title": "4x6",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x6/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/b52340b4de4566b804c9880aa0b4af5f",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 6,
+          "title": "4x7",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x7/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/bd294168a234d75851d6f26f02723ab1",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 7,
+          "title": "4x8",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x8/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/007d4a1214289aea09b9759ae1324e96",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 8,
+          "title": "4x9",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x9/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/cb59b747f88a35e0d452377f60f7c25f",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 9,
+          "title": "4x10",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x10/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/5b0fa0e4c041548bb6289e15d865a696",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 10,
+          "title": "4x11",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x11/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/bc5fcb0018cecacba559dc512740091b",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 11,
+          "title": "4x12",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x12/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/1a344877f11195aaf947ccfe48ee9c89",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 12,
+          "title": "4x13",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x13/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/bb181e83b9ac6be1b28b2a2b26dcd73e",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 13,
+          "title": "4x14",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x14/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/da2bd66b01e29045b235112639d02347",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 14,
+          "title": "4x15",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x15/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/d71dd235287466052f1630f31bde7932",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 15,
+          "title": "4x16",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x16/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/c47e93742387750baba2e238558fa12d",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 16,
+          "title": "4x17",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x17/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/f1b035b71ef5f8e1e7c1d6c0c5032faa",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 17,
+          "title": "4x18",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x18/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/53420bd6e6798761679772a7dd012674",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 18,
+          "title": "4x19",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x19/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/dd03de08bfdff4d8ab01117276564cc7",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 19,
+          "title": "4x20",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x20/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/102b905d54a908ae26000ed4801734b0",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 20,
+          "title": "4x21",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x21/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/f9ff6540c092abd6a77908c034710a04",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 21,
+          "title": "4x22",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x22/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/6fb52e71b837628ac16539c1ff911667",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 22,
+          "title": "4x23",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x23/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/71f07bf95f0113eefab12552181dd832",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 23,
+          "title": "4x24",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x24/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/a425170bf40e8d6ee473b271d96dae18",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 24,
+          "title": "4x25",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x25/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/13d7dc096493e1f77fb4ccf3eaf79df1",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "4",
+          "episode_index": 25,
+          "title": "4x26",
+          "ep_url": "https://toonstream.us/episode/marvels-ultimate-spider-man-4x26/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/096ffc299200f51751b08da6d865ae95",
+            "type": "iframe"
+          }
+        }
+      ]
+    },
+    {
+      "anime_key": "3033008253157001294",
+      "title": "Power Rangers Season 12 Dino Thunder",
+      "source": "toonstream",
+      "anime_url": "https://toonstream.us/series/power-rangers-dino-thunder",
+      "episodes": [
+        {
+          "season": "12",
+          "episode_index": 0,
+          "title": "12x1",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x1/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/043e734f76edb5743d9b26ef5c372c51",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 1,
+          "title": "12x2",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x2/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/f7c4382ef2abd84bbe5297f34f5e3ae4",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 2,
+          "title": "12x3",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x3/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/acb95a44c0420a25fdf516ad0833bc24",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 3,
+          "title": "12x4",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x4/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/02e2259af55fb6a382ca7aa9f13319b3",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 4,
+          "title": "12x5",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x5/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/e231a950ed2aa037c80bdfceb334ec1d",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 5,
+          "title": "12x6",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x6/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/86f2df8b1f35b23f913ca2da72522a36",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 6,
+          "title": "12x7",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x7/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/314bae787bbde4c246d44ae5994585ee",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 7,
+          "title": "12x8",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x8/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/eddb90eae948a9739fd78ca8f095b9a8",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 8,
+          "title": "12x9",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x9/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/55e5884874635ce401cadc130ebff061",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 9,
+          "title": "12x10",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x10/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/a51f9f66346e1d23bf39c2b2a9f0b685",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 10,
+          "title": "12x11",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x11/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/2b4830a2f3347c337d15976689eb7448",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 11,
+          "title": "12x12",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x12/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/bc9da2969b7d8fa3534b851b41340cb4",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 12,
+          "title": "12x13",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x13/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/87549e74d3546183365ad3f438a48fc4",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 13,
+          "title": "12x14",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x14/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/9063c84e769a726bd4687c8a230e2e71",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 14,
+          "title": "12x15",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x15/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/3820fccb250037463096208fe8a48618",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 15,
+          "title": "12x16",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x16/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/e41ca9097b60bdb7c752d6d8867781a8",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 16,
+          "title": "12x17",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x17/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/4823b3773a1045c2cc5e857b35e3648b",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 17,
+          "title": "12x18",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x18/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/08283f2d7262ce7c4b9e38cff7905e7c",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 18,
+          "title": "12x19",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x19/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/fb26ceb5a996b8a4736c4e9ad00f7362",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 19,
+          "title": "12x20",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x20/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/c0bfb256b9fec5f359c01de122c510ba",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 20,
+          "title": "12x21",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x21/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/7ba9f9814b71251de63c083324ef94bb",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 21,
+          "title": "12x22",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x22/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/2df9225a03b1cfd5294697afe5cbcd91",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 22,
+          "title": "12x23",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x23/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/94858b3183416388f875c40709de9fc2",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 23,
+          "title": "12x24",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x24/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/99f7ba97af7b4f90942732788cdb9652",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 24,
+          "title": "12x25",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x25/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/2bea5e5b33433b178530244c7a0ed8b0",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 25,
+          "title": "12x26",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x26/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/566e96da65fa4b847660a8c1c2f80170",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 26,
+          "title": "12x27",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x27/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/d5e50295cc02e37f39533a47aa4a9549",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 27,
+          "title": "12x28",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x28/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/9ba08ffbc78a3abe400d52a09619729b",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 28,
+          "title": "12x29",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x29/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/a5d4c8d68d6786a77956f96e2cb5f73c",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 29,
+          "title": "12x30",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x30/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/c1bf083e0d09941f097cbe30648a588d",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 30,
+          "title": "12x31",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x31/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/08b6ddcffe991344ee735c4457c1e2bb",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 31,
+          "title": "12x32",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x32/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/15b3cc9bb49f2b301401591d1b394ef5",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 32,
+          "title": "12x33",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x33/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/f743456c2e829c48b24c85ebd8024eba",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 33,
+          "title": "12x34",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x34/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/6f14ca8be6ec0fa38b261c92c3bd61a9",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 34,
+          "title": "12x35",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x35/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/757cfd0e77ee7a4ea34c6a6a556f7058",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 35,
+          "title": "12x36",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x36/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/f251445dc76c1c35bac5aa963d0ce292",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 36,
+          "title": "12x37",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x37/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/ff00c02408086a35c9a62ed8c0dadabe",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "12",
+          "episode_index": 37,
+          "title": "12x38",
+          "ep_url": "https://toonstream.us/episode/power-rangers-season-12-dino-thunder-12x38/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/7ce3f75e0a430043a3c30641f9d38685",
+            "type": "iframe"
+          }
+        }
+      ]
+    },
+    {
+      "anime_key": "7192690796050008354",
+      "title": "Attack on Titan (Muse India Dub)",
+      "source": "toonstream",
+      "anime_url": "https://toonstream.us/series/attack-on-titan-muse-dub",
+      "episodes": [
+        {
+          "season": "1",
+          "episode_index": 0,
+          "title": "1x1",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x1/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/956f9d4b926a8af07bf32de21edd8eee",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 1,
+          "title": "1x2",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x2/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/a07e2052b13d602da6022e533f3bed3d",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 2,
+          "title": "1x3",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x3/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/70e3af92f42d99d5d3022a6e968393ff",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 3,
+          "title": "1x4",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x4/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/1d2416bb6788d3434832c039cc00e3d7",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 4,
+          "title": "1x5",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x5/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/ab1062ab25eb85eb767d2d376dec519e",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 5,
+          "title": "1x6",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x6/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/56b224e5d5ec807c6cb29f34d8cc6213",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 6,
+          "title": "1x7",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x7/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/fc1671e392a4646fdc594a1e58ac635c",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 7,
+          "title": "1x8",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x8/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/d1dc3835945431feade7f56194520559",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 8,
+          "title": "1x9",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x9/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/f23bbde4a364522ebe72204971af9e4d",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 9,
+          "title": "1x10",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x10/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/da6838996bc918971a8120034fcfebc4",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 10,
+          "title": "1x11",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x11/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/7a518fdce3495f4b11d26fd5ac0004e3",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 11,
+          "title": "1x12",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x12/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/f029b6966e347f598bde7d37a5f655b3",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 12,
+          "title": "1x13",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x13/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/87a8152387ccb007cb00a495744d6372",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 13,
+          "title": "1x14",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x14/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/2955b1891d2312da15ded49ea3265930",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 14,
+          "title": "1x15",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x15/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/f4c4834eb2c9877c8846743c0fe96b1c",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 15,
+          "title": "1x16",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x16/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/dfd1e5f05a19b577a89a80f1cc545b7e",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 16,
+          "title": "1x17",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x17/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/d3547395bd58fd67456dffd021f65181",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 17,
+          "title": "1x18",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x18/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/dc81a7d8256ff4a530df1a66f9768592",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 18,
+          "title": "1x19",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x19/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/5a0e4f7fb541ed701eeec28589733f1e",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 19,
+          "title": "1x20",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x20/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/57750683947a2891662f18320e8d476b",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 20,
+          "title": "1x21",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x21/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/5ebd5ccc464411ffe414dd5729c9c835",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 21,
+          "title": "1x22",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x22/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/381f48c8c4a9417d1be2ea0d0349d3bb",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 22,
+          "title": "1x23",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x23/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/d2e9d8ef0fc25b13066af5f3d20aa3de",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 23,
+          "title": "1x24",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x24/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/6cbe986b041b57e3a1b492f5df823aff",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 24,
+          "title": "1x25",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-1x25/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/04f82a7b2f5afd90b0e0672f7cbbf2da",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 0,
+          "title": "2x1",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-2x1/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/778d63d69b0812d7d961118992c21da0",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 1,
+          "title": "2x2",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-2x2/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/55ed5f85db1ee6f5981b5d9c8bd1f0a4",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 2,
+          "title": "2x3",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-2x3/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/b162dd99a6b956cd87749ccccc279373",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 3,
+          "title": "2x4",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-2x4/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/b1cc074da618ac7d0807bf126726fda3",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 4,
+          "title": "2x5",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-2x5/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/6da34b3a75a27bbe3b81721aa110647b",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 5,
+          "title": "2x6",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-2x6/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/c604217041755767d624c0846b3bdbd3",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 6,
+          "title": "2x7",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-2x7/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/cb452a055afac7b677e7241a531b617d",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 7,
+          "title": "2x8",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-2x8/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/50177f8a9ab8866cb77c77ae1e47c5fa",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 8,
+          "title": "2x9",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-2x9/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/06956e10db83a3243154d65e297620d1",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 9,
+          "title": "2x10",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-2x10/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/9d5a197b365fa7a34ba672e92d784640",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 10,
+          "title": "2x11",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-2x11/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/3dd6195e97200112e1a769f118b4fa6f",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "2",
+          "episode_index": 11,
+          "title": "2x12",
+          "ep_url": "https://toonstream.us/episode/attack-on-titan-muse-india-dub-2x12/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/714e5298558ee2f60212a2f332d0dfcf",
+            "type": "iframe"
+          }
+        }
+      ]
+    },
+    {
+      "anime_key": "4557484763796297706",
+      "title": "Tokyo Revengers (Hindi Dub)",
+      "source": "toonstream",
+      "anime_url": "https://toonstream.us/series/tokyo-revengers-hindi-dub",
+      "episodes": [
+        {
+          "season": "1",
+          "episode_index": 0,
+          "title": "1x1",
+          "ep_url": "https://toonstream.us/episode/tokyo-revengers-hindi-dub-1x1/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/a3f390d88e4c41f2747bfa2f1b5f87db",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 1,
+          "title": "1x2",
+          "ep_url": "https://toonstream.us/episode/tokyo-revengers-hindi-dub-1x2/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/735b90b4568125ed6c3f678819b6e058",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 2,
+          "title": "1x3",
+          "ep_url": "https://toonstream.us/episode/tokyo-revengers-hindi-dub-1x3/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/3295c76acbf4caaed33c36b1b5fc2cb1",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 3,
+          "title": "1x4",
+          "ep_url": "https://toonstream.us/episode/tokyo-revengers-hindi-dub-1x4/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/fc490ca45c00b1249bbe3554a4fdf6fb",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 4,
+          "title": "1x5",
+          "ep_url": "https://toonstream.us/episode/tokyo-revengers-hindi-dub-1x5/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/14bfa6bb14875e45bba028a21ed38046",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 5,
+          "title": "1x6",
+          "ep_url": "https://toonstream.us/episode/tokyo-revengers-hindi-dub-1x6/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/e2c420d928d4bf8ce0ff2ec19b371514",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 6,
+          "title": "1x7",
+          "ep_url": "https://toonstream.us/episode/tokyo-revengers-hindi-dub-1x7/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/7cbbc409ec990f19c78c75bd1e06f215",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 7,
+          "title": "1x8",
+          "ep_url": "https://toonstream.us/episode/tokyo-revengers-hindi-dub-1x8/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/32bb90e8976aab5298d5da10fe66f21d",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 8,
+          "title": "1x10",
+          "ep_url": "https://toonstream.us/episode/tokyo-revengers-hindi-dub-1x10/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/ad61ab143223efbc24c7d2583be69251",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 9,
+          "title": "1x11",
+          "ep_url": "https://toonstream.us/episode/tokyo-revengers-hindi-dub-1x11/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/d09bf41544a3365a46c9077ebb5e35c3",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 10,
+          "title": "1x12",
+          "ep_url": "https://toonstream.us/episode/tokyo-revengers-hindi-dub-1x12/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/fbd7939d674997cdb4692d34de8633c4",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 11,
+          "title": "1x13",
+          "ep_url": "https://toonstream.us/episode/tokyo-revengers-hindi-dub-1x13/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/28dd2c7955ce926456240b2ff0100bde",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 12,
+          "title": "1x14",
+          "ep_url": "https://toonstream.us/episode/tokyo-revengers-hindi-dub-1x14/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/35f4a8d465e6e1edc05f3d8ab658c551",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 13,
+          "title": "1x15",
+          "ep_url": "https://toonstream.us/episode/tokyo-revengers-hindi-dub-1x15/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/d1fe173d08e959397adf34b1d77e88d7",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 14,
+          "title": "1x16",
+          "ep_url": "https://toonstream.us/episode/tokyo-revengers-hindi-dub-1x16/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/f033ab37c30201f73f142449d037028d",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 15,
+          "title": "1x17",
+          "ep_url": "https://toonstream.us/episode/tokyo-revengers-hindi-dub-1x17/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/43ec517d68b6edd3015b3edc9a11367b",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 16,
+          "title": "1x18",
+          "ep_url": "https://toonstream.us/episode/tokyo-revengers-hindi-dub-1x18/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/9778d5d219c5080b9a6a17bef029331c",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 17,
+          "title": "1x19",
+          "ep_url": "https://toonstream.us/episode/tokyo-revengers-hindi-dub-1x19/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/fe9fc289c3ff0af142b6d3bead98a923",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 18,
+          "title": "1x20",
+          "ep_url": "https://toonstream.us/episode/tokyo-revengers-hindi-dub-1x20/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/68d30a9594728bc39aa24be94b319d21",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 19,
+          "title": "1x21",
+          "ep_url": "https://toonstream.us/episode/tokyo-revengers-hindi-dub-1x21/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/3ef815416f775098fe977004015c6193",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 20,
+          "title": "1x22",
+          "ep_url": "https://toonstream.us/episode/tokyo-revengers-hindi-dub-1x22/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/93db85ed909c13838ff95ccfa94cebd9",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 21,
+          "title": "1x23",
+          "ep_url": "https://toonstream.us/episode/tokyo-revengers-hindi-dub-1x23/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/c7e1249ffc03eb9ded908c236bd1996d",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 22,
+          "title": "1x24",
+          "ep_url": "https://toonstream.us/episode/tokyo-revengers-hindi-dub-1x24/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/2a38a4a9316c49e5a833517c45d31070",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "0",
+          "episode_index": 8,
+          "title": "1x9",
+          "ep_url": "https://toonstream.us/episode/tokyo-revengers-hindi-dub-1x9/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/d2ddea18f00665ce8623e36bd4e3c7c5",
+            "type": "iframe"
+          }
+        }
+      ]
+    },
+    {
+      "anime_key": "353292497713599376",
+      "title": "Haikyuu!! (Crunchyroll Dub)",
+      "source": "toonstream",
+      "anime_url": "https://toonstream.us/series/haikyu-multi-audio",
+      "episodes": [
+        {
+          "season": "1",
+          "episode_index": 0,
+          "title": "0x3",
+          "ep_url": "https://toonstream.us/episode/haikyu!!-0x3/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/66b48af35b7a3e54fdf15aff3da8a918",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 1,
+          "title": "0x4",
+          "ep_url": "https://toonstream.us/episode/haikyu!!-0x4/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/c4a665596d4f67cecb7542c9fad407ee",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 2,
+          "title": "1x3",
+          "ep_url": "https://toonstream.us/episode/haikyu-multi-audio-1x3/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/3521a3a5bcfea0fe1189f8bc13af1f99",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 3,
+          "title": "1x4",
+          "ep_url": "https://toonstream.us/episode/haikyu-multi-audio-1x4/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/981a3d9d46123dc4231e4cc3a718362c",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 4,
+          "title": "1x5",
+          "ep_url": "https://toonstream.us/episode/haikyu-multi-audio-1x5/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/7d8db0888ae70f287e5329d840975bcb",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 5,
+          "title": "1x6",
+          "ep_url": "https://toonstream.us/episode/haikyu-multi-audio-1x6/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/2c6013eae59ce171ddbcdb7a0a0becef",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 6,
+          "title": "1x7",
+          "ep_url": "https://toonstream.us/episode/haikyu-multi-audio-1x7/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/c7c3dd47a945b8fe55d8c3f6d8b0484d",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 7,
+          "title": "1x8",
+          "ep_url": "https://toonstream.us/episode/haikyu-multi-audio-1x8/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/73d4d7b15bfefa13c4a035fa16bb99ed",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 8,
+          "title": "1x9",
+          "ep_url": "https://toonstream.us/episode/haikyu-multi-audio-1x9/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/b8c4464e7ee7dc326d7807a8549e449f",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 9,
+          "title": "1x10",
+          "ep_url": "https://toonstream.us/episode/haikyu-multi-audio-1x10/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/8c840250b11f70ae9830d7f73fad61ab",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 10,
+          "title": "1x11",
+          "ep_url": "https://toonstream.us/episode/haikyu-multi-audio-1x11/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/237949cceaabe986ac5c1cd65cef13ff",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 11,
+          "title": "1x12",
+          "ep_url": "https://toonstream.us/episode/haikyu-multi-audio-1x12/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/1d2ff8c099cb5e3435323c49c8c5ba87",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 12,
+          "title": "1x13",
+          "ep_url": "https://toonstream.us/episode/haikyu-multi-audio-1x13/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/186f8f4eba86cca7bdf06db31f155a15",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 13,
+          "title": "1x14",
+          "ep_url": "https://toonstream.us/episode/haikyu-multi-audio-1x14/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/5ef893a3104ab0cc85519a2ad3fec050",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 14,
+          "title": "1x15",
+          "ep_url": "https://toonstream.us/episode/haikyu-multi-audio-1x15/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/b5d4adb2328af2ef23f9db2582ab3578",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 15,
+          "title": "1x16",
+          "ep_url": "https://toonstream.us/episode/haikyu-multi-audio-1x16/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/4e0db76ef57112b337ab492a727a6069",
+            "type": "iframe"
+          }
+        }
+      ]
+    },
+    {
+      "anime_key": "1101949350113303979",
+      "title": "Valkyria Chronicles (Senjou no Valkyria)",
+      "source": "toonstream",
+      "anime_url": "https://toonstream.us/series/valkyria-chronicles",
+      "episodes": [
+        {
+          "season": "1",
+          "episode_index": 0,
+          "title": "1x1",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x1/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/d5346723901d967ccc167929e2ee94ad",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 1,
+          "title": "1x2",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x2/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/db570f6a73a4d7e10ede827746ae992c",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 2,
+          "title": "1x3",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x3/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/c3b7cab19af6d5c3b00428af950eef80",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 3,
+          "title": "1x4",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x4/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/2853427cee00e06272cf17d4be94f7d0",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 4,
+          "title": "1x5",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x5/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/65c5532392c79b258bc34ee22c9cadcb",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 5,
+          "title": "1x6",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x6/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/7d288f69a0110ea0add97ae01491e752",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 6,
+          "title": "1x7",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x7/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/978362ce7b096266e2cefb878aa3250b",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 7,
+          "title": "1x8",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x8/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/fc7079c59bf3610c28028522c22f6ef8",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 8,
+          "title": "1x9",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x9/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/133fb38e53d861f95008113cca0fefbe",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 9,
+          "title": "1x10",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x10/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/2a51f806ae5d54633cd1a0ce91256a3c",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 10,
+          "title": "1x11",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x11/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/b50aefa43e5793f3bf645fc35f4ba895",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 11,
+          "title": "1x12",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x12/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/91a448039265fc4a83f545a4945e37a3",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 12,
+          "title": "1x13",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x13/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/5f26cc984eaa1376b07fc0439d531dba",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 13,
+          "title": "1x14",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x14/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/1845faa2957cb42b7ddd92b26f114c57",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 14,
+          "title": "1x15",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x15/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/976b1a9632d56fe807128f14925de66b",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 15,
+          "title": "1x16",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x16/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/864dc00769bd71798c589f363eb7d222",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 16,
+          "title": "1x17",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x17/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/b0a3f2a0d6f86051e6ab6c49d6d99e75",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 17,
+          "title": "1x18",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x18/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/a3b1c195e3033e5086eb7482c0942e4a",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 18,
+          "title": "1x19",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x19/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/f8218cc7aea3923da3fab72d435544c0",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 19,
+          "title": "1x20",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x20/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/57e249d780392f6757229ae62dc68318",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 20,
+          "title": "1x21",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x21/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/3d7a8f67f51564c349478f7d52abee3b",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 21,
+          "title": "1x22",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x22/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/6b406fba78d7b12a242a3bff04399604",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 22,
+          "title": "1x23",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x23/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/1a8207690ac54d845f7a57dd468970fa",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 23,
+          "title": "1x24",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x24/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/5b312a4c28761c463feda5a54c011676",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 24,
+          "title": "1x25",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x25/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/26a95b3bf6c0fa4ba909250facfb5ae9",
+            "type": "iframe"
+          }
+        },
+        {
+          "season": "1",
+          "episode_index": 25,
+          "title": "1x26",
+          "ep_url": "https://toonstream.us/episode/valkyria-chronicles-senjou-no-valkyria-1x26/",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/18b0ad2e92c278e9f6f4d23bfe8d9c77",
+            "type": "iframe"
+          }
+        }
+      ]
+    },
+    {
+      "anime_key": "3238304770678790841",
+      "title": "Wish Dragon",
+      "source": "toonstream",
+      "anime_url": "https://toonstream.us/movies/wish-dragon",
+      "episodes": [
+        {
+          "season": "1",
+          "episode_index": 0,
+          "title": "Full Movie",
+          "ep_url": "https://toonstream.us/movies/wish-dragon",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/42e7e1210aed7043d64111e71e0796af",
+            "type": "iframe"
+          }
+        }
+      ]
+    },
+    {
+      "anime_key": "2582384758748588480",
+      "title": "Scooby-Doo and the Witch's Ghost",
+      "source": "toonstream",
+      "anime_url": "https://toonstream.us/movies/scooby-doo-and-the-witchs-ghost",
+      "episodes": [
+        {
+          "season": "1",
+          "episode_index": 0,
+          "title": "Full Movie",
+          "ep_url": "https://toonstream.us/movies/scooby-doo-and-the-witchs-ghost",
+          "ravok_server": {
+            "name": "Server 4 (Ravok)",
+            "url": "https://ravok.buzz/video/803815bbe0f321b3e4476f9af5fbe16",
+            "type": "iframe"
+          }
+        }
+      ]
+    }
+  ]
+}
