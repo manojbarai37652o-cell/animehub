@@ -140,8 +140,9 @@
     <div class="server-selection-wrapper">
         {% if current_ep.servers and current_ep.servers|length > 0 %}
             {% for server in current_ep.servers %}
+            {% set srv_label = server.name if server.name else server.server %}
             <button class="server-btn" data-server-url="{{ server.url }}" onclick="window.changeServer('{{ server.url }}', this)">
-                <i class="fas fa-server"></i> {{ server.name }}
+                <i class="fas fa-server"></i> {{ srv_label }}
             </button>
             {% endfor %}
         {% else %}
@@ -369,6 +370,7 @@
     (function() {
         const CF_WORKER_URL = "https://animenest-stream.manojbarai37652o.workers.dev";
         let activeArtPlayer = null;
+        const triedUrls = new Set();
 
         const AUDIO_LANG_ICON = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;">
             <path d="M5 8l6 6"/>
@@ -406,6 +408,20 @@
             const currentSeason = metaData.dataset.season;
             const animeGenres = metaData.dataset.genres;
 
+            function getExistingServerButtons() {
+                return Array.from(document.querySelectorAll('.server-btn[data-server-url]'));
+            }
+
+            // एपिसोड में पहले से मौजूद सर्वरों में से अगला उपलब्ध सर्वर ढूँढना
+            function findNextExistingServer(excludeUrl = '') {
+                if (excludeUrl) triedUrls.add(excludeUrl);
+                const btns = getExistingServerButtons();
+                return btns.find(b => {
+                    const u = (b.getAttribute('data-server-url') || '').trim();
+                    return u && !triedUrls.has(u);
+                }) || null;
+            }
+
             function highlightServerBtn(btn) {
                 const btns = document.querySelectorAll('.server-btn');
                 btns.forEach(b => {
@@ -424,18 +440,24 @@
                 }
             }
 
-            function showPlayerError(artBox, message) {
+            function showPlayerError(artBox, message, currentUrl = '') {
                 if (activeArtPlayer) {
                     activeArtPlayer.destroy(false);
                     activeArtPlayer = null;
+                }
+                const nextBtn = findNextExistingServer(currentUrl);
+                if (nextBtn) {
+                    const nextUrl = (nextBtn.getAttribute('data-server-url') || '').trim();
+                    window.changeServer(nextUrl, nextBtn);
+                    return;
                 }
                 artBox.style.display = 'block';
                 artBox.innerHTML = `
                     <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0f19;color:#fff;gap:10px;padding:16px;text-align:center;font-size:14px;">
                         <i class="fas fa-exclamation-circle" style="font-size:28px;color:#f87171;"></i>
                         <span style="color:#fca5a5;font-weight:600;max-width:90%;">${message}</span>
-                        <button type="button" onclick="document.querySelector('.server-btn[data-server-url]')?.click()" style="margin-top:6px;background:#a855f7;color:#fff;border:none;padding:8px 18px;border-radius:8px;cursor:pointer;font-weight:600;font-size:13px;">
-                            Server 1 पर वापस जाएं
+                        <button type="button" onclick="window.autoPlayFromExistingServer(true)" style="margin-top:6px;background:#a855f7;color:#fff;border:none;padding:8px 18px;border-radius:8px;cursor:pointer;font-weight:600;font-size:13px;">
+                            फिर से चलाएं
                         </button>
                     </div>
                 `;
@@ -515,10 +537,163 @@
                 });
             }
 
-            // 🟢 SERVER 1 & 2 (Purana Iframe Mode)
+            // तुम्हारे खुद के Artplayer + Hls.js प्लेयर में किसी भी सीधे/m3u8 लिंक को चलाने का फंक्शन
+            function playInOwnArtPlayer(streamUrl, posterUrl, refUrlForManifest = '', cookieStrForManifest = '') {
+                const iframe = document.getElementById('videoIframe');
+                const artBox = document.getElementById('artplayerContainer');
+                if (!artBox) return;
+
+                if (iframe) {
+                    iframe.src = 'about:blank';
+                    iframe.style.display = 'none';
+                }
+                if (activeArtPlayer) {
+                    activeArtPlayer.destroy(false);
+                    activeArtPlayer = null;
+                }
+
+                artBox.style.display = 'block';
+                artBox.innerHTML = '';
+
+                const workerBase = CF_WORKER_URL.replace(/\/$/, '');
+                const finalUrl = refUrlForManifest
+                    ? `${workerBase}/manifest?url=${encodeURIComponent(streamUrl)}&cookie=${encodeURIComponent(cookieStrForManifest)}&ref=${encodeURIComponent(refUrlForManifest)}`
+                    : streamUrl;
+
+                const resumeKey = `animeNest_resume_${animeId}_${currentSeason}_${epNumFromUrl}`;
+                const savedTime = parseFloat(localStorage.getItem(resumeKey) || '0');
+                let autoSkipSongs = localStorage.getItem('animeNestAutoSkipSongs') === '1';
+
+                const skipSongBtn = document.createElement('button');
+                skipSongBtn.className = 'skip-song-floating';
+                artBox.appendChild(skipSongBtn);
+
+                activeArtPlayer = new Artplayer({
+                    container: artBox,
+                    url: finalUrl,
+                    type: 'm3u8',
+                    poster: posterUrl || animeData.image,
+                    autoplay: true,
+                    setting: true,
+                    playbackRate: false,
+                    aspectRatio: false,
+                    fullscreen: true,
+                    fullscreenWeb: true,
+                    pip: false,
+                    fastForward: false,
+                    lock: false,
+                    theme: '#a855f7',
+                    settings: [
+                        {
+                            html: 'Auto Skip OP/ED',
+                            switch: autoSkipSongs,
+                            onSwitch: function (item) {
+                                autoSkipSongs = !item.switch;
+                                localStorage.setItem('animeNestAutoSkipSongs', autoSkipSongs ? '1' : '0');
+                                return autoSkipSongs;
+                            },
+                        },
+                    ],
+                    customType: {
+                        m3u8: function (video, url, art) {
+                            if (Hls.isSupported()) {
+                                if (art.hls) {
+                                    art.hls.destroy();
+                                    art.hls = null;
+                                }
+                                const hls = new Hls({
+                                    maxBufferLength: 30,
+                                    maxMaxBufferLength: 60,
+                                    startLevel: -1
+                                });
+                                hls.loadSource(url);
+                                hls.attachMedia(video);
+                                art.hls = hls;
+
+                                hls.on(Hls.Events.ERROR, function (event, errData) {
+                                    if (errData && errData.fatal) {
+                                        const code = errData.response ? ` (HTTP ${errData.response.code})` : '';
+                                        showPlayerError(artBox, `वीडियो स्ट्रीम लोड नहीं हो सकी: ${errData.details}${code}`, streamUrl);
+                                    }
+                                });
+
+                                hls.on(Hls.Events.MANIFEST_PARSED, function () {
+                                    if (hls.levels && hls.levels.length > 1) {
+                                        const qualities = hls.levels.map((lvl, idx) => ({
+                                            html: lvl.height ? `${lvl.height}p` : `Level ${idx + 1}`,
+                                            level: idx,
+                                        }));
+                                        qualities.unshift({ default: true, html: 'Auto', level: -1 });
+                                        try { art.setting.remove('quality'); } catch (_) {}
+                                        art.setting.add({
+                                            name: 'quality',
+                                            html: 'Quality',
+                                            tooltip: 'Auto',
+                                            selector: qualities,
+                                            onSelect: function (item) {
+                                                hls.currentLevel = item.level;
+                                                return item.html;
+                                            },
+                                        });
+                                    }
+                                });
+                            } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                                video.src = url;
+                            }
+                        },
+                    },
+                });
+
+                attachInsideDoubleTap(activeArtPlayer, artBox);
+
+                activeArtPlayer.on('ready', () => {
+                    if (savedTime > 10 && savedTime < (activeArtPlayer.duration - 20)) {
+                        activeArtPlayer.seek = savedTime;
+                        activeArtPlayer.notice.show = `Resumed from ${Math.floor(savedTime / 60)}m ${Math.floor(savedTime % 60)}s`;
+                    }
+                });
+
+                let lastSaved = 0;
+                activeArtPlayer.on('video:timeupdate', () => {
+                    const cur = activeArtPlayer.currentTime;
+                    if (Math.abs(cur - lastSaved) >= 5) {
+                        lastSaved = cur;
+                        localStorage.setItem(resumeKey, String(cur));
+                    }
+                });
+
+                activeArtPlayer.on('video:ended', () => {
+                    localStorage.removeItem(resumeKey);
+                    if (nextEpNum) {
+                        activeArtPlayer.notice.show = '⏭️ Next Episode 3 सेकंड में चल रहा है...';
+                        setTimeout(() => {
+                            window.location.href = `/watch/${animeId}/${currentSeason}/${nextEpNum}`;
+                        }, 3000);
+                    }
+                });
+            }
+
+            // 🟢 EXISTING SERVER MODE (पहले से मौजूद सर्वर से लिंक लेकर चलाना)
             window.changeServer = function(url, btn) {
                 const iframe = document.getElementById('videoIframe');
                 const artBox = document.getElementById('artplayerContainer');
+                const cleanUrl = (url || '').trim();
+
+                if (!cleanUrl) {
+                    const nextBtn = findNextExistingServer('');
+                    if (nextBtn) {
+                        window.changeServer((nextBtn.getAttribute('data-server-url') || '').trim(), nextBtn);
+                    }
+                    return;
+                }
+
+                highlightServerBtn(btn);
+
+                // अगर पहले से मौजूद सर्वर लिंक सीधे .m3u8 है तो अपने Artplayer में चलाएं
+                if (/\.m3u8($|\?)/i.test(cleanUrl)) {
+                    playInOwnArtPlayer(cleanUrl, animeData.image);
+                    return;
+                }
 
                 if (activeArtPlayer) {
                     activeArtPlayer.destroy(false);
@@ -530,12 +705,27 @@
                 }
                 if (iframe) {
                     iframe.style.display = 'block';
-                    iframe.src = url;
+                    iframe.onerror = function() {
+                        const nextBtn = findNextExistingServer(cleanUrl);
+                        if (nextBtn) {
+                            window.changeServer((nextBtn.getAttribute('data-server-url') || '').trim(), nextBtn);
+                        }
+                    };
+                    iframe.src = cleanUrl;
                 }
-                highlightServerBtn(btn);
             };
 
-            // 🚀 SERVER 3 (Direct Upstream Priority + Custom Artplayer + Multi-Audio + OP/ED Skip)
+            // एपिसोड के डेटाबेस में पहले से मौजूद सर्वरों में से अपने-आप पहला सर्वर उठाकर चलाना
+            window.autoPlayFromExistingServer = function(resetTried = false) {
+                if (resetTried) triedUrls.clear();
+                const btns = getExistingServerButtons();
+                const firstBtn = btns.find(b => (b.getAttribute('data-server-url') || '').trim());
+                if (firstBtn) {
+                    window.changeServer((firstBtn.getAttribute('data-server-url') || '').trim(), firstBtn);
+                }
+            };
+
+            // 🚀 SERVER 3 (पहले से मौजूद सर्वरों के लिंक्स से Worker के ज़रिए .m3u8 निकालकर अपने प्लेयर में चलाना)
             window.activateServer3 = async function(btn) {
                 const iframe = document.getElementById('videoIframe');
                 const artBox = document.getElementById('artplayerContainer');
@@ -561,15 +751,14 @@
                 `;
 
                 const rawSources = [];
-                document.querySelectorAll('.server-btn[data-server-url]').forEach(el => {
-                    const u = el.getAttribute('data-server-url');
+                getExistingServerButtons().forEach(el => {
+                    const u = (el.getAttribute('data-server-url') || '').trim();
                     if (u && !rawSources.includes(u)) rawSources.push(u);
                 });
                 if (epPageUrl && !rawSources.includes(epPageUrl)) {
                     rawSources.push(epPageUrl);
                 }
 
-                // Direct upstream hosts first so we bypass gateway pages whenever a direct host URL exists
                 const isDirectHost = (u) => /rubystm|nuvorel|streamruby|rubyvid|ravok\.buzz/i.test(u);
                 const epSources = [
                     ...rawSources.filter(isDirectHost),
@@ -639,7 +828,6 @@
 
                     artBox.innerHTML = '';
 
-                    // 🎵 OP (शुरू का गाना) और ED (आखिर का गाना) टाइमिंग
                     const ts = data.timestamps || {};
                     const hasCustomEd = ts.outro_start !== undefined || ts.ed_start !== undefined;
 
@@ -997,8 +1185,7 @@
                     const newIframe = iframe.cloneNode(true);
                     iframe.parentNode.replaceChild(newIframe, iframe);
                 }
-                const firstBtn = document.querySelector('.server-btn[data-server-url]');
-                if (firstBtn) firstBtn.click();
+                window.autoPlayFromExistingServer(true);
             });
 
             window.switchTab = function(tabName, btn) {
