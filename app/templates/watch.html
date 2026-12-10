@@ -77,6 +77,12 @@
     .yt-dtap-badge.show { opacity: 1; }
 </style>
 
+{% set cur_season_num = current_season.season_number if current_season else 1 %}
+{% set cur_ep_raw_title = (current_ep.title or '')|string %}
+{% set cur_ep_x_parts = cur_ep_raw_title.split('x') %}
+{% set cur_ep_parsed_num = cur_ep_x_parts[1]|trim if ('x' in cur_ep_raw_title and cur_ep_x_parts|length == 2 and cur_ep_x_parts[1]|trim.isdigit()) else '' %}
+{% set active_ep_num = ep_number if ep_number is not none else (current_ep.ep_num if current_ep and current_ep.ep_num else (cur_ep_parsed_num if cur_ep_parsed_num else 1)) %}
+
 <div class="watch-page">
 
     <!-- 🛠️ HIDDEN DATA -->
@@ -85,15 +91,16 @@
          data-title="{{ anime.title }}"
          data-image="{{ anime.image }}"
          data-genres="{{ genres_text }}" 
-         data-ep-title="{{ current_ep.title if current_ep and current_ep.title else 'Episode 1' }}"
+         data-ep-title="{{ current_ep.title if current_ep and current_ep.title else 'Episode ' ~ active_ep_num }}"
          data-ep-url="{{ current_ep.url if current_ep and current_ep.url else '' }}"
-         data-season="{{ current_season.season_number if current_season else 1 }}"
-         data-ep-num="{{ ep_number if ep_number is not none else 1 }}"
+         data-season="{{ cur_season_num }}"
+         data-ep-num="{{ active_ep_num }}"
          data-next-ep="{{ next_ep_num if next_ep_num is not none else '' }}">
     </div>
 
-    {% if ep_number is not none and current_ep and current_ep.video_url %}
-    
+    {% if current_ep and (current_ep.video_url or (current_ep.servers and current_ep.servers|length > 0)) %}
+    {% set initial_video_url = current_ep.video_url if current_ep.video_url else current_ep.servers[0].url %}
+
     <!-- 🛠️ ADSTERRA BANNER AD -->
     <div style="display: flex; justify-content: center; align-items: center; width: 100%; padding: 10px 0; margin-bottom: 5px;">
         <script>
@@ -111,7 +118,7 @@
     <!-- 🟢 VIDEO PLAYER SECTION 🟢 -->
     <div class="video-section-wrapper" id="videoSectionWrapper">
         <div class="video-player-crunchy" id="mainVideoPlayer" style="position: relative;">
-            <iframe id="videoIframe" src="{{ current_ep.video_url }}"
+            <iframe id="videoIframe" src="{{ initial_video_url }}"
                     width="100%"
                     height="100%"
                     frameborder="0"
@@ -123,7 +130,7 @@
         </div>
         <div class="video-info-bar">
             <span class="video-info-title">{{ anime.title }}</span>
-            <span class="video-info-meta">Season {{ current_season.season_number if current_season else 1 }} • Episode {{ ep_number }}</span>
+            <span class="video-info-meta">Season {{ cur_season_num }} • Episode {{ active_ep_num }}</span>
         </div>
     </div>
 
@@ -146,7 +153,7 @@
             </button>
             {% endfor %}
         {% else %}
-            <button class="server-btn" data-server-url="{{ current_ep.video_url }}" onclick="window.changeServer('{{ current_ep.video_url }}', this)">
+            <button class="server-btn" data-server-url="{{ initial_video_url }}" onclick="window.changeServer('{{ initial_video_url }}', this)">
                 <i class="fas fa-server"></i> Server 1
             </button>
         {% endif %}
@@ -177,7 +184,7 @@
             <p class="hero-description">{{ description }}</p>
 
             <div class="hero-action-buttons">
-                <a href="/watch/{{ anime.id }}/{{ current_season.season_number if current_season else 1 }}/1" class="btn-watch-hero">
+                <a href="/watch/{{ anime.id }}/{{ cur_season_num }}/1" class="btn-watch-hero">
                     <i class="fas fa-play"></i> Watch Now
                 </a>
                 <button onclick="toggleWatchlist()" id="watchlist-btn" class="btn-watch-hero btn-outline-hero">
@@ -201,7 +208,7 @@
         <div class="season-dropdown-wrapper" id="seasonWrapper">
             <button class="season-toggle-btn" onclick="event.preventDefault(); event.stopPropagation(); window.toggleSeasonDropdown();" type="button">
                 <i class="fas fa-layer-group"></i>
-                <span>Season {{ current_season.season_number if current_season else 1 }}</span>
+                <span>Season {{ cur_season_num }}</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
             <span class="total-eps-label">Total {{ current_season.episodes|length if current_season else 0 }} Episodes</span>
@@ -217,7 +224,7 @@
                         <strong>Season {{ season.season_number }}</strong>
                         <span>{{ season.episodes|length }} Episodes</span>
                     </div>
-                    {% if current_season and current_season.season_number|string == season.season_number|string %}
+                    {% if cur_season_num|string == season.season_number|string %}
                     <i class="fas fa-check check-icon"></i>
                     {% endif %}
                 </a>
@@ -229,12 +236,17 @@
         {% if episodes %}
         <div class="episodes-list-crunchy">
             {% for episode in episodes %}
-            {% set ep_num = loop.index %}
-            {% set db_ep_num = episode.ep_num if episode.ep_num else ep_num %}
+            {% set ep_index_num = loop.index %}
+            {% set raw_title = (episode.title or '')|string %}
+            {% set x_parts = raw_title.split('x') %}
+            {% set parsed_x_num = x_parts[1]|trim if ('x' in raw_title and x_parts|length == 2 and x_parts[1]|trim.isdigit()) else '' %}
+            {% set target_ep_num = episode.ep_num if episode.ep_num else (parsed_x_num if parsed_x_num else ep_index_num) %}
+            {% set display_ep_label = parsed_x_num if parsed_x_num else (episode.ep_num if episode.ep_num else ep_index_num) %}
+            {% set is_current_ep = (active_ep_num|string == target_ep_num|string) or (current_ep and current_ep.url and episode.url and current_ep.url == episode.url) %}
             
-            <div class="ep-card-new {% if current_ep and current_ep.title == episode.title and current_ep.video_url == episode.video_url %}active{% endif %}">
+            <div class="ep-card-new {% if is_current_ep %}active{% endif %}">
                 <div class="ep-thumb-new">
-                    <img src="{{ anime.image }}" alt="Episode {{ ep_num }}">
+                    <img src="{{ anime.image }}" alt="Episode {{ display_ep_label }}">
                     <div class="play-overlay-new">
                         <i class="fas fa-play"></i>
                     </div>
@@ -242,13 +254,13 @@
 
                 <div class="ep-details-new">
                     <div class="ep-title-row-new">
-                        <span class="ep-num-new">{{ loop.index }}.</span>
-                        <span class="ep-name-new">Episode {{ ep_num }}</span>
+                        <span class="ep-num-new">{{ display_ep_label }}.</span>
+                        <span class="ep-name-new">Episode {{ display_ep_label }}</span>
                     </div>
                     <div class="ep-meta-row-new">
                         <span><i class="far fa-clock"></i> 24m</span>
                         <span class="meta-divider">|</span>
-                        <span>Season {{ current_season.season_number if current_season else 1 }}</span>
+                        <span>Season {{ cur_season_num }}</span>
                     </div>
                     <div class="ep-tag-new">
                         <i class="fas fa-language"></i> Multi Audio
@@ -256,7 +268,7 @@
                 </div>
 
                 <div class="ep-action-new">
-                    <a href="/watch/{{ anime.id }}/{{ current_season.season_number if current_season else 1 }}/{{ db_ep_num }}" class="play-btn-new">
+                    <a href="/watch/{{ anime.id }}/{{ cur_season_num }}/{{ target_ep_num }}" class="play-btn-new">
                         <i class="fas fa-play"></i>
                     </a>
                 </div>
@@ -270,17 +282,20 @@
         </div>
         {% endif %}
 
+        {% set resolved_prev_ep = prev_ep if prev_ep is defined and prev_ep else prev_ep_num %}
+        {% set resolved_next_ep = next_ep if next_ep is defined and next_ep else next_ep_num %}
+
         <div class="episode-nav-bottom">
-            {% if prev_ep_num %}
-            <a href="/watch/{{ anime.id }}/{{ current_season.season_number if current_season else 1 }}/{{ prev_ep_num }}" class="nav-btn-bottom">« Previous</a>
+            {% if resolved_prev_ep %}
+            <a href="/watch/{{ anime.id }}/{{ cur_season_num }}/{{ resolved_prev_ep }}" class="nav-btn-bottom">« Previous</a>
             {% else %}
             <span class="nav-btn-bottom disabled">« Previous</span>
             {% endif %}
 
-            <span class="current-ep-label">Episode {{ ep_number if ep_number is not none else 1 }}</span>
+            <span class="current-ep-label">Episode {{ active_ep_num }}</span>
 
-            {% if next_ep_num %}
-            <a href="/watch/{{ anime.id }}/{{ current_season.season_number if current_season else 1 }}/{{ next_ep_num }}" class="nav-btn-bottom">Next »</a>
+            {% if resolved_next_ep %}
+            <a href="/watch/{{ anime.id }}/{{ cur_season_num }}/{{ resolved_next_ep }}" class="nav-btn-bottom">Next »</a>
             {% else %}
             <span class="nav-btn-bottom disabled">Next »</span>
             {% endif %}
@@ -370,7 +385,6 @@
     (function() {
         const CF_WORKER_URL = "https://animenest-stream.manojbarai37652o.workers.dev";
         let activeArtPlayer = null;
-        const triedUrls = new Set();
 
         const AUDIO_LANG_ICON = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;">
             <path d="M5 8l6 6"/>
@@ -388,960 +402,750 @@
         };
 
         const metaData = document.getElementById('animeMetaData');
-        
-        if (metaData) {
-            const animeData = {
-                id: metaData.dataset.id,
-                title: metaData.dataset.title,
-                image: metaData.dataset.image
-            };
-            
-            const epNumFromUrl = metaData.dataset.epNum || '1';
-            const nextEpNum = metaData.dataset.nextEp || '';
-            const epPageUrl = (metaData.dataset.epUrl || '').trim();
-            const currentEp = {
-                title: metaData.dataset.epTitle,
-                num: epNumFromUrl
-            };
-            
-            const animeId = metaData.dataset.id;
-            const currentSeason = metaData.dataset.season;
-            const animeGenres = metaData.dataset.genres;
+        if (!metaData) return;
 
-            function getExistingServerButtons() {
-                return Array.from(document.querySelectorAll('.server-btn[data-server-url]'));
+        const animeData = {
+            id: metaData.dataset.id,
+            title: metaData.dataset.title,
+            image: metaData.dataset.image
+        };
+
+        const epNumFromUrl = metaData.dataset.epNum || '1';
+        const nextEpNum = metaData.dataset.nextEp || '';
+        const epPageUrl = (metaData.dataset.epUrl || '').trim();
+        const currentEp = {
+            title: metaData.dataset.epTitle,
+            num: epNumFromUrl
+        };
+
+        const animeId = metaData.dataset.id;
+        const currentSeason = metaData.dataset.season;
+        const animeGenres = metaData.dataset.genres;
+
+        function highlightServerBtn(btn) {
+            document.querySelectorAll('.server-btn').forEach(b => {
+                b.classList.remove('active');
+                b.style.background = 'rgba(255, 255, 255, 0.05)';
+                b.style.color = '#aaa';
+                b.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                b.style.boxShadow = 'none';
+            });
+            if (btn) {
+                btn.classList.add('active');
+                btn.style.background = '#a855f7';
+                btn.style.color = '#fff';
+                btn.style.borderColor = '#a855f7';
+                btn.style.boxShadow = '0 0 15px rgba(168, 85, 247, 0.4)';
             }
+        }
 
-            // एपिसोड में पहले से मौजूद सर्वरों में से अगला उपलब्ध सर्वर ढूँढना
-            function findNextExistingServer(excludeUrl = '') {
-                if (excludeUrl) triedUrls.add(excludeUrl);
-                const btns = getExistingServerButtons();
-                return btns.find(b => {
-                    const u = (b.getAttribute('data-server-url') || '').trim();
-                    return u && !triedUrls.has(u);
-                }) || null;
+        function showPlayerError(artBox, message) {
+            if (activeArtPlayer) {
+                activeArtPlayer.destroy(false);
+                activeArtPlayer = null;
             }
+            artBox.style.display = 'block';
+            artBox.innerHTML = `
+                <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0f19;color:#fff;gap:10px;padding:16px;text-align:center;font-size:14px;">
+                    <i class="fas fa-exclamation-circle" style="font-size:28px;color:#f87171;"></i>
+                    <span style="color:#fca5a5;font-weight:600;max-width:90%;">${message}</span>
+                </div>
+            `;
+        }
 
-            function highlightServerBtn(btn) {
-                const btns = document.querySelectorAll('.server-btn');
-                btns.forEach(b => {
-                    b.classList.remove('active');
-                    b.style.background = 'rgba(255, 255, 255, 0.05)';
-                    b.style.color = '#aaa';
-                    b.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-                    b.style.boxShadow = 'none';
-                });
-                if (btn) {
-                    btn.classList.add('active');
-                    btn.style.background = '#a855f7';
-                    btn.style.color = '#fff';
-                    btn.style.borderColor = '#a855f7';
-                    btn.style.boxShadow = '0 0 15px rgba(168, 85, 247, 0.4)';
+        function setAudioLanguageButton(art, selectorList, onSelectHandler) {
+            if (!art || !selectorList || selectorList.length === 0) return;
+            try {
+                if (art.controls['audio-lang']) {
+                    art.controls.remove('audio-lang');
                 }
+            } catch (_) {}
+
+            art.controls.add({
+                name: 'audio-lang',
+                position: 'right',
+                index: 35,
+                html: AUDIO_LANG_ICON,
+                tooltip: 'Audio Language',
+                selector: selectorList,
+                onSelect: function (item) {
+                    if (typeof onSelectHandler === 'function') {
+                        onSelectHandler(item);
+                    }
+                    return AUDIO_LANG_ICON;
+                },
+            });
+        }
+
+        function attachInsideDoubleTap(art, container) {
+            let lastTapTime = 0;
+            let lastTapX = 0;
+            let badgeTimer = null;
+
+            const badge = document.createElement('div');
+            badge.className = 'yt-dtap-badge';
+            container.appendChild(badge);
+
+            function showBadge(text, zone) {
+                badge.textContent = text;
+                badge.classList.remove('left', 'center', 'right');
+                badge.classList.add(zone, 'show');
+                clearTimeout(badgeTimer);
+                badgeTimer = setTimeout(() => {
+                    badge.classList.remove('show');
+                }, 550);
             }
 
-            function showPlayerError(artBox, message, currentUrl = '') {
-                if (activeArtPlayer) {
-                    activeArtPlayer.destroy(false);
-                    activeArtPlayer = null;
-                }
-                const nextBtn = findNextExistingServer(currentUrl);
-                if (nextBtn) {
-                    const nextUrl = (nextBtn.getAttribute('data-server-url') || '').trim();
-                    window.changeServer(nextUrl, nextBtn);
+            container.addEventListener('pointerup', (e) => {
+                if (e.target.closest('.art-controls, .art-setting, .art-layer, .skip-song-floating, button')) {
                     return;
                 }
-                artBox.style.display = 'block';
-                artBox.innerHTML = `
-                    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0f19;color:#fff;gap:10px;padding:16px;text-align:center;font-size:14px;">
-                        <i class="fas fa-exclamation-circle" style="font-size:28px;color:#f87171;"></i>
-                        <span style="color:#fca5a5;font-weight:600;max-width:90%;">${message}</span>
-                        <button type="button" onclick="window.autoPlayFromExistingServer(true)" style="margin-top:6px;background:#a855f7;color:#fff;border:none;padding:8px 18px;border-radius:8px;cursor:pointer;font-weight:600;font-size:13px;">
-                            फिर से चलाएं
-                        </button>
-                    </div>
-                `;
-            }
+                const rect = container.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const now = Date.now();
+                const isDoubleTap = (now - lastTapTime < 300) && (Math.abs(x - lastTapX) < 90);
 
-            function setAudioLanguageButton(art, selectorList, onSelectHandler) {
-                if (!art || !selectorList || selectorList.length === 0) return;
-                try {
-                    if (art.controls['audio-lang']) {
-                        art.controls.remove('audio-lang');
-                    }
-                } catch (_) {}
-
-                art.controls.add({
-                    name: 'audio-lang',
-                    position: 'right',
-                    index: 35,
-                    html: AUDIO_LANG_ICON,
-                    tooltip: 'Audio Language',
-                    selector: selectorList,
-                    onSelect: function (item) {
-                        if (typeof onSelectHandler === 'function') {
-                            onSelectHandler(item);
-                        }
-                        return AUDIO_LANG_ICON;
-                    },
-                });
-            }
-
-            // 👆 प्लेयर के अंदर डबल टैप (Left -10s, Center Play/Pause, Right +10s)
-            function attachInsideDoubleTap(art, container) {
-                let lastTapTime = 0;
-                let lastTapX = 0;
-                let badgeTimer = null;
-
-                const badge = document.createElement('div');
-                badge.className = 'yt-dtap-badge';
-                container.appendChild(badge);
-
-                function showBadge(text, zone) {
-                    badge.textContent = text;
-                    badge.classList.remove('left', 'center', 'right');
-                    badge.classList.add(zone, 'show');
-                    clearTimeout(badgeTimer);
-                    badgeTimer = setTimeout(() => {
-                        badge.classList.remove('show');
-                    }, 550);
-                }
-
-                container.addEventListener('pointerup', (e) => {
-                    if (e.target.closest('.art-controls, .art-setting, .art-layer, .skip-song-floating, button')) {
-                        return;
-                    }
-                    const rect = container.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const now = Date.now();
-                    const isDoubleTap = (now - lastTapTime < 300) && (Math.abs(x - lastTapX) < 90);
-
-                    if (isDoubleTap) {
-                        const ratio = x / rect.width;
-                        if (ratio < 0.35) {
-                            art.seek = Math.max(0, art.currentTime - 10);
-                            showBadge('⏪ -10s', 'left');
-                        } else if (ratio > 0.65) {
-                            const maxDur = art.duration > 0 ? art.duration : art.currentTime + 10;
-                            art.seek = Math.min(maxDur, art.currentTime + 10);
-                            showBadge('⏩ +10s', 'right');
-                        } else {
-                            art.toggle();
-                            showBadge(art.playing ? '⏸ Pause' : '▶ Play', 'center');
-                        }
-                        lastTapTime = 0;
+                if (isDoubleTap) {
+                    const ratio = x / rect.width;
+                    if (ratio < 0.35) {
+                        art.seek = Math.max(0, art.currentTime - 10);
+                        showBadge('⏪ -10s', 'left');
+                    } else if (ratio > 0.65) {
+                        const maxDur = art.duration > 0 ? art.duration : art.currentTime + 10;
+                        art.seek = Math.min(maxDur, art.currentTime + 10);
+                        showBadge('⏩ +10s', 'right');
                     } else {
-                        lastTapTime = now;
-                        lastTapX = x;
+                        art.toggle();
+                        showBadge(art.playing ? '⏸ Pause' : '▶ Play', 'center');
                     }
+                    lastTapTime = 0;
+                } else {
+                    lastTapTime = now;
+                    lastTapX = x;
+                }
+            });
+        }
+
+        function launchM3u8InArtPlayer(artBox, streamData, fallbackRefUrl) {
+            const workerBase = CF_WORKER_URL.replace(/\/$/, '');
+            const refUrl = streamData.embed_url || fallbackRefUrl || 'https://ravok.buzz/';
+            const buildManifestUrl = (rawM3u8) =>
+                `${workerBase}/manifest?url=${encodeURIComponent(rawM3u8)}&cookie=${encodeURIComponent(streamData.cookie_str || '')}&ref=${encodeURIComponent(refUrl)}`;
+
+            const workerAudioTracks = Array.isArray(streamData.audio_tracks) ? streamData.audio_tracks : [];
+            const prefLang = (localStorage.getItem('animeNestPrefAudio') || '').toLowerCase();
+
+            let initialStreamUrl = buildManifestUrl(streamData.m3u8_url);
+            let defaultWorkerIdx = 0;
+
+            if (workerAudioTracks.length > 1) {
+                if (prefLang) {
+                    const matched = workerAudioTracks.findIndex(t =>
+                        (t.name || '').toLowerCase().includes(prefLang)
+                    );
+                    if (matched !== -1) defaultWorkerIdx = matched;
+                }
+                if (workerAudioTracks[defaultWorkerIdx] && workerAudioTracks[defaultWorkerIdx].url) {
+                    initialStreamUrl = buildManifestUrl(workerAudioTracks[defaultWorkerIdx].url);
+                }
+            }
+
+            let pendingSeekTime = 0;
+            let pendingAutoPlay = true;
+
+            artBox.innerHTML = '';
+
+            const ts = streamData.timestamps || {};
+            const hasCustomEd = ts.outro_start !== undefined || ts.ed_start !== undefined;
+
+            const opStart = Number(ts.intro_start ?? ts.op_start ?? 0);
+            const opEnd = Number(ts.intro_end ?? ts.op_end ?? 90);
+            const edStartRaw = Number(ts.outro_start ?? ts.ed_start ?? -1);
+            const edEndRaw = Number(ts.outro_end ?? ts.ed_end ?? -1);
+
+            let autoSkipSongs = localStorage.getItem('animeNestAutoSkipSongs') === '1';
+
+            const skipSongBtn = document.createElement('button');
+            skipSongBtn.className = 'skip-song-floating';
+            artBox.appendChild(skipSongBtn);
+
+            let activeSkipTarget = null;
+
+            function getActiveSongSkip(curTime, duration) {
+                if (opEnd > opStart && curTime >= opStart && curTime < opEnd) {
+                    return { label: 'Skip OP', targetTime: opEnd, notice: '⏭️ Opening Song Skipped' };
+                }
+                let edStart = edStartRaw;
+                let edEnd = edEndRaw;
+                if (!hasCustomEd && duration > 150) {
+                    edStart = Math.max(opEnd + 10, duration - 90);
+                    edEnd = duration;
+                } else if (hasCustomEd && edStart >= 0 && (edEnd <= edStart) && duration > edStart) {
+                    edEnd = duration;
+                }
+                if (edStart >= 0 && edEnd > edStart && curTime >= edStart && curTime < edEnd) {
+                    return { label: 'Skip ED', targetTime: edEnd, notice: '⏭️ Ending Song Skipped' };
+                }
+                return null;
+            }
+
+            const resumeKey = `animeNest_resume_${animeId}_${currentSeason}_${epNumFromUrl}`;
+            const savedTime = parseFloat(localStorage.getItem(resumeKey) || '0');
+
+            function syncHlsAudioTracks(hls, art) {
+                if (workerAudioTracks.length > 1) return;
+                const tracks = hls.audioTracks || [];
+                if (tracks.length > 1) {
+                    let matchedIdx = hls.audioTrack >= 0 ? hls.audioTrack : 0;
+                    if (prefLang) {
+                        const found = tracks.findIndex(t =>
+                            ((t.name || '') + ' ' + (t.lang || '')).toLowerCase().includes(prefLang)
+                        );
+                        if (found !== -1) {
+                            hls.audioTrack = found;
+                            matchedIdx = found;
+                        }
+                    }
+                    const audios = tracks.map((track, idx) => ({
+                        default: idx === matchedIdx,
+                        html: track.name || track.lang || `Audio ${idx + 1}`,
+                        trackId: idx,
+                    }));
+                    setAudioLanguageButton(art, audios, function (item) {
+                        hls.audioTrack = item.trackId;
+                        localStorage.setItem('animeNestPrefAudio', item.html.toLowerCase());
+                        art.notice.show = `Audio: ${item.html}`;
+                    });
+                } else if (!art.controls['audio-lang']) {
+                    const singleLabel = (tracks[0] && (tracks[0].name || tracks[0].lang)) || 'Default Audio';
+                    setAudioLanguageButton(
+                        art,
+                        [{ default: true, html: singleLabel }],
+                        function (item) {
+                            art.notice.show = `Audio: ${item.html}`;
+                        }
+                    );
+                }
+            }
+
+            activeArtPlayer = new Artplayer({
+                container: artBox,
+                url: initialStreamUrl,
+                type: 'm3u8',
+                poster: animeData.image,
+                autoplay: true,
+                setting: true,
+                playbackRate: false,
+                aspectRatio: false,
+                fullscreen: true,
+                fullscreenWeb: true,
+                pip: false,
+                fastForward: false,
+                lock: false,
+                theme: '#a855f7',
+                settings: [
+                    {
+                        html: 'Auto Skip OP/ED',
+                        switch: autoSkipSongs,
+                        onSwitch: function (item) {
+                            autoSkipSongs = !item.switch;
+                            localStorage.setItem('animeNestAutoSkipSongs', autoSkipSongs ? '1' : '0');
+                            return autoSkipSongs;
+                        },
+                    },
+                ],
+                customType: {
+                    m3u8: function (video, url, art) {
+                        if (Hls.isSupported()) {
+                            if (art.hls) {
+                                art.hls.destroy();
+                                art.hls = null;
+                            }
+                            const hls = new Hls({
+                                maxBufferLength: 30,
+                                maxMaxBufferLength: 60,
+                                startLevel: -1
+                            });
+                            hls.loadSource(url);
+                            hls.attachMedia(video);
+                            art.hls = hls;
+
+                            hls.on(Hls.Events.ERROR, function (event, errData) {
+                                if (errData && errData.fatal) {
+                                    const code = errData.response ? ` (HTTP ${errData.response.code})` : '';
+                                    showPlayerError(artBox, `वीडियो स्ट्रीम लोड नहीं हो सकी: ${errData.details}${code}`);
+                                }
+                            });
+
+                            hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, function () {
+                                syncHlsAudioTracks(hls, art);
+                            });
+
+                            hls.on(Hls.Events.MANIFEST_PARSED, function () {
+                                if (pendingSeekTime > 0) {
+                                    video.currentTime = pendingSeekTime;
+                                    pendingSeekTime = 0;
+                                    if (pendingAutoPlay) video.play().catch(() => {});
+                                }
+                                if (hls.levels && hls.levels.length > 1) {
+                                    const qualities = hls.levels.map((lvl, idx) => ({
+                                        html: lvl.height ? `${lvl.height}p` : `Level ${idx + 1}`,
+                                        level: idx,
+                                    }));
+                                    qualities.unshift({ default: true, html: 'Auto', level: -1 });
+                                    try { art.setting.remove('quality'); } catch (_) {}
+                                    art.setting.add({
+                                        name: 'quality',
+                                        html: 'Quality',
+                                        tooltip: 'Auto',
+                                        selector: qualities,
+                                        onSelect: function (item) {
+                                            hls.currentLevel = item.level;
+                                            return item.html;
+                                        },
+                                    });
+                                }
+                                syncHlsAudioTracks(hls, art);
+                            });
+                        } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                            video.src = url;
+                        }
+                    },
+                },
+            });
+
+            attachInsideDoubleTap(activeArtPlayer, artBox);
+
+            if (workerAudioTracks.length > 1) {
+                const langSelector = workerAudioTracks.map((track, idx) => ({
+                    default: idx === defaultWorkerIdx,
+                    html: track.name || `Audio ${idx + 1}`,
+                    streamUrl: buildManifestUrl(track.url),
+                }));
+
+                setAudioLanguageButton(activeArtPlayer, langSelector, function (item) {
+                    pendingSeekTime = activeArtPlayer.currentTime;
+                    pendingAutoPlay = activeArtPlayer.playing;
+                    localStorage.setItem('animeNestPrefAudio', item.html.toLowerCase());
+                    activeArtPlayer.switchUrl(item.streamUrl);
+                    activeArtPlayer.notice.show = `Audio: ${item.html}`;
                 });
             }
 
-            // तुम्हारे खुद के Artplayer + Hls.js प्लेयर में किसी भी सीधे/m3u8 लिंक को चलाने का फंक्शन
-            function playInOwnArtPlayer(streamUrl, posterUrl, refUrlForManifest = '', cookieStrForManifest = '') {
-                const iframe = document.getElementById('videoIframe');
-                const artBox = document.getElementById('artplayerContainer');
-                if (!artBox) return;
+            activeArtPlayer.on('ready', () => {
+                if (savedTime > 10 && savedTime < (activeArtPlayer.duration - 20)) {
+                    activeArtPlayer.seek = savedTime;
+                    activeArtPlayer.notice.show = `Resumed from ${Math.floor(savedTime / 60)}m ${Math.floor(savedTime % 60)}s`;
+                }
+            });
 
+            let lastSaved = 0;
+            activeArtPlayer.on('video:timeupdate', () => {
+                const cur = activeArtPlayer.currentTime;
+                const dur = activeArtPlayer.duration || 0;
+                if (Math.abs(cur - lastSaved) >= 5) {
+                    lastSaved = cur;
+                    localStorage.setItem(resumeKey, String(cur));
+                }
+                const songSkip = getActiveSongSkip(cur, dur);
+                activeSkipTarget = songSkip;
+                if (songSkip) {
+                    if (autoSkipSongs) {
+                        activeArtPlayer.seek = songSkip.targetTime;
+                        activeArtPlayer.notice.show = songSkip.notice;
+                        skipSongBtn.style.display = 'none';
+                    } else {
+                        skipSongBtn.innerHTML = `<i class="fas fa-forward"></i> ${songSkip.label}`;
+                        skipSongBtn.style.display = 'inline-flex';
+                    }
+                } else {
+                    skipSongBtn.style.display = 'none';
+                }
+            });
+
+            skipSongBtn.onclick = () => {
+                if (activeSkipTarget && activeArtPlayer) {
+                    const dur = activeArtPlayer.duration || 0;
+                    const target = dur > 0 ? Math.min(dur, activeSkipTarget.targetTime) : activeSkipTarget.targetTime;
+                    activeArtPlayer.seek = target;
+                    activeArtPlayer.notice.show = activeSkipTarget.notice;
+                    skipSongBtn.style.display = 'none';
+                }
+            };
+
+            activeArtPlayer.on('video:ended', () => {
+                localStorage.removeItem(resumeKey);
+                if (nextEpNum) {
+                    activeArtPlayer.notice.show = '⏭️ Next Episode 3 सेकंड में चल रहा है...';
+                    setTimeout(() => {
+                        window.location.href = `/watch/${animeId}/${currentSeason}/${nextEpNum}`;
+                    }, 3000);
+                }
+            });
+        }
+
+        // 🟢 IFRAME SERVER MODE (क्लिक करने पर सीधे वही iframe लोड होगा, कोई ऑटो-स्विच नहीं)
+        window.changeServer = function(url, btn) {
+            const iframe = document.getElementById('videoIframe');
+            const artBox = document.getElementById('artplayerContainer');
+            const cleanUrl = (url || '').trim();
+
+            highlightServerBtn(btn);
+
+            if (/\.m3u8($|\?)/i.test(cleanUrl)) {
                 if (iframe) {
                     iframe.src = 'about:blank';
                     iframe.style.display = 'none';
-                }
-                if (activeArtPlayer) {
-                    activeArtPlayer.destroy(false);
-                    activeArtPlayer = null;
-                }
-
-                artBox.style.display = 'block';
-                artBox.innerHTML = '';
-
-                const workerBase = CF_WORKER_URL.replace(/\/$/, '');
-                const finalUrl = refUrlForManifest
-                    ? `${workerBase}/manifest?url=${encodeURIComponent(streamUrl)}&cookie=${encodeURIComponent(cookieStrForManifest)}&ref=${encodeURIComponent(refUrlForManifest)}`
-                    : streamUrl;
-
-                const resumeKey = `animeNest_resume_${animeId}_${currentSeason}_${epNumFromUrl}`;
-                const savedTime = parseFloat(localStorage.getItem(resumeKey) || '0');
-                let autoSkipSongs = localStorage.getItem('animeNestAutoSkipSongs') === '1';
-
-                const skipSongBtn = document.createElement('button');
-                skipSongBtn.className = 'skip-song-floating';
-                artBox.appendChild(skipSongBtn);
-
-                activeArtPlayer = new Artplayer({
-                    container: artBox,
-                    url: finalUrl,
-                    type: 'm3u8',
-                    poster: posterUrl || animeData.image,
-                    autoplay: true,
-                    setting: true,
-                    playbackRate: false,
-                    aspectRatio: false,
-                    fullscreen: true,
-                    fullscreenWeb: true,
-                    pip: false,
-                    fastForward: false,
-                    lock: false,
-                    theme: '#a855f7',
-                    settings: [
-                        {
-                            html: 'Auto Skip OP/ED',
-                            switch: autoSkipSongs,
-                            onSwitch: function (item) {
-                                autoSkipSongs = !item.switch;
-                                localStorage.setItem('animeNestAutoSkipSongs', autoSkipSongs ? '1' : '0');
-                                return autoSkipSongs;
-                            },
-                        },
-                    ],
-                    customType: {
-                        m3u8: function (video, url, art) {
-                            if (Hls.isSupported()) {
-                                if (art.hls) {
-                                    art.hls.destroy();
-                                    art.hls = null;
-                                }
-                                const hls = new Hls({
-                                    maxBufferLength: 30,
-                                    maxMaxBufferLength: 60,
-                                    startLevel: -1
-                                });
-                                hls.loadSource(url);
-                                hls.attachMedia(video);
-                                art.hls = hls;
-
-                                hls.on(Hls.Events.ERROR, function (event, errData) {
-                                    if (errData && errData.fatal) {
-                                        const code = errData.response ? ` (HTTP ${errData.response.code})` : '';
-                                        showPlayerError(artBox, `वीडियो स्ट्रीम लोड नहीं हो सकी: ${errData.details}${code}`, streamUrl);
-                                    }
-                                });
-
-                                hls.on(Hls.Events.MANIFEST_PARSED, function () {
-                                    if (hls.levels && hls.levels.length > 1) {
-                                        const qualities = hls.levels.map((lvl, idx) => ({
-                                            html: lvl.height ? `${lvl.height}p` : `Level ${idx + 1}`,
-                                            level: idx,
-                                        }));
-                                        qualities.unshift({ default: true, html: 'Auto', level: -1 });
-                                        try { art.setting.remove('quality'); } catch (_) {}
-                                        art.setting.add({
-                                            name: 'quality',
-                                            html: 'Quality',
-                                            tooltip: 'Auto',
-                                            selector: qualities,
-                                            onSelect: function (item) {
-                                                hls.currentLevel = item.level;
-                                                return item.html;
-                                            },
-                                        });
-                                    }
-                                });
-                            } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-                                video.src = url;
-                            }
-                        },
-                    },
-                });
-
-                attachInsideDoubleTap(activeArtPlayer, artBox);
-
-                activeArtPlayer.on('ready', () => {
-                    if (savedTime > 10 && savedTime < (activeArtPlayer.duration - 20)) {
-                        activeArtPlayer.seek = savedTime;
-                        activeArtPlayer.notice.show = `Resumed from ${Math.floor(savedTime / 60)}m ${Math.floor(savedTime % 60)}s`;
-                    }
-                });
-
-                let lastSaved = 0;
-                activeArtPlayer.on('video:timeupdate', () => {
-                    const cur = activeArtPlayer.currentTime;
-                    if (Math.abs(cur - lastSaved) >= 5) {
-                        lastSaved = cur;
-                        localStorage.setItem(resumeKey, String(cur));
-                    }
-                });
-
-                activeArtPlayer.on('video:ended', () => {
-                    localStorage.removeItem(resumeKey);
-                    if (nextEpNum) {
-                        activeArtPlayer.notice.show = '⏭️ Next Episode 3 सेकंड में चल रहा है...';
-                        setTimeout(() => {
-                            window.location.href = `/watch/${animeId}/${currentSeason}/${nextEpNum}`;
-                        }, 3000);
-                    }
-                });
-            }
-
-            // 🟢 EXISTING SERVER MODE (पहले से मौजूद सर्वर से लिंक लेकर चलाना)
-            window.changeServer = function(url, btn) {
-                const iframe = document.getElementById('videoIframe');
-                const artBox = document.getElementById('artplayerContainer');
-                const cleanUrl = (url || '').trim();
-
-                if (!cleanUrl) {
-                    const nextBtn = findNextExistingServer('');
-                    if (nextBtn) {
-                        window.changeServer((nextBtn.getAttribute('data-server-url') || '').trim(), nextBtn);
-                    }
-                    return;
-                }
-
-                highlightServerBtn(btn);
-
-                // अगर पहले से मौजूद सर्वर लिंक सीधे .m3u8 है तो अपने Artplayer में चलाएं
-                if (/\.m3u8($|\?)/i.test(cleanUrl)) {
-                    playInOwnArtPlayer(cleanUrl, animeData.image);
-                    return;
-                }
-
-                if (activeArtPlayer) {
-                    activeArtPlayer.destroy(false);
-                    activeArtPlayer = null;
                 }
                 if (artBox) {
-                    artBox.style.display = 'none';
-                    artBox.innerHTML = '';
+                    artBox.style.display = 'block';
+                    launchM3u8InArtPlayer(artBox, { m3u8_url: cleanUrl, embed_url: epPageUrl || cleanUrl }, epPageUrl || cleanUrl);
                 }
-                if (iframe) {
-                    iframe.style.display = 'block';
-                    iframe.onerror = function() {
-                        const nextBtn = findNextExistingServer(cleanUrl);
-                        if (nextBtn) {
-                            window.changeServer((nextBtn.getAttribute('data-server-url') || '').trim(), nextBtn);
-                        }
-                    };
-                    iframe.src = cleanUrl;
-                }
-            };
-
-            // एपिसोड के डेटाबेस में पहले से मौजूद सर्वरों में से अपने-आप पहला सर्वर उठाकर चलाना
-            window.autoPlayFromExistingServer = function(resetTried = false) {
-                if (resetTried) triedUrls.clear();
-                const btns = getExistingServerButtons();
-                const firstBtn = btns.find(b => (b.getAttribute('data-server-url') || '').trim());
-                if (firstBtn) {
-                    window.changeServer((firstBtn.getAttribute('data-server-url') || '').trim(), firstBtn);
-                }
-            };
-
-            // 🚀 SERVER 3 (पहले से मौजूद सर्वरों के लिंक्स से Worker के ज़रिए .m3u8 निकालकर अपने प्लेयर में चलाना)
-            window.activateServer3 = async function(btn) {
-                const iframe = document.getElementById('videoIframe');
-                const artBox = document.getElementById('artplayerContainer');
-                if (!artBox) return;
-
-                highlightServerBtn(btn);
-
-                if (iframe) {
-                    iframe.src = 'about:blank';
-                    iframe.style.display = 'none';
-                }
-                if (activeArtPlayer) {
-                    activeArtPlayer.destroy(false);
-                    activeArtPlayer = null;
-                }
-
-                artBox.style.display = 'block';
-                artBox.innerHTML = `
-                    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0f19;color:#e9d5ff;gap:10px;padding:16px;text-align:center;font-size:14px;">
-                        <i class="fas fa-spinner fa-spin" style="font-size:28px;color:#a855f7;"></i>
-                        <span style="color:#e9d5ff;font-weight:600;">⚡ Server 3 (Ad-Free) लोड हो रहा है...</span>
-                    </div>
-                `;
-
-                const rawSources = [];
-                getExistingServerButtons().forEach(el => {
-                    const u = (el.getAttribute('data-server-url') || '').trim();
-                    if (u && !rawSources.includes(u)) rawSources.push(u);
-                });
-                if (epPageUrl && !rawSources.includes(epPageUrl)) {
-                    rawSources.push(epPageUrl);
-                }
-
-                const isDirectHost = (u) => /rubystm|nuvorel|streamruby|rubyvid|ravok\.buzz/i.test(u);
-                const epSources = [
-                    ...rawSources.filter(isDirectHost),
-                    ...rawSources.filter(u => !isDirectHost(u))
-                ];
-
-                try {
-                    if (typeof Artplayer === 'undefined' || typeof Hls === 'undefined') {
-                        throw new Error('Player script load nahi hui. Page refresh karein.');
-                    }
-
-                    const workerBase = CF_WORKER_URL.replace(/\/$/, '');
-                    let data = null;
-
-                    try {
-                        const wRes = await fetch(`${workerBase}/extract`, {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ urls: epSources })
-                        });
-                        const wJson = await wRes.json();
-                        if (wJson && wJson.ok && wJson.m3u8_url) data = wJson;
-                    } catch (_) {}
-
-                    if (!data) {
-                        const res = await fetch('/api/stream', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ urls: epSources })
-                        });
-                        const rawText = await res.text();
-                        try {
-                            data = JSON.parse(rawText);
-                        } catch (e) {
-                            throw new Error(`Server API error (${res.status})`);
-                        }
-                    }
-
-                    if (!data || !data.ok || !data.m3u8_url) {
-                        throw new Error((data && data.error) || 'Server 3 stream उपलब्ध नहीं है');
-                    }
-
-                    const refUrl = data.embed_url || epSources[0] || 'https://ravok.buzz/';
-                    const buildManifestUrl = (rawM3u8) =>
-                        `${workerBase}/manifest?url=${encodeURIComponent(rawM3u8)}&cookie=${encodeURIComponent(data.cookie_str || '')}&ref=${encodeURIComponent(refUrl)}`;
-
-                    const workerAudioTracks = Array.isArray(data.audio_tracks) ? data.audio_tracks : [];
-                    const prefLang = (localStorage.getItem('animeNestPrefAudio') || '').toLowerCase();
-
-                    let initialStreamUrl = buildManifestUrl(data.m3u8_url);
-                    let defaultWorkerIdx = 0;
-
-                    if (workerAudioTracks.length > 1) {
-                        if (prefLang) {
-                            const matched = workerAudioTracks.findIndex(t =>
-                                (t.name || '').toLowerCase().includes(prefLang)
-                            );
-                            if (matched !== -1) defaultWorkerIdx = matched;
-                        }
-                        if (workerAudioTracks[defaultWorkerIdx] && workerAudioTracks[defaultWorkerIdx].url) {
-                            initialStreamUrl = buildManifestUrl(workerAudioTracks[defaultWorkerIdx].url);
-                        }
-                    }
-
-                    let pendingSeekTime = 0;
-                    let pendingAutoPlay = true;
-
-                    artBox.innerHTML = '';
-
-                    const ts = data.timestamps || {};
-                    const hasCustomEd = ts.outro_start !== undefined || ts.ed_start !== undefined;
-
-                    const opStart = Number(ts.intro_start ?? ts.op_start ?? 0);
-                    const opEnd = Number(ts.intro_end ?? ts.op_end ?? 90);
-                    const edStartRaw = Number(ts.outro_start ?? ts.ed_start ?? -1);
-                    const edEndRaw = Number(ts.outro_end ?? ts.ed_end ?? -1);
-
-                    let autoSkipSongs = localStorage.getItem('animeNestAutoSkipSongs') === '1';
-
-                    const skipSongBtn = document.createElement('button');
-                    skipSongBtn.className = 'skip-song-floating';
-                    artBox.appendChild(skipSongBtn);
-
-                    let activeSkipTarget = null;
-
-                    function getActiveSongSkip(curTime, duration) {
-                        if (opEnd > opStart && curTime >= opStart && curTime < opEnd) {
-                            return {
-                                label: 'Skip OP',
-                                targetTime: opEnd,
-                                notice: '⏭️ Opening Song Skipped'
-                            };
-                        }
-
-                        let edStart = edStartRaw;
-                        let edEnd = edEndRaw;
-
-                        if (!hasCustomEd && duration > 150) {
-                            edStart = Math.max(opEnd + 10, duration - 90);
-                            edEnd = duration;
-                        } else if (hasCustomEd && edStart >= 0 && (edEnd <= edStart) && duration > edStart) {
-                            edEnd = duration;
-                        }
-
-                        if (edStart >= 0 && edEnd > edStart && curTime >= edStart && curTime < edEnd) {
-                            return {
-                                label: 'Skip ED',
-                                targetTime: edEnd,
-                                notice: '⏭️ Ending Song Skipped'
-                            };
-                        }
-
-                        return null;
-                    }
-
-                    const resumeKey = `animeNest_resume_${animeId}_${currentSeason}_${epNumFromUrl}`;
-                    const savedTime = parseFloat(localStorage.getItem(resumeKey) || '0');
-
-                    function syncHlsAudioTracks(hls, art) {
-                        if (workerAudioTracks.length > 1) return;
-
-                        const tracks = hls.audioTracks || [];
-                        if (tracks.length > 1) {
-                            let matchedIdx = hls.audioTrack >= 0 ? hls.audioTrack : 0;
-                            if (prefLang) {
-                                const found = tracks.findIndex(t =>
-                                    ((t.name || '') + ' ' + (t.lang || '')).toLowerCase().includes(prefLang)
-                                );
-                                if (found !== -1) {
-                                    hls.audioTrack = found;
-                                    matchedIdx = found;
-                                }
-                            }
-
-                            const audios = tracks.map((track, idx) => ({
-                                default: idx === matchedIdx,
-                                html: track.name || track.lang || `Audio ${idx + 1}`,
-                                trackId: idx,
-                            }));
-
-                            setAudioLanguageButton(art, audios, function (item) {
-                                hls.audioTrack = item.trackId;
-                                localStorage.setItem('animeNestPrefAudio', item.html.toLowerCase());
-                                art.notice.show = `Audio: ${item.html}`;
-                            });
-                        } else if (!art.controls['audio-lang']) {
-                            const singleLabel = (tracks[0] && (tracks[0].name || tracks[0].lang)) || 'Default Audio';
-                            setAudioLanguageButton(
-                                art,
-                                [{ default: true, html: singleLabel }],
-                                function (item) {
-                                    art.notice.show = `Audio: ${item.html}`;
-                                }
-                            );
-                        }
-                    }
-
-                    activeArtPlayer = new Artplayer({
-                        container: artBox,
-                        url: initialStreamUrl,
-                        type: 'm3u8',
-                        poster: animeData.image,
-                        autoplay: true,
-                        setting: true,
-                        playbackRate: false,
-                        aspectRatio: false,
-                        fullscreen: true,
-                        fullscreenWeb: true,
-                        pip: false,
-                        fastForward: false,
-                        lock: false,
-                        theme: '#a855f7',
-                        settings: [
-                            {
-                                html: 'Auto Skip OP/ED',
-                                switch: autoSkipSongs,
-                                onSwitch: function (item) {
-                                    autoSkipSongs = !item.switch;
-                                    localStorage.setItem('animeNestAutoSkipSongs', autoSkipSongs ? '1' : '0');
-                                    return autoSkipSongs;
-                                },
-                            },
-                        ],
-                        customType: {
-                            m3u8: function (video, url, art) {
-                                if (Hls.isSupported()) {
-                                    if (art.hls) {
-                                        art.hls.destroy();
-                                        art.hls = null;
-                                    }
-                                    const hls = new Hls({
-                                        maxBufferLength: 30,
-                                        maxMaxBufferLength: 60,
-                                        startLevel: -1
-                                    });
-                                    hls.loadSource(url);
-                                    hls.attachMedia(video);
-                                    art.hls = hls;
-
-                                    hls.on(Hls.Events.ERROR, function (event, errData) {
-                                        if (errData && errData.fatal) {
-                                            const code = errData.response ? ` (HTTP ${errData.response.code})` : '';
-                                            showPlayerError(artBox, `वीडियो स्ट्रीम लोड नहीं हो सकी: ${errData.details}${code}`);
-                                        }
-                                    });
-
-                                    hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, function () {
-                                        syncHlsAudioTracks(hls, art);
-                                    });
-
-                                    hls.on(Hls.Events.MANIFEST_PARSED, function () {
-                                        if (pendingSeekTime > 0) {
-                                            video.currentTime = pendingSeekTime;
-                                            pendingSeekTime = 0;
-                                            if (pendingAutoPlay) video.play().catch(() => {});
-                                        }
-
-                                        if (hls.levels && hls.levels.length > 1) {
-                                            const qualities = hls.levels.map((lvl, idx) => ({
-                                                html: lvl.height ? `${lvl.height}p` : `Level ${idx + 1}`,
-                                                level: idx,
-                                            }));
-                                            qualities.unshift({ default: true, html: 'Auto', level: -1 });
-
-                                            try {
-                                                art.setting.remove('quality');
-                                            } catch (_) {}
-
-                                            art.setting.add({
-                                                name: 'quality',
-                                                html: 'Quality',
-                                                tooltip: 'Auto',
-                                                selector: qualities,
-                                                onSelect: function (item) {
-                                                    hls.currentLevel = item.level;
-                                                    return item.html;
-                                                },
-                                            });
-                                        }
-
-                                        syncHlsAudioTracks(hls, art);
-                                    });
-                                } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-                                    video.src = url;
-                                    video.addEventListener('loadedmetadata', function onMeta() {
-                                        if (pendingSeekTime > 0) {
-                                            video.currentTime = pendingSeekTime;
-                                            pendingSeekTime = 0;
-                                            if (pendingAutoPlay) video.play().catch(() => {});
-                                        }
-                                        video.removeEventListener('loadedmetadata', onMeta);
-                                    });
-                                }
-                            },
-                        },
-                    });
-
-                    attachInsideDoubleTap(activeArtPlayer, artBox);
-
-                    if (workerAudioTracks.length > 1) {
-                        const langSelector = workerAudioTracks.map((track, idx) => ({
-                            default: idx === defaultWorkerIdx,
-                            html: track.name || `Audio ${idx + 1}`,
-                            streamUrl: buildManifestUrl(track.url),
-                        }));
-
-                        setAudioLanguageButton(activeArtPlayer, langSelector, function (item) {
-                            pendingSeekTime = activeArtPlayer.currentTime;
-                            pendingAutoPlay = activeArtPlayer.playing;
-                            localStorage.setItem('animeNestPrefAudio', item.html.toLowerCase());
-                            activeArtPlayer.switchUrl(item.streamUrl);
-                            activeArtPlayer.notice.show = `Audio: ${item.html}`;
-                        });
-                    }
-
-                    activeArtPlayer.on('ready', () => {
-                        if (savedTime > 10 && savedTime < (activeArtPlayer.duration - 20)) {
-                            activeArtPlayer.seek = savedTime;
-                            activeArtPlayer.notice.show = `Resumed from ${Math.floor(savedTime / 60)}m ${Math.floor(savedTime % 60)}s`;
-                        }
-                    });
-
-                    let lastSaved = 0;
-                    activeArtPlayer.on('video:timeupdate', () => {
-                        const cur = activeArtPlayer.currentTime;
-                        const dur = activeArtPlayer.duration || 0;
-
-                        if (Math.abs(cur - lastSaved) >= 5) {
-                            lastSaved = cur;
-                            localStorage.setItem(resumeKey, String(cur));
-                        }
-
-                        const songSkip = getActiveSongSkip(cur, dur);
-                        activeSkipTarget = songSkip;
-
-                        if (songSkip) {
-                            if (autoSkipSongs) {
-                                activeArtPlayer.seek = songSkip.targetTime;
-                                activeArtPlayer.notice.show = songSkip.notice;
-                                skipSongBtn.style.display = 'none';
-                            } else {
-                                skipSongBtn.innerHTML = `<i class="fas fa-forward"></i> ${songSkip.label}`;
-                                skipSongBtn.style.display = 'inline-flex';
-                            }
-                        } else {
-                            skipSongBtn.style.display = 'none';
-                        }
-                    });
-
-                    skipSongBtn.onclick = () => {
-                        if (activeSkipTarget && activeArtPlayer) {
-                            const dur = activeArtPlayer.duration || 0;
-                            const target = dur > 0 ? Math.min(dur, activeSkipTarget.targetTime) : activeSkipTarget.targetTime;
-                            activeArtPlayer.seek = target;
-                            activeArtPlayer.notice.show = activeSkipTarget.notice;
-                            skipSongBtn.style.display = 'none';
-                        }
-                    };
-
-                    activeArtPlayer.on('video:ended', () => {
-                        localStorage.removeItem(resumeKey);
-                        if (nextEpNum) {
-                            activeArtPlayer.notice.show = '⏭️ Next Episode 3 सेकंड में चल रहा है...';
-                            setTimeout(() => {
-                                window.location.href = `/watch/${animeId}/${currentSeason}/${nextEpNum}`;
-                            }, 3000);
-                        }
-                    });
-
-                } catch (err) {
-                    showPlayerError(artBox, err.message);
-                }
-            };
-
-            // 🟢 LIVE COMMENTS LOGIC 🟢
-            const localGuestName = localStorage.getItem('animeNestUser') || "Guest" + Math.floor(Math.random() * 10000);
-            const avatarEl = document.getElementById('currentUserAvatar');
-            if (avatarEl) {
-                avatarEl.src = `https://ui-avatars.com/api/?name=${localGuestName}&background=a855f7&color=fff`;
+                return;
             }
 
-            async function loadComments() {
-                const list = document.getElementById('commentsList');
-                if (!list) return;
-                try {
-                    const res = await fetch(`/api/comments/${animeId}`);
-                    const comments = await res.json();
-                    if (comments.length === 0) {
-                        list.innerHTML = '<p style="color: #888; font-size: 13px; text-align: center; padding: 10px;">No comments yet. Be the first to comment!</p>';
-                        return;
-                    }
-                    list.innerHTML = comments.map(c => `
-                        <div class="comment-item">
-                            <img src="https://ui-avatars.com/api/?name=${c.username}&background=${c.avatar_color || '0D8ABC'}&color=fff" alt="${c.username}" class="comment-avatar">
-                            <div class="comment-content">
-                                <div class="comment-user">${c.username} <i class="fas fa-check-circle verified-tick"></i></div>
-                                <div class="comment-time">${c.timestamp}</div>
-                                <p class="comment-text">${c.text}</p>
-                                <div class="comment-actions">
-                                    <span><i class="far fa-thumbs-up"></i> ${c.likes}</span>
-                                    <span><i class="far fa-thumbs-down"></i></span>
-                                    <span><i class="far fa-comment"></i> Reply</span>
-                                </div>
-                            </div>
-                        </div>
-                    `).join('');
-                } catch(e) {
-                    list.innerHTML = '<p style="color: red; font-size: 13px; text-align: center; padding: 10px;">Failed to load comments.</p>';
-                }
+            if (activeArtPlayer) {
+                activeArtPlayer.destroy(false);
+                activeArtPlayer = null;
+            }
+            if (artBox) {
+                artBox.style.display = 'none';
+                artBox.innerHTML = '';
+            }
+            if (iframe) {
+                iframe.style.display = 'block';
+                iframe.src = cleanUrl;
+            }
+        };
+
+        // 🚀 SERVER 3 (iframe/source लिंक्स से .m3u8 निकालकर Artplayer में चलाना)
+        window.activateServer3 = async function(btn) {
+            const iframe = document.getElementById('videoIframe');
+            const artBox = document.getElementById('artplayerContainer');
+            if (!artBox) return;
+
+            highlightServerBtn(btn);
+
+            if (iframe) {
+                iframe.src = 'about:blank';
+                iframe.style.display = 'none';
+            }
+            if (activeArtPlayer) {
+                activeArtPlayer.destroy(false);
+                activeArtPlayer = null;
             }
 
-            async function submitComment() {
-                const input = document.getElementById('commentInput');
-                const btn = document.getElementById('commentSubmitBtn');
-                if (!input || !btn) return;
-                const text = input.value.trim();
-                if (!text) return;
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            artBox.style.display = 'block';
+            artBox.innerHTML = `
+                <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0f19;color:#e9d5ff;gap:10px;padding:16px;text-align:center;font-size:14px;">
+                    <i class="fas fa-spinner fa-spin" style="font-size:28px;color:#a855f7;"></i>
+                    <span style="color:#e9d5ff;font-weight:600;">⚡ Server 3 (Ad-Free) लोड हो रहा है...</span>
+                </div>
+            `;
+
+            const rawSources = [];
+            document.querySelectorAll('.server-btn[data-server-url]').forEach(el => {
+                const u = (el.getAttribute('data-server-url') || '').trim();
+                if (u && !rawSources.includes(u)) rawSources.push(u);
+            });
+            if (epPageUrl && !rawSources.includes(epPageUrl)) {
+                rawSources.push(epPageUrl);
+            }
+
+            const isDirectHost = (u) => /rubystm|nuvorel|streamruby|rubyvid|ravok\.buzz/i.test(u);
+            const epSources = [
+                ...rawSources.filter(isDirectHost),
+                ...rawSources.filter(u => !isDirectHost(u))
+            ];
+
+            try {
+                if (typeof Artplayer === 'undefined' || typeof Hls === 'undefined') {
+                    throw new Error('Player script load nahi hui. Page refresh karein.');
+                }
+
+                const workerBase = CF_WORKER_URL.replace(/\/$/, '');
+                let data = null;
+
                 try {
-                    await fetch(`/api/comments/${animeId}`, {
+                    const wRes = await fetch(`${workerBase}/extract`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ text: text, username: localGuestName, avatar_color: 'a855f7' })
+                        body: JSON.stringify({ urls: epSources })
                     });
-                    input.value = '';
-                    await loadComments();
-                } catch(e) {
-                    alert("Error posting comment!");
-                } finally {
-                    btn.innerHTML = '<i class="fas fa-paper-plane"></i>';
-                }
-            }
+                    const wJson = await wRes.json();
+                    if (wJson && wJson.ok && wJson.m3u8_url) data = wJson;
+                } catch (_) {}
 
-            document.addEventListener('DOMContentLoaded', () => {
-                loadComments();
-                const submitBtn = document.getElementById('commentSubmitBtn');
-                const inputEl = document.getElementById('commentInput');
-                if (submitBtn) submitBtn.addEventListener('click', submitComment);
-                if (inputEl) {
-                    inputEl.addEventListener('keypress', (e) => {
-                        if(e.key === 'Enter') submitComment();
+                if (!data) {
+                    const res = await fetch('/api/stream', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ urls: epSources })
                     });
+                    const rawText = await res.text();
+                    try {
+                        data = JSON.parse(rawText);
+                    } catch (e) {
+                        throw new Error(`Server API error (${res.status})`);
+                    }
                 }
-            });
 
-            window.toggleSeasonDropdown = function() {
-                const menu = document.getElementById('season-dropdown-menu');
-                if (menu) {
-                    menu.style.display = (menu.style.display === 'none' || menu.style.display === '') ? 'block' : 'none';
+                if (!data || !data.ok || !data.m3u8_url) {
+                    throw new Error((data && data.error) || 'Server 3 stream उपलब्ध नहीं है');
                 }
-            };
 
-            document.addEventListener('click', function(e) {
-                const wrapper = document.getElementById('seasonWrapper');
-                const menu = document.getElementById('season-dropdown-menu');
-                if (wrapper && menu && !wrapper.contains(e.target)) {
-                    menu.style.display = 'none';
-                }
-            });
-
-            document.addEventListener('DOMContentLoaded', function() {
-                const iframe = document.getElementById('videoIframe');
-                if (iframe) {
-                    const newIframe = iframe.cloneNode(true);
-                    iframe.parentNode.replaceChild(newIframe, iframe);
-                }
-                window.autoPlayFromExistingServer(true);
-            });
-
-            window.switchTab = function(tabName, btn) {
-                document.querySelectorAll('.watch-tab').forEach(t => t.classList.remove('active'));
-                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-                if(btn) btn.classList.add('active');
-                const tabEl = document.getElementById('tab-' + tabName);
-                if (tabEl) tabEl.classList.add('active');
-            };
-
-            let watchlist = JSON.parse(localStorage.getItem('animeWatchlist')) || [];
-            const wlBtn = document.getElementById('watchlist-btn');
-            const inList = watchlist.some(item => item.id === animeData.id);
-            if (wlBtn && inList) {
-                wlBtn.innerHTML = '<i class="fas fa-check"></i> In My List';
-                wlBtn.classList.add('active');
+                launchM3u8InArtPlayer(artBox, data, epSources[0]);
+            } catch (err) {
+                showPlayerError(artBox, err.message);
             }
+        };
 
-            window.toggleWatchlist = function() {
-                let list = JSON.parse(localStorage.getItem('animeWatchlist')) || [];
-                const index = list.findIndex(item => item.id === animeData.id);
-                const b = document.getElementById('watchlist-btn');
-                if (!b) return;
-                if (index > -1) {
-                    list.splice(index, 1);
-                    b.innerHTML = '<i class="fas fa-plus"></i> My List';
-                    b.classList.remove('active');
-                } else {
-                    list.push({ id: animeData.id, title: animeData.title, image: animeData.image });
-                    b.innerHTML = '<i class="fas fa-check"></i> In My List';
-                    b.classList.add('active');
-                }
-                localStorage.setItem('animeWatchlist', JSON.stringify(list));
-            };
+        // 🟢 LIVE COMMENTS LOGIC 🟢
+        const localGuestName = localStorage.getItem('animeNestUser') || "Guest" + Math.floor(Math.random() * 10000);
+        const avatarEl = document.getElementById('currentUserAvatar');
+        if (avatarEl) {
+            avatarEl.src = `https://ui-avatars.com/api/?name=${localGuestName}&background=a855f7&color=fff`;
+        }
 
-            let ratings = JSON.parse(localStorage.getItem('animeRatings')) || {};
-            let currentRating = ratings[animeData.id] || 0;
-            const starElements = document.querySelectorAll('#star-rating i');
-
-            function renderStars(rating) {
-                starElements.forEach((s, i) => {
-                    if (i < rating) s.className = 'fas fa-star';
-                    else s.className = 'far fa-star';
-                });
-                const text = document.getElementById('rating-text');
-                if (text) {
-                    if (rating > 0) text.innerText = 'You rated this ' + rating + '/5';
-                    else text.innerText = 'Click on a star to rate';
-                }
-            }
-            if(starElements.length > 0) {
-                renderStars(currentRating);
-                starElements.forEach(star => {
-                    star.addEventListener('click', function() {
-                        const rating = parseInt(this.getAttribute('data-rating'));
-                        ratings[animeData.id] = rating;
-                        localStorage.setItem('animeRatings', JSON.stringify(ratings));
-                        currentRating = rating;
-                        renderStars(rating);
-                    });
-                    star.addEventListener('mouseover', function() {
-                        const rating = parseInt(this.getAttribute('data-rating'));
-                        starElements.forEach((s, i) => {
-                            if (i < rating) s.className = 'fas fa-star';
-                            else s.className = 'far fa-star';
-                        });
-                    });
-                });
-                const sr = document.getElementById('star-rating');
-                if (sr) {
-                    sr.addEventListener('mouseleave', function() {
-                        renderStars(currentRating);
-                    });
-                }
-            }
-
-            if (animeGenres) {
-                let userPrefs = JSON.parse(localStorage.getItem('userGenrePrefs')) || {};
-                let genresArray = animeGenres.split('•').map(g => g.trim());
-                genresArray.forEach(genre => {
-                    userPrefs[genre] = (userPrefs[genre] || 0) + 1;
-                });
-                localStorage.setItem('userGenrePrefs', JSON.stringify(userPrefs));
-            }
-
-            const currentEpData = { 
-                id: animeData.id, 
-                title: animeData.title, 
-                image: animeData.image,
-                season: currentSeason,
-                ep_num: currentEp.num,
-                ep_url: window.location.pathname, 
-                timestamp: new Date().getTime() 
-            };
-            
-            let animeHistory = JSON.parse(localStorage.getItem('animeHistory')) || [];
-            animeHistory = animeHistory.filter(item => item.id !== currentEpData.id);
-            animeHistory.unshift(currentEpData);
-            animeHistory = animeHistory.slice(0, 20);
-            localStorage.setItem('animeHistory', JSON.stringify(animeHistory));
-
-            window.reportBrokenVideo = async function() {
-                const btn = document.getElementById('reportBrokenBtn');
-                const statusMsg = document.getElementById('reportStatusMsg');
-                if (!btn || !metaData) return;
-
-                const cooldownKey = `report_cd_${metaData.dataset.id}_${metaData.dataset.season}_${metaData.dataset.epNum}`;
-                const lastReport = parseInt(localStorage.getItem(cooldownKey) || '0', 10);
-                const now = Date.now();
-                const fiveMins = 5 * 60 * 1000;
-
-                if (now - lastReport < fiveMins) {
-                    const minsLeft = Math.ceil((fiveMins - (now - lastReport)) / 60000);
-                    statusMsg.style.display = 'block';
-                    statusMsg.style.color = '#fbbf24';
-                    statusMsg.textContent = `⏳ Report already sent! Please wait ${minsLeft} min(s).`;
+        async function loadComments() {
+            const list = document.getElementById('commentsList');
+            if (!list) return;
+            try {
+                const res = await fetch(`/api/comments/${animeId}`);
+                const comments = await res.json();
+                if (comments.length === 0) {
+                    list.innerHTML = '<p style="color: #888; font-size: 13px; text-align: center; padding: 10px;">No comments yet. Be the first to comment!</p>';
                     return;
                 }
-
-                btn.disabled = true;
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending report...';
-
-                try {
-                    const res = await fetch('/api/telegram-alert', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            type: 'broken_video',
-                            title: metaData.dataset.title,
-                            season: metaData.dataset.season,
-                            episode: metaData.dataset.epNum,
-                            url: window.location.href
-                        })
-                    });
-                    const data = await res.json();
-                    if (data.ok) {
-                        localStorage.setItem(cooldownKey, String(now));
-                        btn.innerHTML = '<i class="fas fa-check"></i> Reported';
-                        btn.style.background = 'rgba(34, 197, 94, 0.15)';
-                        btn.style.color = '#4ade80';
-                        btn.style.borderColor = 'rgba(34, 197, 94, 0.4)';
-                        statusMsg.style.display = 'block';
-                        statusMsg.style.color = '#4ade80';
-                        statusMsg.textContent = '✅ Thanks! Report sent to Admin.';
-                    } else {
-                        throw new Error(data.error || 'Failed');
-                    }
-                } catch (err) {
-                    btn.disabled = false;
-                    btn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Video not working? Report';
-                    statusMsg.style.display = 'block';
-                    statusMsg.style.color = '#f87171';
-                    statusMsg.textContent = '❌ Failed to send report. Try again.';
-                }
-            };
+                list.innerHTML = comments.map(c => `
+                    <div class="comment-item">
+                        <img src="https://ui-avatars.com/api/?name=${c.username}&background=${c.avatar_color || '0D8ABC'}&color=fff" alt="${c.username}" class="comment-avatar">
+                        <div class="comment-content">
+                            <div class="comment-user">${c.username} <i class="fas fa-check-circle verified-tick"></i></div>
+                            <div class="comment-time">${c.timestamp}</div>
+                            <p class="comment-text">${c.text}</p>
+                            <div class="comment-actions">
+                                <span><i class="far fa-thumbs-up"></i> ${c.likes}</span>
+                                <span><i class="far fa-thumbs-down"></i></span>
+                                <span><i class="far fa-comment"></i> Reply</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch(e) {
+                list.innerHTML = '<p style="color: red; font-size: 13px; text-align: center; padding: 10px;">Failed to load comments.</p>';
+            }
         }
+
+        async function submitComment() {
+            const input = document.getElementById('commentInput');
+            const btn = document.getElementById('commentSubmitBtn');
+            if (!input || !btn) return;
+            const text = input.value.trim();
+            if (!text) return;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            try {
+                await fetch(`/api/comments/${animeId}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text: text, username: localGuestName, avatar_color: 'a855f7' })
+                });
+                input.value = '';
+                await loadComments();
+            } catch(e) {
+                alert("Error posting comment!");
+            } finally {
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i>';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadComments();
+            const submitBtn = document.getElementById('commentSubmitBtn');
+            const inputEl = document.getElementById('commentInput');
+            if (submitBtn) submitBtn.addEventListener('click', submitComment);
+            if (inputEl) {
+                inputEl.addEventListener('keypress', (e) => {
+                    if(e.key === 'Enter') submitComment();
+                });
+            }
+        });
+
+        window.toggleSeasonDropdown = function() {
+            const menu = document.getElementById('season-dropdown-menu');
+            if (menu) {
+                menu.style.display = (menu.style.display === 'none' || menu.style.display === '') ? 'block' : 'none';
+            }
+        };
+
+        document.addEventListener('click', function(e) {
+            const wrapper = document.getElementById('seasonWrapper');
+            const menu = document.getElementById('season-dropdown-menu');
+            if (wrapper && menu && !wrapper.contains(e.target)) {
+                menu.style.display = 'none';
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstBtn = document.querySelector('.server-btn[data-server-url]');
+            if (firstBtn) {
+                highlightServerBtn(firstBtn);
+            }
+        });
+
+        window.switchTab = function(tabName, btn) {
+            document.querySelectorAll('.watch-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            if(btn) btn.classList.add('active');
+            const tabEl = document.getElementById('tab-' + tabName);
+            if (tabEl) tabEl.classList.add('active');
+        };
+
+        let watchlist = JSON.parse(localStorage.getItem('animeWatchlist')) || [];
+        const wlBtn = document.getElementById('watchlist-btn');
+        const inList = watchlist.some(item => item.id === animeData.id);
+        if (wlBtn && inList) {
+            wlBtn.innerHTML = '<i class="fas fa-check"></i> In My List';
+            wlBtn.classList.add('active');
+        }
+
+        window.toggleWatchlist = function() {
+            let list = JSON.parse(localStorage.getItem('animeWatchlist')) || [];
+            const index = list.findIndex(item => item.id === animeData.id);
+            const b = document.getElementById('watchlist-btn');
+            if (!b) return;
+            if (index > -1) {
+                list.splice(index, 1);
+                b.innerHTML = '<i class="fas fa-plus"></i> My List';
+                b.classList.remove('active');
+            } else {
+                list.push({ id: animeData.id, title: animeData.title, image: animeData.image });
+                b.innerHTML = '<i class="fas fa-check"></i> In My List';
+                b.classList.add('active');
+            }
+            localStorage.setItem('animeWatchlist', JSON.stringify(list));
+        };
+
+        let ratings = JSON.parse(localStorage.getItem('animeRatings')) || {};
+        let currentRating = ratings[animeData.id] || 0;
+        const starElements = document.querySelectorAll('#star-rating i');
+
+        function renderStars(rating) {
+            starElements.forEach((s, i) => {
+                if (i < rating) s.className = 'fas fa-star';
+                else s.className = 'far fa-star';
+            });
+            const text = document.getElementById('rating-text');
+            if (text) {
+                if (rating > 0) text.innerText = 'You rated this ' + rating + '/5';
+                else text.innerText = 'Click on a star to rate';
+            }
+        }
+        if(starElements.length > 0) {
+            renderStars(currentRating);
+            starElements.forEach(star => {
+                star.addEventListener('click', function() {
+                    const rating = parseInt(this.getAttribute('data-rating'));
+                    ratings[animeData.id] = rating;
+                    localStorage.setItem('animeRatings', JSON.stringify(ratings));
+                    currentRating = rating;
+                    renderStars(rating);
+                });
+                star.addEventListener('mouseover', function() {
+                    const rating = parseInt(this.getAttribute('data-rating'));
+                    starElements.forEach((s, i) => {
+                        if (i < rating) s.className = 'fas fa-star';
+                        else s.className = 'far fa-star';
+                    });
+                });
+            });
+            const sr = document.getElementById('star-rating');
+            if (sr) {
+                sr.addEventListener('mouseleave', function() {
+                    renderStars(currentRating);
+                });
+            }
+        }
+
+        if (animeGenres) {
+            let userPrefs = JSON.parse(localStorage.getItem('userGenrePrefs')) || {};
+            let genresArray = animeGenres.split('•').map(g => g.trim());
+            genresArray.forEach(genre => {
+                userPrefs[genre] = (userPrefs[genre] || 0) + 1;
+            });
+            localStorage.setItem('userGenrePrefs', JSON.stringify(userPrefs));
+        }
+
+        const currentEpData = { 
+            id: animeData.id, 
+            title: animeData.title, 
+            image: animeData.image,
+            season: currentSeason,
+            ep_num: currentEp.num,
+            ep_url: window.location.pathname, 
+            timestamp: new Date().getTime() 
+        };
+        
+        let animeHistory = JSON.parse(localStorage.getItem('animeHistory')) || [];
+        animeHistory = animeHistory.filter(item => item.id !== currentEpData.id);
+        animeHistory.unshift(currentEpData);
+        animeHistory = animeHistory.slice(0, 20);
+        localStorage.setItem('animeHistory', JSON.stringify(animeHistory));
+
+        window.reportBrokenVideo = async function() {
+            const btn = document.getElementById('reportBrokenBtn');
+            const statusMsg = document.getElementById('reportStatusMsg');
+            if (!btn || !metaData) return;
+
+            const cooldownKey = `report_cd_${metaData.dataset.id}_${metaData.dataset.season}_${metaData.dataset.epNum}`;
+            const lastReport = parseInt(localStorage.getItem(cooldownKey) || '0', 10);
+            const now = Date.now();
+            const fiveMins = 5 * 60 * 1000;
+
+            if (now - lastReport < fiveMins) {
+                const minsLeft = Math.ceil((fiveMins - (now - lastReport)) / 60000);
+                statusMsg.style.display = 'block';
+                statusMsg.style.color = '#fbbf24';
+                statusMsg.textContent = `⏳ Report already sent! Please wait ${minsLeft} min(s).`;
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending report...';
+
+            try {
+                const res = await fetch('/api/telegram-alert', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        type: 'broken_video',
+                        title: metaData.dataset.title,
+                        season: metaData.dataset.season,
+                        episode: metaData.dataset.epNum,
+                        url: window.location.href
+                    })
+                });
+                const data = await res.json();
+                if (data.ok) {
+                    localStorage.setItem(cooldownKey, String(now));
+                    btn.innerHTML = '<i class="fas fa-check"></i> Reported';
+                    btn.style.background = 'rgba(34, 197, 94, 0.15)';
+                    btn.style.color = '#4ade80';
+                    btn.style.borderColor = 'rgba(34, 197, 94, 0.4)';
+                    statusMsg.style.display = 'block';
+                    statusMsg.style.color = '#4ade80';
+                    statusMsg.textContent = '✅ Thanks! Report sent to Admin.';
+                } else {
+                    throw new Error(data.error || 'Failed');
+                }
+            } catch (err) {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Video not working? Report';
+                statusMsg.style.display = 'block';
+                statusMsg.style.color = '#f87171';
+                statusMsg.textContent = '❌ Failed to send report. Try again.';
+            }
+        };
     })();
 </script>
 {% endblock %}
