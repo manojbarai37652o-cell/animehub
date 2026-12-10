@@ -754,13 +754,37 @@ def create_app(config_class=Config):
 
         episodes = current_season.get('episodes', []) if current_season else []
 
+        def _extract_ep_num_from_ep(ep_obj, fallback_idx):
+            raw_ep_num = str(ep_obj.get('ep_num') or '').strip()
+            if raw_ep_num.isdigit():
+                return int(raw_ep_num)
+            raw_title = str(ep_obj.get('title') or '').strip().lower()
+            m_x = re.search(r'^\d+\s*x\s*(\d+)$', raw_title)
+            if m_x:
+                return int(m_x.group(1))
+            m_ep = re.search(r'\bepisode\s*(\d+)\b', raw_title)
+            if m_ep:
+                return int(m_ep.group(1))
+            if raw_title.isdigit():
+                return int(raw_title)
+            return fallback_idx + 1
+
         current_ep, current_index = None, 0
         if episodes and ep_number is not None:
-            ep_number_str = str(ep_number)
+            ep_number_str = str(ep_number).strip()
             for i, ep in enumerate(episodes):
-                ep_num_db = str(ep.get('ep_num', ''))
-                ep_title = ep.get('title', '').lower()
-                if ep_num_db == ep_number_str or f"episode {ep_number_str}" in ep_title or ep_title == ep_number_str:
+                if not isinstance(ep, dict):
+                    continue
+                ep_num_db = str(ep.get('ep_num') or '').strip()
+                ep_title = str(ep.get('title') or '').strip().lower()
+                parsed_num = str(_extract_ep_num_from_ep(ep, i))
+
+                if (
+                    (ep_num_db and ep_num_db == ep_number_str)
+                    or parsed_num == ep_number_str
+                    or f"episode {ep_number_str}" in ep_title
+                    or ep_title == ep_number_str
+                ):
                     current_ep = ep
                     current_index = i
                     break
@@ -768,14 +792,16 @@ def create_app(config_class=Config):
             if not current_ep:
                 current_ep = episodes[0]
                 current_index = 0
-                ep_number = current_ep.get('ep_num', 1)
+                ep_number = _extract_ep_num_from_ep(current_ep, 0)
+        elif episodes and ep_number is None:
+            ep_number = _extract_ep_num_from_ep(episodes[0], 0)
 
         prev_ep_num, next_ep_num = None, None
         if episodes and current_ep is not None:
             if current_index > 0:
-                prev_ep_num = episodes[current_index - 1].get('ep_num', current_index)
+                prev_ep_num = _extract_ep_num_from_ep(episodes[current_index - 1], current_index - 1)
             if current_index < len(episodes) - 1:
-                next_ep_num = episodes[current_index + 1].get('ep_num', current_index + 2)
+                next_ep_num = _extract_ep_num_from_ep(episodes[current_index + 1], current_index + 1)
 
         title_lower = anime['title'].lower()
         if any(k in title_lower for k in ['slayer', 'jujutsu', 'naruto', 'piece', 'leveling', 'titan']):
