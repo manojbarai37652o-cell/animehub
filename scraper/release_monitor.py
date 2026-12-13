@@ -3,13 +3,17 @@ import sys
 import time
 import json
 import html
+import warnings # 🚨 वार्निंग फिक्स के लिए जोड़ा गया
 from collections import Counter
 from datetime import datetime, timezone, timedelta
 from urllib.parse import urlparse, urljoin
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import requests
 from requests.adapters import HTTPAdapter
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning # 🚨 जोड़ा गया
+
+# 🚨 XML वाली पीली वार्निंग को पूरी तरह इग्नोर करने के लिए
+warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 
 ROOT_DIR = os.getcwd()
 DB_FILE = os.path.join(ROOT_DIR, "database", "storage.json")
@@ -140,7 +144,8 @@ def collect_all_website_urls(session, homepage_links):
         res = session.get(sitemap_url, timeout=30)
         if res.status_code == 200:
             sitemap_ok = True
-            soup = BeautifulSoup(res.text, "html.parser")
+            # 🚨 यहाँ "html.parser" की जगह "xml" कर दिया है
+            soup = BeautifulSoup(res.text, "xml") 
             locs = [loc.get_text(strip=True) for loc in soup.find_all("loc") if loc.get_text(strip=True)]
 
             child_sitemaps = [u for u in locs if u.endswith(".xml")]
@@ -149,7 +154,8 @@ def collect_all_website_urls(session, homepage_links):
                     try:
                         c_res = session.get(sm, timeout=25)
                         if c_res.status_code == 200:
-                            c_soup = BeautifulSoup(c_res.text, "html.parser")
+                            # 🚨 यहाँ भी "xml" कर दिया है
+                            c_soup = BeautifulSoup(c_res.text, "xml")
                             for l in c_soup.find_all("loc"):
                                 norm = normalize_internal_url(l.get_text(strip=True), SITE_URL)
                                 if norm:
@@ -186,8 +192,6 @@ def check_single_url_smart(session, url):
                         if not meta_desc or len(meta_desc.get("content", "").strip()) < 10:
                             issues.append("Missing Meta Desc")
                             
-                        # 🛠️ SMART FIX: Check for video player wrapper or specific server text
-                        # Pehle iframe/video dhoondhte the, ab wrapper aur server text bhi check karenge
                         has_video_container = soup.find(id="videoSectionWrapper") or soup.find(id="videoPlayer") or soup.find(class_="video-player")
                         has_server_text = soup.find(string=re.compile(r'Server|Watch Now|Download', re.IGNORECASE))
                         
