@@ -34,10 +34,42 @@ if TURSO_URL and TURSO_URL.startswith("libsql://"):
 COMMENTS_FILE = os.path.join(os.getcwd(), 'database', 'comments.json')
 _CACHED_SITEMAP = None
 
-# 🛠️ Request Coalescing Locks (एक ही एपिसोड पर एक साथ कई यूज़र आएँ तो सिर्फ़ 1 बार स्क्रैप हो)
+# 🛠️ Request Coalescing Locks
 _STREAM_LOCKS = {}
 _STREAM_LOCKS_GUARD = threading.Lock()
 
+# ==========================================
+# 🚨 BLACKLIST: यहाँ तू बैन करने वाले एनीमे जोड़ सकता है
+# ==========================================
+BLACKLISTED_ANIME = [
+    # {"title": "एनीमे का नाम", "source": "सोर्स का नाम"}
+    {"title": "classroom of the elite", "source": "animesalt"}
+]
+
+def filter_blacklisted(items):
+    """यह फंक्शन ब्लैकलिस्ट वाले एनीमे को रिजल्ट से हटा देगा"""
+    if not items:
+        return []
+    
+    filtered_items = []
+    for item in items:
+        title = str(item.get('title', '')).lower()
+        source = str(item.get('source', '')).lower()
+        anime_id = str(item.get('id', '')).lower()
+        
+        is_banned = False
+        for ban in BLACKLISTED_ANIME:
+            # अगर टाइटल मैच हो गया और सोर्स या ID में AnimeSalt है
+            if ban["title"] in title and (ban["source"] in source or ban["source"] in anime_id or 'anime salt' in source):
+                is_banned = True
+                break
+                
+        if not is_banned:
+            filtered_items.append(item)
+            
+    return filtered_items
+
+# ==========================================
 
 def get_video_lock(video_id):
     with _STREAM_LOCKS_GUARD:
@@ -55,10 +87,6 @@ def get_turso_client():
         print(f"Turso Client Error: {e}")
         return None
 
-
-# ==========================================
-# 🛠️ NAYA: CHAT DB INIT & SPAM FILTER
-# ==========================================
 def init_chat_db():
     client = get_turso_client()
     if client:
@@ -82,10 +110,6 @@ def contains_link(text):
     pattern = r'(https?://|www\.|\.com|\.in|\.net|\.org|t\.me|wa\.me)'
     return bool(re.search(pattern, text, re.IGNORECASE))
 
-
-# ==========================================
-# EXISTING COMMENTS LOGIC
-# ==========================================
 def get_comments_data(anime_id):
     anime_id_str = str(anime_id)
     client = get_turso_client()
@@ -168,9 +192,6 @@ def send_telegram_bg(bot_token, admin_chat_id, text):
         print(f"Background Telegram Error: {e}")
 
 
-# ==========================================
-# 🚀 SERVER 3: FIREPLAYER / RAVOK EXTRACTOR
-# ==========================================
 def extract_ravok_stream(embed_url):
     if not cffi_requests:
         raise RuntimeError("curl_cffi library install nahi hai (requirements.txt check karein)")
@@ -182,12 +203,10 @@ def extract_ravok_stream(embed_url):
     if not video_id:
         raise ValueError("Invalid video ID")
 
-    # 1. पहले Turso कैश चेक करो (1.5 घंटे तक वैलिड)
     cached = get_cached_stream(video_id)
     if cached:
         return cached
 
-    # 2. एक ही video_id के लिए लॉक लगाओ ताकि बार-बार स्क्रैप न हो
     lock = get_video_lock(video_id)
     with lock:
         cached = get_cached_stream(video_id)
@@ -260,7 +279,6 @@ def create_app(config_class=Config):
     app.config.from_object(config_class)
     app.secret_key = app.config['SECRET_KEY']
 
-    # 🛠️ Init Chat DB on Startup
     init_chat_db()
 
     limiter = Limiter(
@@ -311,9 +329,6 @@ def create_app(config_class=Config):
                 return Response("Error generating sitemap", status=500)
         return Response(_CACHED_SITEMAP, mimetype='application/xml')
 
-    # ==========================================
-    # 🚀 SERVER 3: AD-FREE STREAM EXTRACT API
-    # ==========================================
     @app.route('/api/stream', methods=['POST'])
     @limiter.limit("60 per minute")
     def api_stream():
@@ -349,9 +364,6 @@ def create_app(config_class=Config):
                 'error': f'Server 3 त्रुटि: {str(e)}'
             }), 500
 
-    # ==========================================
-    # 🛠️ NAYA: CHAT API ROUTES
-    # ==========================================
     @app.route('/api/chat/messages', methods=['GET'])
     def get_chat_messages():
         client = get_turso_client()
@@ -408,9 +420,6 @@ def create_app(config_class=Config):
                 client.close()
         return jsonify({'error': 'Database connection failed'}), 500
 
-    # ==========================================
-    # EXISTING ROUTES
-    # ==========================================
     @app.route('/api/comments/<anime_id>', methods=['GET', 'POST'])
     def handle_comments(anime_id):
         if request.method == 'GET':
@@ -455,6 +464,10 @@ def create_app(config_class=Config):
 
         try:
             results = search_anime(query)
+            
+            # 🚨 यहाँ हमने ब्लैकलिस्ट फिल्टर लगा दिया है
+            results = filter_blacklisted(results)
+            
             formatted_results = []
             for a in results[:8]:
                 formatted_results.append({
@@ -688,6 +701,10 @@ def create_app(config_class=Config):
     def search():
         query = request.args.get('q', '')
         anime_list = search_anime(query) if query else get_all_anime()
+        
+        # 🚨 यहाँ हमने ब्लैकलिस्ट फिल्टर लगा दिया है
+        anime_list = filter_blacklisted(anime_list)
+        
         return render_template('search.html', anime_list=anime_list, search_query=query, page_title="Search Results")
 
     @app.route('/random')
