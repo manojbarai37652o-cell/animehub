@@ -34,7 +34,6 @@ if TURSO_URL and TURSO_URL.startswith("libsql://"):
 COMMENTS_FILE = os.path.join(os.getcwd(), 'database', 'comments.json')
 _CACHED_SITEMAP = None
 
-# 🛠️ Request Coalescing Locks
 _STREAM_LOCKS = {}
 _STREAM_LOCKS_GUARD = threading.Lock()
 
@@ -42,7 +41,6 @@ _STREAM_LOCKS_GUARD = threading.Lock()
 # 🚨 BLACKLIST: यहाँ तू बैन करने वाले एनीमे जोड़ सकता है
 # ==========================================
 BLACKLISTED_ANIME = [
-    # {"title": "एनीमे का नाम", "source": "सोर्स का नाम"}
     {"title": "classroom of the elite", "source": "animesalt"}
 ]
 
@@ -56,11 +54,12 @@ def filter_blacklisted(items):
         title = str(item.get('title', '')).lower()
         source = str(item.get('source', '')).lower()
         anime_id = str(item.get('id', '')).lower()
+        url = str(item.get('url', '')).lower() # 🚨 यहाँ हमने URL चेक करना जोड़ दिया है
         
         is_banned = False
         for ban in BLACKLISTED_ANIME:
-            # अगर टाइटल मैच हो गया और सोर्स या ID में AnimeSalt है
-            if ban["title"] in title and (ban["source"] in source or ban["source"] in anime_id or 'anime salt' in source):
+            # अगर टाइटल मैच हो गया और (source, id, या url) में से किसी में animesalt है
+            if ban["title"] in title and (ban["source"] in source or ban["source"] in anime_id or ban["source"] in url):
                 is_banned = True
                 break
                 
@@ -464,7 +463,6 @@ def create_app(config_class=Config):
 
         try:
             results = search_anime(query)
-            
             # 🚨 यहाँ हमने ब्लैकलिस्ट फिल्टर लगा दिया है
             results = filter_blacklisted(results)
             
