@@ -4,6 +4,7 @@ import time
 import json
 import html
 import warnings
+import random
 from collections import Counter
 from datetime import datetime, timezone, timedelta
 from urllib.parse import urlparse, urljoin
@@ -31,7 +32,7 @@ ADMIN_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
 SITE_URL = "https://animenest.co.in"
 SITE_DOMAIN = urlparse(SITE_URL).netloc.lower()
-MAX_WORKERS = 5  # 🚨 1 से बढ़ाकर 5 कर दिया
+MAX_WORKERS = 1  # 🚨 सर्वर क्रैश न हो, इसलिए 1 कर दिया है
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
@@ -45,7 +46,7 @@ def get_ist_time_str():
 
 def create_http_session():
     session = requests.Session()
-    adapter = HTTPAdapter(pool_connections=MAX_WORKERS + 5, pool_maxsize=MAX_WORKERS + 5)
+    adapter = HTTPAdapter(pool_connections=MAX_WORKERS + 3, pool_maxsize=MAX_WORKERS + 3)
     session.mount("http://", adapter)
     session.mount("https://", adapter)
     session.headers.update(HEADERS)
@@ -102,7 +103,7 @@ def check_homepage_and_links(session):
     for attempt in range(3):
         start = time.time()
         try:
-            res = session.get(SITE_URL, timeout=35)
+            res = session.get(SITE_URL, timeout=60) # 🚨 टाइमआउट बढ़ाया
             elapsed = round(time.time() - start, 2)
             if res.status_code == 200:
                 soup = BeautifulSoup(res.text, "html.parser")
@@ -127,7 +128,7 @@ def check_homepage_and_links(session):
         except Exception as e:
             if attempt == 2:
                 return {"ok": False, "status": 0, "time": round(time.time() - start, 2), "internal_links": set(), "top_titles": [], "error": str(e)[:120]}
-        time.sleep(3)
+        time.sleep(5)
 
 
 def collect_all_website_urls(session, homepage_links):
@@ -139,7 +140,7 @@ def collect_all_website_urls(session, homepage_links):
     sitemap_url = f"{SITE_URL}/sitemap.xml"
 
     try:
-        res = session.get(sitemap_url, timeout=30)
+        res = session.get(sitemap_url, timeout=60)
         if res.status_code == 200:
             sitemap_ok = True
             soup = BeautifulSoup(res.text, "xml")
@@ -149,7 +150,7 @@ def collect_all_website_urls(session, homepage_links):
             if child_sitemaps:
                 for sm in child_sitemaps:
                     try:
-                        c_res = session.get(sm, timeout=25)
+                        c_res = session.get(sm, timeout=60)
                         if c_res.status_code == 200:
                             c_soup = BeautifulSoup(c_res.text, "xml")
                             for l in c_soup.find_all("loc"):
@@ -166,14 +167,28 @@ def collect_all_website_urls(session, homepage_links):
     except Exception:
         pass
 
-    return sitemap_ok, sorted(all_urls)
+    # 🚨 नया लॉजिक: सारे एपिसोड पेज चेक करने की जगह सिर्फ 10% चेक करेंगे
+    series_urls = []
+    episode_urls = []
+    for u in all_urls:
+        if "/watch/" in u:
+            episode_urls.append(u)
+        else:
+            series_urls.append(u)
+
+    # एपिसोड्स में से सिर्फ 50 रैंडम पेज उठाओ (सर्वर बचाने के लिए)
+    if len(episode_urls) > 50:
+        episode_urls = random.sample(episode_urls, 50)
+
+    final_urls = series_urls + episode_urls
+    return sitemap_ok, sorted(final_urls)
 
 
 def check_single_url_smart(session, url):
-    for attempt in range(4):
+    for attempt in range(3):
         try:
-            time.sleep(0.2)  # 🚨 0.45 से घटाकर 0.2 कर दिया
-            with session.get(url, timeout=25, allow_redirects=True) as r:
+            time.sleep(0.5)
+            with session.get(url, timeout=60, allow_redirects=True) as r: # 🚨 टाइमआउट 60 कर दिया
                 code = r.status_code
                 if code == 200:
                     issues = []
@@ -201,13 +216,13 @@ def check_single_url_smart(session, url):
                         return url, False, f"SEO Issues: {', '.join(issues)}"
                     return url, True, "200"
 
-                if code in (429, 502, 503, 504) and attempt < 3:
-                    time.sleep(3 * (attempt + 1))
+                if code in (429, 502, 503, 504) and attempt < 2:
+                    time.sleep(10)
                     continue
                 return url, False, f"HTTP {code}"
         except Exception:
-            if attempt < 3:
-                time.sleep(3 * (attempt + 1))
+            if attempt < 2:
+                time.sleep(10)
                 continue
             return url, False, "Timeout"
 
@@ -240,7 +255,7 @@ def check_entire_website(session, all_urls):
             else:
                 broken_pages.append((url, status_info))
 
-            if done % 250 == 0 or done == total:
+            if done % 50 == 0 or done == total:
                 print(f"   প্রোগ্রেস: {done}/{total} পেজ (সঠিক: {ok_count}, এরর: {len(broken_pages)})")
 
     duration = round(time.time() - start_time, 1)
@@ -255,7 +270,7 @@ def send_telegram_message(text):
         return False
     api_url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
     try:
-        res = requests.post(api_url, data={"chat_id": ADMIN_CHAT_ID, "text": text[:3900], "parse_mode": "HTML", "disable_web_page_preview": True}, timeout=25)
+        res = requests.post(api_url, data={"chat_id": ADMIN_CHAT_ID, "text": text[:3900], "parse_mode": "HTML", "disable_web_page_preview": True}, timeout=30)
         return res.json().get("ok", False)
     except Exception:
         return False
@@ -267,7 +282,7 @@ def send_telegram_document(file_path, caption=""):
     api_url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendDocument"
     try:
         with open(file_path, "rb") as f:
-            res = requests.post(api_url, data={"chat_id": ADMIN_CHAT_ID, "caption": caption[:1000], "parse_mode": "HTML"}, files={"document": (os.path.basename(file_path), f, "text/plain")}, timeout=30)
+            res = requests.post(api_url, data={"chat_id": ADMIN_CHAT_ID, "caption": caption[:1000], "parse_mode": "HTML"}, files={"document": (os.path.basename(file_path), f, "text/plain")}, timeout=35)
         return res.json().get("ok", False)
     except Exception:
         return False
@@ -315,7 +330,7 @@ def main():
     else:
         lines.append(f"• ❌ <b>সমস্যা পাওয়া গেছে:</b> {len(broken_list)}টি পেজ")
 
-    lines.append(f"• <b>অ্যানিমে পেজ:</b> {scan_stats['anime_pages']} | <b>এপিসোড পেজ:</b> {scan_stats['episode_pages']}")
+    lines.append(f"• <b>অ্যানিমে পেজ:</b> {scan_stats['anime_pages']} | <b>এপিসোড পেজ:</b> {scan_stats['episode_pages']} (র‍্যান্ডম)")
     lines.append(f"• <b>সাইটম্যাপ:</b> {'✅ সক্রিয়' if sitemap_ok else '⚠️ সমস্যা আছে'}")
 
     lines.append("\n🗄️ <b>GitHub ডেটাবেস:</b>")
