@@ -3,22 +3,20 @@ import sys
 import time
 import json
 import html
-import warnings # 🚨 वार्निंग फिक्स के लिए जोड़ा गया
+import warnings
 from collections import Counter
 from datetime import datetime, timezone, timedelta
 from urllib.parse import urlparse, urljoin
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import requests
 from requests.adapters import HTTPAdapter
-from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning # 🚨 जोड़ा गया
+from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning
 
-# 🚨 XML वाली पीली वार्निंग को पूरी तरह इग्नोर करने के लिए
 warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 
 ROOT_DIR = os.getcwd()
 DB_FILE = os.path.join(ROOT_DIR, "database", "storage.json")
 
-# লোকাল পিসিতে টেস্ট করার জন্য .env লোড করা হচ্ছে
 env_path = os.path.join(ROOT_DIR, ".env")
 if os.path.exists(env_path):
     with open(env_path, "r", encoding="utf-8") as f:
@@ -33,7 +31,7 @@ ADMIN_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
 SITE_URL = "https://animenest.co.in"
 SITE_DOMAIN = urlparse(SITE_URL).netloc.lower()
-MAX_WORKERS = 1 
+MAX_WORKERS = 5  # 🚨 1 से बढ़ाकर 5 कर दिया
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
@@ -47,7 +45,7 @@ def get_ist_time_str():
 
 def create_http_session():
     session = requests.Session()
-    adapter = HTTPAdapter(pool_connections=MAX_WORKERS + 3, pool_maxsize=MAX_WORKERS + 3)
+    adapter = HTTPAdapter(pool_connections=MAX_WORKERS + 5, pool_maxsize=MAX_WORKERS + 5)
     session.mount("http://", adapter)
     session.mount("https://", adapter)
     session.headers.update(HEADERS)
@@ -94,7 +92,7 @@ def load_db_stats():
                 eps = a.get("episodes", [])
                 if isinstance(eps, list) and len(eps) > 0:
                     total_eps += len(eps)
-                    total_seasons += 1 
+                    total_seasons += 1
         return total_anime, total_seasons, total_eps
     except Exception:
         return 0, 0, 0
@@ -144,8 +142,7 @@ def collect_all_website_urls(session, homepage_links):
         res = session.get(sitemap_url, timeout=30)
         if res.status_code == 200:
             sitemap_ok = True
-            # 🚨 यहाँ "html.parser" की जगह "xml" कर दिया है
-            soup = BeautifulSoup(res.text, "xml") 
+            soup = BeautifulSoup(res.text, "xml")
             locs = [loc.get_text(strip=True) for loc in soup.find_all("loc") if loc.get_text(strip=True)]
 
             child_sitemaps = [u for u in locs if u.endswith(".xml")]
@@ -154,7 +151,6 @@ def collect_all_website_urls(session, homepage_links):
                     try:
                         c_res = session.get(sm, timeout=25)
                         if c_res.status_code == 200:
-                            # 🚨 यहाँ भी "xml" कर दिया है
                             c_soup = BeautifulSoup(c_res.text, "xml")
                             for l in c_soup.find_all("loc"):
                                 norm = normalize_internal_url(l.get_text(strip=True), SITE_URL)
@@ -176,25 +172,25 @@ def collect_all_website_urls(session, homepage_links):
 def check_single_url_smart(session, url):
     for attempt in range(4):
         try:
-            time.sleep(0.45)
+            time.sleep(0.2)  # 🚨 0.45 से घटाकर 0.2 कर दिया
             with session.get(url, timeout=25, allow_redirects=True) as r:
                 code = r.status_code
                 if code == 200:
                     issues = []
                     soup = BeautifulSoup(r.text, "html.parser")
-                    
+
                     if "/watch/" in url:
                         title_tag = soup.find("title")
                         if not title_tag or len(title_tag.text.strip()) < 5:
                             issues.append("Missing Title")
-                            
+
                         meta_desc = soup.find("meta", attrs={"name": "description"})
                         if not meta_desc or len(meta_desc.get("content", "").strip()) < 10:
                             issues.append("Missing Meta Desc")
-                            
+
                         has_video_container = soup.find(id="videoSectionWrapper") or soup.find(id="videoPlayer") or soup.find(class_="video-player")
                         has_server_text = soup.find(string=re.compile(r'Server|Watch Now|Download', re.IGNORECASE))
-                        
+
                         if not soup.find("iframe") and not soup.find("video") and not has_video_container and not has_server_text:
                             issues.append("No Video Player")
 
@@ -204,14 +200,14 @@ def check_single_url_smart(session, url):
                     if issues:
                         return url, False, f"SEO Issues: {', '.join(issues)}"
                     return url, True, "200"
-                    
+
                 if code in (429, 502, 503, 504) and attempt < 3:
-                    time.sleep(4 * (attempt + 1))
+                    time.sleep(3 * (attempt + 1))
                     continue
                 return url, False, f"HTTP {code}"
         except Exception:
             if attempt < 3:
-                time.sleep(4 * (attempt + 1))
+                time.sleep(3 * (attempt + 1))
                 continue
             return url, False, "Timeout"
 
