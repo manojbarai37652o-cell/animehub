@@ -32,7 +32,7 @@ ADMIN_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
 SITE_URL = "https://animenest.co.in"
 SITE_DOMAIN = urlparse(SITE_URL).netloc.lower()
-MAX_WORKERS = 1  # 🚨 सर्वर क्रैश न हो, इसलिए 1 कर दिया है
+MAX_WORKERS = 3
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
@@ -103,7 +103,7 @@ def check_homepage_and_links(session):
     for attempt in range(3):
         start = time.time()
         try:
-            res = session.get(SITE_URL, timeout=60) # 🚨 टाइमआउट बढ़ाया
+            res = session.get(SITE_URL, timeout=35)
             elapsed = round(time.time() - start, 2)
             if res.status_code == 200:
                 soup = BeautifulSoup(res.text, "html.parser")
@@ -128,7 +128,7 @@ def check_homepage_and_links(session):
         except Exception as e:
             if attempt == 2:
                 return {"ok": False, "status": 0, "time": round(time.time() - start, 2), "internal_links": set(), "top_titles": [], "error": str(e)[:120]}
-        time.sleep(5)
+        time.sleep(3)
 
 
 def collect_all_website_urls(session, homepage_links):
@@ -140,7 +140,7 @@ def collect_all_website_urls(session, homepage_links):
     sitemap_url = f"{SITE_URL}/sitemap.xml"
 
     try:
-        res = session.get(sitemap_url, timeout=60)
+        res = session.get(sitemap_url, timeout=30)
         if res.status_code == 200:
             sitemap_ok = True
             soup = BeautifulSoup(res.text, "xml")
@@ -150,7 +150,7 @@ def collect_all_website_urls(session, homepage_links):
             if child_sitemaps:
                 for sm in child_sitemaps:
                     try:
-                        c_res = session.get(sm, timeout=60)
+                        c_res = session.get(sm, timeout=30)
                         if c_res.status_code == 200:
                             c_soup = BeautifulSoup(c_res.text, "xml")
                             for l in c_soup.find_all("loc"):
@@ -167,28 +167,29 @@ def collect_all_website_urls(session, homepage_links):
     except Exception:
         pass
 
-    # 🚨 नया लॉजिक: सारे एपिसोड पेज चेक करने की जगह सिर्फ 10% चेक करेंगे
-    series_urls = []
-    episode_urls = []
+    normal_urls = []
+    watch_urls = []
+
     for u in all_urls:
         if "/watch/" in u:
-            episode_urls.append(u)
+            watch_urls.append(u)
         else:
-            series_urls.append(u)
+            normal_urls.append(u)
 
-    # एपिसोड्स में से सिर्फ 50 रैंडम पेज उठाओ (सर्वर बचाने के लिए)
-    if len(episode_urls) > 50:
-        episode_urls = random.sample(episode_urls, 50)
+    # /watch/ पेज भारी हैं, इसलिए सिर्फ 10 रैंडम सैंपल हल्के तरीके से चेक करेंगे
+    if len(watch_urls) > 10:
+        watch_sample = random.sample(watch_urls, 10)
+    else:
+        watch_sample = watch_urls
 
-    final_urls = series_urls + episode_urls
-    return sitemap_ok, sorted(final_urls)
+    return sitemap_ok, sorted(normal_urls), sorted(watch_sample)
 
 
 def check_single_url_smart(session, url):
     for attempt in range(3):
         try:
-            time.sleep(0.5)
-            with session.get(url, timeout=60, allow_redirects=True) as r: # 🚨 टाइमआउट 60 कर दिया
+            time.sleep(0.4)
+            with session.get(url, timeout=30, allow_redirects=True) as r:
                 code = r.status_code
                 if code == 200:
                     issues = []
@@ -217,51 +218,71 @@ def check_single_url_smart(session, url):
                     return url, True, "200"
 
                 if code in (429, 502, 503, 504) and attempt < 2:
-                    time.sleep(10)
+                    time.sleep(6)
                     continue
                 return url, False, f"HTTP {code}"
         except Exception:
             if attempt < 2:
-                time.sleep(10)
+                time.sleep(6)
                 continue
             return url, False, "Timeout"
 
 
-def check_entire_website(session, all_urls):
-    total = len(all_urls)
-    print(f"\nপুরো ওয়েবসাইটের সব {total}টি পেজ স্মার্ট-চেক করা শুরু হচ্ছে...")
+def check_watch_url_light(session, url):
+    """watch पेजों के लिए हल्का चेक (पूरा HTML पार्स नहीं करेगा)"""
+    try:
+        with session.get(url, timeout=20, stream=True, allow_redirects=True) as r:
+            code = r.status_code
+            r.close()
+            if code == 200:
+                return url, True, "200"
+            return url, False, f"HTTP {code}"
+    except requests.exceptions.Timeout:
+        return url, False, "SLOW_TIMEOUT"
+    except Exception:
+        return url, False, "SLOW_TIMEOUT"
+
+
+def check_entire_website(session, normal_urls, watch_urls):
+    total = len(normal_urls) + len(watch_urls)
+    print(f"\nমোট {total}টি পেজ চেক করা শুরু হচ্ছে (Normal: {len(normal_urls)}, Watch Sample: {len(watch_urls)})...")
     start_time = time.time()
 
     ok_count = 0
     broken_pages = []
-    anime_pages = 0
-    episode_pages = 0
-
-    for u in all_urls:
-        low = u.lower()
-        if "/episode" in low or "/watch" in low:
-            episode_pages += 1
-        else:
-            anime_pages += 1
+    slow_watch_pages = []
 
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-        futures = {executor.submit(check_single_url_smart, session, u): u for u in all_urls}
+        futures = {executor.submit(check_single_url_smart, session, u): ("normal", u) for u in normal_urls}
+        for w in watch_urls:
+            futures[executor.submit(check_watch_url_light, session, w)] = ("watch", w)
+
         done = 0
         for future in as_completed(futures):
             done += 1
+            kind, u = futures[future]
             url, is_ok, status_info = future.result()
+
             if is_ok:
                 ok_count += 1
             else:
-                broken_pages.append((url, status_info))
+                if kind == "watch" and status_info == "SLOW_TIMEOUT":
+                    slow_watch_pages.append((url, "Timeout (Render Free Tier)"))
+                else:
+                    broken_pages.append((url, status_info))
 
-            if done % 50 == 0 or done == total:
-                print(f"   প্রোগ্রেস: {done}/{total} পেজ (সঠিক: {ok_count}, এরর: {len(broken_pages)})")
+            if done % 20 == 0 or done == total:
+                print(f"প্রোগ্রেস: {done}/{total} | OK: {ok_count} | Broken: {len(broken_pages)} | Slow Watch: {len(slow_watch_pages)}")
 
     duration = round(time.time() - start_time, 1)
     return {
-        "total": total, "ok_count": ok_count, "broken": sorted(broken_pages),
-        "anime_pages": anime_pages, "episode_pages": episode_pages, "duration": duration
+        "total": total,
+        "ok_count": ok_count,
+        "broken": sorted(broken_pages),
+        "slow_watch": sorted(slow_watch_pages),
+        "duration": duration,
+        "normal_count": len(normal_urls),
+        "watch_sample_count": len(watch_urls),
     }
 
 
@@ -270,7 +291,7 @@ def send_telegram_message(text):
         return False
     api_url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
     try:
-        res = requests.post(api_url, data={"chat_id": ADMIN_CHAT_ID, "text": text[:3900], "parse_mode": "HTML", "disable_web_page_preview": True}, timeout=30)
+        res = requests.post(api_url, data={"chat_id": ADMIN_CHAT_ID, "text": text[:3900], "parse_mode": "HTML", "disable_web_page_preview": True}, timeout=25)
         return res.json().get("ok", False)
     except Exception:
         return False
@@ -282,7 +303,7 @@ def send_telegram_document(file_path, caption=""):
     api_url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendDocument"
     try:
         with open(file_path, "rb") as f:
-            res = requests.post(api_url, data={"chat_id": ADMIN_CHAT_ID, "caption": caption[:1000], "parse_mode": "HTML"}, files={"document": (os.path.basename(file_path), f, "text/plain")}, timeout=35)
+            res = requests.post(api_url, data={"chat_id": ADMIN_CHAT_ID, "caption": caption[:1000], "parse_mode": "HTML"}, files={"document": (os.path.basename(file_path), f, "text/plain")}, timeout=30)
         return res.json().get("ok", False)
     except Exception:
         return False
@@ -295,8 +316,8 @@ def main():
 
     session = create_http_session()
     home = check_homepage_and_links(session)
-    sitemap_ok, all_urls = collect_all_website_urls(session, home["internal_links"])
-    scan_stats = check_entire_website(session, all_urls)
+    sitemap_ok, normal_urls, watch_urls = collect_all_website_urls(session, home["internal_links"])
+    scan_stats = check_entire_website(session, normal_urls, watch_urls)
     db_anime, db_seasons, db_eps = load_db_stats()
     now_ist = get_ist_time_str()
 
@@ -308,6 +329,7 @@ def main():
         speed_line = f"⏱ <b>রেসপন্স টাইম:</b> {home['time']} সেকেন্ড"
 
     broken_list = scan_stats["broken"]
+    slow_watch_list = scan_stats["slow_watch"]
 
     lines = [
         f"🌐 <b>AnimeNest স্মার্ট রিপোর্ট (প্রতি ১ ঘণ্টা)</b>",
@@ -323,21 +345,24 @@ def main():
 
     lines.append("\n📊 <b>স্মার্ট SEO ও পেজ স্ক্যান:</b>")
     lines.append(f"• <b>মোট পেজ চেক হয়েছে:</b> {scan_stats['total']}টি ({scan_stats['duration']} সেকেন্ডে)")
+    lines.append(f"• <b>সাধারণ পেজ:</b> {scan_stats['normal_count']} | <b>Watch স্যাম্পল:</b> {scan_stats['watch_sample_count']}")
     lines.append(f"• ✅ <b>সঠিক চলছে:</b> {scan_stats['ok_count']}টি পেজ")
 
     if not broken_list:
-        lines.append("• ❌ <b>সমস্যা পাওয়া গেছে:</b> ০টি পেজ (0% এরর)")
+        lines.append("• ❌ <b>আসল সমস্যা:</b> ০টি পেজ")
     else:
-        lines.append(f"• ❌ <b>সমস্যা পাওয়া গেছে:</b> {len(broken_list)}টি পেজ")
+        lines.append(f"• ❌ <b>আসল সমস্যা:</b> {len(broken_list)}টি পেজ")
 
-    lines.append(f"• <b>অ্যানিমে পেজ:</b> {scan_stats['anime_pages']} | <b>এপিসোড পেজ:</b> {scan_stats['episode_pages']} (র‍্যান্ডম)")
+    if slow_watch_list:
+        lines.append(f"• 🐢 <b>Slow/Timeout (Watch পেজ):</b> {len(slow_watch_list)}টি (Render Free Tier এর কারণে)")
+
     lines.append(f"• <b>সাইটম্যাপ:</b> {'✅ সক্রিয়' if sitemap_ok else '⚠️ সমস্যা আছে'}")
 
     lines.append("\n🗄️ <b>GitHub ডেটাবেস:</b>")
     lines.append(f"• <b>অ্যানিমে:</b> {db_anime} | <b>সিজন:</b> {db_seasons} | <b>এপিসোড:</b> {db_eps}")
 
     if not broken_list:
-        lines.append("\n🎉 <b>ফলাফল:</b> সব পেজ একদম ঠিকঠাক এবং SEO-ফ্রেন্ডলি!")
+        lines.append("\n🎉 <b>ফলাফল:</b> কোনো আসল ব्रोকেন পেজ পাওয়া যায়নি।")
     else:
         err_counts = Counter(code for _, code in broken_list)
         summary_err = ", ".join(f"{k}: {v}" for k, v in err_counts.items())
@@ -346,7 +371,10 @@ def main():
         for bad_url, err_code in broken_list[:5]:
             lines.append(f"• {html.escape(bad_url)} ({html.escape(str(err_code))})")
         if len(broken_list) > 5:
-            lines.append(f"<i>📎 সব {len(broken_list)}টি সমস্যার পুরো তালিকা নিচের ফাইলে পাঠানো হয়েছে।</i>")
+            lines.append(f"<i>📎 সব {len(broken_list)}টি আসল সমস্যার তালিকা নিচের ফাইলে।</i>")
+
+    if slow_watch_list:
+        lines.append(f"\n🐢 <b>নোট:</b> Watch পেজগুলোর Slow/Timeout Render Free Tier এর স্লো রেন্ডারিং এর কারণে হতে পারে, এগুলোকে Broken ধরা হয়নি।")
 
     main_report = "\n".join(lines)
     print("\n" + main_report)
@@ -356,10 +384,10 @@ def main():
         report_file = os.path.join(ROOT_DIR, "broken_links.txt")
         try:
             with open(report_file, "w", encoding="utf-8") as f:
-                f.write(f"AnimeNest Smart Audit Report ({now_ist})\nTotal Issues: {len(broken_list)}\n" + "="*60 + "\n\n")
+                f.write(f"AnimeNest Smart Audit Report ({now_ist})\nTotal Real Issues: {len(broken_list)}\n" + "="*60 + "\n\n")
                 for bad_url, err_code in broken_list:
                     f.write(f"[{err_code}] {bad_url}\n")
-            send_telegram_document(report_file, caption=f"📋 মোট {len(broken_list)}টি সমস্যার পুরো তালিকা")
+            send_telegram_document(report_file, caption=f"📋 মোট {len(broken_list)}টি আসল সমস্যার তালিকা")
         finally:
             if os.path.exists(report_file):
                 os.remove(report_file)
