@@ -20,5 +20,5 @@ RUN pip install --no-cache-dir -r requirements.txt
 # बाकी सारा कोड कॉपी करो
 COPY . /app/
 
-# Render के लिए Gunicorn कमांड
-CMD ["gunicorn", "--bind", "0.0.0.0:10000", "--timeout", "120", "--workers", "1", "app:app"]
+# Render के लिए Gunicorn कमांड (app:app की जगह run:app)
+CMD ["gunicorn", "--bind", "0.0.0.0:10000", "--timeout", "120", "--workers", "1", "run:app"]
