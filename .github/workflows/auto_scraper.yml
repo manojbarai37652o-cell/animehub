@@ -1,12 +1,9 @@
-name: AnimeNest Hourly Full Website Monitor
+name: AnimeNest Manual Website Monitor
 
 on:
-  schedule:
-    - cron: '23 * * * *'
+  # 🛠️ Schedule (हर घंटे वाला) और Push (हर कमिट पर चलने वाला) ट्रिगर हटा दिए गए हैं
+  # अब यह सिर्फ तब चलेगा जब तू खुद GitHub से मैन्युअली "Run workflow" दबाएगा
   workflow_dispatch:
-  push:
-    branches:
-      - main
 
 permissions:
   contents: read
@@ -14,7 +11,7 @@ permissions:
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 120 # 🚨 60 से बढ़ाकर 120 कर दिया
+    timeout-minutes: 60
 
     steps:
       - name: Checkout Code
