@@ -20,7 +20,7 @@
 </div>
 
 <script>
-    // 🛠️ ग्लोबल फंक्शन बनाया ताकि SPA से इसे कॉल किया जा सके
+    // 🛠️ ग्लोबल फंक्शन ताकि SPA नेविगेशन पर base.html से तुरंत कॉल किया जा सके
     window.loadWatchlist = function() {
         let watchlist = JSON.parse(localStorage.getItem('animeWatchlist')) || [];
         const grid = document.getElementById('watchlist-grid');
