@@ -17,8 +17,11 @@
 </div>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
+    // 🛠️ SPA SAFE FUNCTION: Har baar page load par isse call kiya jayega
+    window.loadHistory = function() {
         const container = document.getElementById('historyContainer');
+        if (!container) return;
+
         let historyData = JSON.parse(localStorage.getItem('animeHistory')) || [];
 
         // 🛠️ 24 Hour Auto-Delete Logic
@@ -59,14 +62,16 @@
         });
         
         container.innerHTML = htmlContent;
-    });
+    };
 
     // हिस्ट्री क्लियर करने का फंक्शन
-    function clearWatchHistory() {
+    window.clearWatchHistory = function() {
         if (confirm("क्या आप सच में अपनी पूरी हिस्ट्री डिलीट करना चाहते हैं?")) {
             localStorage.removeItem('animeHistory');
-            location.reload(); // पेज को रिफ्रेश करो
+            window.loadHistory(); // बिना रिफ्रेश किए UI तुरंत अपडेट करो
         }
-    }
+    };
+
+    document.addEventListener('DOMContentLoaded', window.loadHistory);
 </script>
 {% endblock %}
