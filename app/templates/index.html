@@ -612,7 +612,9 @@
         showSlides();
     }
 
+    if (slideInterval) clearTimeout(slideInterval);
     if (slides.length > 0) {
+        slideIndex = 0;
         slideInterval = setTimeout(showSlides, 5000);
     }
 
@@ -635,6 +637,7 @@
             .then(response => response.json())
             .then(data => {
                 const container = document.getElementById('smartRecommendedList');
+                if (!container) return;
                 if (data && data.length > 0) {
                     let htmlContent = '';
                     data.forEach(anime => {
@@ -658,10 +661,8 @@
             .catch(err => console.error("Recommendation error:", err));
     };
 
-    document.addEventListener('DOMContentLoaded', window.loadRecommendations);
-
-    // 🛠️ NAYA: CONTINUE WATCHING JS LOGIC
-    function loadContinueWatching() {
+    // 🛠️ NAYA: CONTINUE WATCHING JS LOGIC (SPA SAFE)
+    window.loadContinueWatching = function() {
         let history = JSON.parse(localStorage.getItem('animeHistory')) || [];
         
         // Filter valid items (must have ep_url)
@@ -703,15 +704,21 @@
         container.innerHTML = html;
     }
 
-    function removeFromHistory(id, btn) {
+    window.removeFromHistory = function(id, btn) {
         let history = JSON.parse(localStorage.getItem('animeHistory')) || [];
         history = history.filter(item => item.id !== id);
         localStorage.setItem('animeHistory', JSON.stringify(history));
         // Remove card from UI smoothly
         btn.closest('.anime-card').remove();
-        if (history.length === 0) document.getElementById('continueWatchingSection').style.display = 'none';
+        if (history.length === 0) {
+            const sec = document.getElementById('continueWatchingSection');
+            if (sec) sec.style.display = 'none';
+        }
     }
 
-    document.addEventListener('DOMContentLoaded', loadContinueWatching);
+    document.addEventListener('DOMContentLoaded', function() {
+        window.loadRecommendations();
+        window.loadContinueWatching();
+    });
 </script>
 {% endblock %}
