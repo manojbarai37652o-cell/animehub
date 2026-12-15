@@ -558,7 +558,6 @@
                 </div>
             </div>
             <div class="chat-header-actions">
-                <!-- 🛠️ NEW: Notification Bell Toggle -->
                 <button class="notification-toggle-btn inactive" id="notifToggleBtn" onclick="toggleNotification()" title="Toggle Notifications">
                     <i class="fas fa-bell-slash"></i>
                 </button>
@@ -567,11 +566,9 @@
         </div>
         
         <div class="chat-messages" id="chatMessages">
-            <!-- Dynamic Messages injected here -->
         </div>
         
         <div class="chat-input-area">
-            <!-- Emoji Picker Container -->
             <div class="emoji-picker" id="emojiPicker">
                 <span onclick="addEmoji('😀')">😀</span>
                 <span onclick="addEmoji('😂')">😂</span>
@@ -609,7 +606,6 @@
                 <i class="fas fa-history"></i>
                 <span>History</span>
             </a>
-            <!-- 🛠️ NEW: Chat Button with Notification Dot -->
             <a href="javascript:void(0)" onclick="toggleChat()" class="nav-item">
                 <i class="fas fa-comments"></i>
                 <span>Chat</span>
@@ -627,7 +623,6 @@
     <script>
         history.replaceState({ url: window.location.pathname }, '', window.location.pathname);
 
-        // 🚨 Mobile keyboard/viewport stability ke liye dynamic height
         function updateChatViewportHeight() {
             const vh = (window.visualViewport ? window.visualViewport.height : window.innerHeight);
             document.documentElement.style.setProperty('--chat-vh', vh + 'px');
@@ -638,6 +633,20 @@
         if (window.visualViewport) {
             window.visualViewport.addEventListener('resize', updateChatViewportHeight);
         }
+
+        // 🚨 NAYA FIX: Har SPA पेज लोड होने पर सही initializer चलाओ
+        window.initCurrentPage = function(url) {
+            const path = (url || window.location.pathname).toLowerCase();
+
+            if (path === '/' || path === '/home') {
+                if (typeof window.loadRecommendations === 'function') window.loadRecommendations();
+                if (typeof window.loadContinueWatching === 'function') window.loadContinueWatching();
+            } else if (path.includes('/watchlist')) {
+                if (typeof window.loadWatchlist === 'function') window.loadWatchlist();
+            } else if (path.includes('/history')) {
+                if (typeof window.loadHistory === 'function') window.loadHistory();
+            }
+        };
 
         document.addEventListener('DOMContentLoaded', function() {
             const splash = document.getElementById("splash-screen");
@@ -667,6 +676,7 @@
             }
             renderRecentSearches();
             initChatNotificationState();
+            window.initCurrentPage();
         });
 
         function openSearch() {
@@ -919,11 +929,8 @@
                     });
                     if (pushState) { history.pushState({ url: href }, '', href); }
 
-                    if (href.includes('/watchlist')) {
-                        if (typeof window.loadWatchlist === 'function') window.loadWatchlist();
-                    } else if (href === '/' || href === '/home') {
-                        if (typeof window.loadRecommendations === 'function') window.loadRecommendations();
-                    }
+                    // 🚨 स्क्रिप्ट चलने के तुरंत बाद पेज इनिशियलाइज़ करो
+                    setTimeout(() => window.initCurrentPage(href), 30);
                 } else { window.location.href = href; }
             } catch (err) { window.location.href = href; } finally {
                 hideSpaLoader();
@@ -961,7 +968,6 @@
             localStorage.setItem('animeNestUser', guestName);
         }
 
-        // Notification State Logic
         function initChatNotificationState() {
             const savedState = localStorage.getItem('animeChatNotifActive');
             if (savedState === 'true') {
@@ -1052,7 +1058,6 @@
             } catch(e) { console.error("Chat fetch error", e); }
         }
 
-        // 🛠️ LIGHTWEIGHT BACKGROUND POLLING (Every 15 seconds)
         function startBackgroundPolling() {
             clearInterval(backgroundPollInterval);
             backgroundPollInterval = setInterval(async () => {
@@ -1104,7 +1109,6 @@
             }
         }
 
-        // 🛠️ EMOJI PICKER FUNCTIONS
         function toggleEmojiPicker() {
             const picker = document.getElementById('emojiPicker');
             picker.style.display = picker.style.display === 'none' || picker.style.display === '' ? 'grid' : 'none';
@@ -1116,7 +1120,6 @@
             input.focus();
         }
 
-        // Close emoji picker when clicking outside
         document.addEventListener('click', function(e) {
             const picker = document.getElementById('emojiPicker');
             const emojiBtn = e.target.closest('.emoji-icon');
@@ -1125,7 +1128,6 @@
             }
         });
 
-        // Input focus hone par keyboard ke saath layout set ho aur niche scroll ho
         const chatInputEl = document.getElementById('chatInput');
         if (chatInputEl) {
             chatInputEl.addEventListener('focus', () => {
