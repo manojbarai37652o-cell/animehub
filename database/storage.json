@@ -524789,6 +524789,21 @@
                                     "url": "https://filesforever.link/embed/e4d9cr2"
                                 }
                             ]
+                        },
+                        {
+                            "title": "1x11",
+                            "url": "https://toonstream.us/episode/the-laid-off-cheat-granting-mage-enjoys-a-second-lease-on-life-1x11/",
+                            "video_url": "https://rubystm.com/e/8rs82ylsuioy.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/8rs82ylsuioy.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesforever.link/embed/g7jh6os"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -524941,6 +524956,21 @@
                         {
                             "server": "Server 2",
                             "url": "https://filesforever.link/embed/e4d9cr2"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x11",
+                    "url": "https://toonstream.us/episode/the-laid-off-cheat-granting-mage-enjoys-a-second-lease-on-life-1x11/",
+                    "video_url": "https://rubystm.com/e/8rs82ylsuioy.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/8rs82ylsuioy.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/g7jh6os"
                         }
                     ]
                 }
