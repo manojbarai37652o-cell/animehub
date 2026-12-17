@@ -467647,6 +467647,21 @@
                                     "type": "iframe"
                                 }
                             ]
+                        },
+                        {
+                            "title": "1x12",
+                            "url": "https://toonstream.us/episode/overgeared-1x12/",
+                            "video_url": "https://rubystm.com/e/as6xpsjct9ai.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/as6xpsjct9ai.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesforever.link/embed/ap6124k"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -467869,6 +467884,21 @@
                             "name": "Server 4 (Ravok)",
                             "url": "https://ravok.buzz/video/caec17d84884addeec35c3610645ab63",
                             "type": "iframe"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x12",
+                    "url": "https://toonstream.us/episode/overgeared-1x12/",
+                    "video_url": "https://rubystm.com/e/as6xpsjct9ai.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/as6xpsjct9ai.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/ap6124k"
                         }
                     ]
                 }
@@ -616014,6 +616044,21 @@
                                     "url": "https://filesforever.link/embed/rccceut"
                                 }
                             ]
+                        },
+                        {
+                            "title": "1x8",
+                            "url": "https://toonstream.us/episode/even-though-i'm-a-super-timid-noble-girl,-i-accepted-the-bet-from-my-cunning-fiancé-1x8/",
+                            "video_url": "https://rubystm.com/e/6vloylhlsop6.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/6vloylhlsop6.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesforever.link/embed/wcw3lpm"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -616121,6 +616166,21 @@
                         {
                             "server": "Server 2",
                             "url": "https://filesforever.link/embed/rccceut"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x8",
+                    "url": "https://toonstream.us/episode/even-though-i'm-a-super-timid-noble-girl,-i-accepted-the-bet-from-my-cunning-fiancé-1x8/",
+                    "video_url": "https://rubystm.com/e/6vloylhlsop6.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/6vloylhlsop6.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/wcw3lpm"
                         }
                     ]
                 }
