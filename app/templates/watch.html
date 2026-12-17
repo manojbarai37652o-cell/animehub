@@ -386,7 +386,35 @@
 <script>
     (function() {
         const CF_WORKER_URL = "https://animenest-stream.manojbarai37652o.workers.dev";
+        const SMART_LINK_URL = "https://directyp.org/4/d2b39fbde15d7b68b44abb33ed83e114";
+        let lastEpisodeAdTs = 0;
         let activeArtPlayer = null;
+
+        // 🚨 हर Episode क्लिक पर Smart Link (एक नई टैब में, 400ms debounce guard के साथ)
+        document.addEventListener('click', function(e) {
+            const target = e.target;
+            if (!target || typeof target.closest !== 'function') return;
+
+            // Disabled Prev/Next को छोड़ दो
+            if (target.closest('.nav-btn-bottom.disabled')) return;
+
+            const epClickable = target.closest('.play-btn-new, .nav-btn-bottom, .season-option, .ep-card-new, .btn-watch-hero:not(.btn-outline-hero):not(#watchlist-btn)');
+            if (!epClickable) return;
+
+            const now = Date.now();
+            if (now - lastEpisodeAdTs > 400) {
+                lastEpisodeAdTs = now;
+                window.open(SMART_LINK_URL, '_blank', 'noopener,noreferrer');
+            }
+
+            // अगर यूजर ने पूरे Episode कार्ड पर क्लिक किया है (प्ले बटन के बाहर), तो उसी एपिसोड पर नेविगेट कराओ
+            if (epClickable.classList.contains('ep-card-new') && !target.closest('a, button')) {
+                const playLink = epClickable.querySelector('a.play-btn-new');
+                if (playLink && playLink.getAttribute('href')) {
+                    window.location.href = playLink.getAttribute('href');
+                }
+            }
+        }, true);
 
         const AUDIO_LANG_ICON = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;">
             <path d="M5 8l6 6"/>
