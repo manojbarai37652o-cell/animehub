@@ -76,7 +76,6 @@
     .yt-dtap-badge.right { right: 12%; }
     .yt-dtap-badge.show { opacity: 1; }
 
-    /* 🎬 YouTube-Style Sleek Circular Ring Loading Spinner (FIXED: no display override) */
     #artplayerContainer .art-loading,
     .art-video-player .art-loading {
         position: absolute;
@@ -121,7 +120,6 @@
 
 <div class="watch-page">
 
-    <!-- 🛠️ HIDDEN DATA -->
     <div id="animeMetaData" style="display: none;"
          data-id="{{ anime.id }}"
          data-title="{{ anime.title }}"
@@ -137,7 +135,6 @@
     {% if current_ep and (current_ep.video_url or (current_ep.servers and current_ep.servers|length > 0)) %}
     {% set initial_video_url = current_ep.video_url if current_ep.video_url else current_ep.servers[0].url %}
 
-    <!-- 🛠️ ADSTERRA BANNER AD -->
     <div style="display: flex; justify-content: center; align-items: center; width: 100%; padding: 10px 0; margin-bottom: 5px;">
         <script>
           atOptions = {
@@ -151,7 +148,6 @@
         <script src="https://bancadeltempoidea.org/22/f1086b4c6fb35f4c8cfee37163f839f5"></script>
     </div>
 
-    <!-- 🟢 VIDEO PLAYER SECTION 🟢 -->
     <div class="video-section-wrapper" id="videoSectionWrapper">
         <div class="video-player-crunchy" id="mainVideoPlayer" style="position: relative;">
             <iframe id="videoIframe" src="{{ initial_video_url }}"
@@ -161,7 +157,6 @@
                     allow="autoplay; fullscreen; encrypted-media"
                     allowfullscreen>
             </iframe>
-            <!-- 🚀 SERVER 3: CUSTOM ARTPLAYER CONTAINER -->
             <div id="artplayerContainer"></div>
         </div>
         <div class="video-info-bar">
@@ -170,7 +165,6 @@
         </div>
     </div>
 
-    <!-- ⚠️ यूजर के लिए चेतावनी + Broken Video Report -->
     <div style="text-align: center; font-size: 12px; color: #888; margin-top: 5px; margin-bottom: 15px;">
         <p id="playerTipMsg" style="margin-bottom: 8px;">⚠️ Note: If the video redirects you to another site, please press the <b>"Back"</b> button (or try <b>Server 3 Ad-Free</b>).</p>
         <button id="reportBrokenBtn" type="button" onclick="window.triggerAdAndReport()" style="background: rgba(239, 68, 68, 0.12); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;">
@@ -179,7 +173,6 @@
         <p id="reportStatusMsg" style="display: none; font-size: 12px; margin-top: 6px; font-weight: 600;"></p>
     </div>
 
-    <!-- 🟢 SERVER BUTTONS 🟢 -->
     <div class="server-selection-wrapper">
         {% if current_ep.servers and current_ep.servers|length > 0 %}
             {% for server in current_ep.servers %}
@@ -194,14 +187,12 @@
             </button>
         {% endif %}
 
-        <!-- 🚀 NAYA SERVER 3 BUTTON -->
         <button class="server-btn" id="server3Btn" onclick="window.activateServer3(this)">
             <i class="fas fa-bolt"></i> Server 3 <span class="server3-btn-badge">AD-FREE</span>
         </button>
     </div>
     
     {% else %}
-    <!-- 🟡 HERO BANNER 🟡 -->
     <div class="hero-detail hero-fade-in">
         <img src="{{ anime.image }}" alt="{{ anime.title }}" class="hero-bg-image" onerror="this.src='https://via.placeholder.com/800x400?text=No+Poster';">
         <div class="hero-detail-overlay"></div>
@@ -231,14 +222,12 @@
     </div>
     {% endif %}
 
-    <!-- 🟢 TABS 🟢 -->
     <div class="watch-tabs">
         <button class="watch-tab active" onclick="switchTab('episodes', this)">Episodes</button>
         <button class="watch-tab" onclick="switchTab('details', this)">Details</button>
         <button class="watch-tab" onclick="switchTab('similar', this)">Similar</button>
     </div>
 
-    <!-- 🟢 EPISODES TAB 🟢 -->
     <div id="tab-episodes" class="tab-content active">
         {% if seasons|length > 0 %}
         <div class="season-dropdown-wrapper" id="seasonWrapper">
@@ -338,7 +327,6 @@
             {% endif %}
         </div>
 
-        <!-- 🟢 LIVE DYNAMIC COMMENTS SECTION 🟢 -->
         <div class="comments-wrapper">
             <div class="comments-header">
                 <h3><i class="fas fa-comment-dots"></i> Comments</h3>
@@ -355,7 +343,6 @@
             </div>
         </div>
 
-        <!-- 🟢 ANIMEKA / RELATED SERIES 🟢 -->
         <div class="animeka-section">
             <div class="animeka-header">
                 <h3>🔥 Animeka</h3>
@@ -373,7 +360,6 @@
         </div>
     </div>
 
-    <!-- 🟢 DETAILS TAB 🟢 -->
     <div id="tab-details" class="tab-content">
         <div class="details-box">
             <h3>About {{ anime.title }}</h3>
@@ -401,7 +387,6 @@
         </div>
     </div>
 
-    <!-- 🟢 SIMILAR TAB 🟢 -->
     <div id="tab-similar" class="tab-content">
         {% if related_anime %}
         <div class="similar-grid">
@@ -417,7 +402,6 @@
 
 </div>
 
-<!-- 🟢 JAVASCRIPT 🟢 -->
 <script>
     (function() {
         const CF_WORKER_URL = "https://animenest-stream.manojbarai37652o.workers.dev";
@@ -425,12 +409,10 @@
         let lastEpisodeAdTs = 0;
         let activeArtPlayer = null;
 
-        // 🚨 हर Episode क्लिक पर Smart Link (एक नई टैब में, 400ms debounce guard के साथ)
         document.addEventListener('click', function(e) {
             const target = e.target;
             if (!target || typeof target.closest !== 'function') return;
 
-            // Disabled Prev/Next को छोड़ दो
             if (target.closest('.nav-btn-bottom.disabled')) return;
 
             const epClickable = target.closest('.play-btn-new, .nav-btn-bottom, .season-option, .ep-card-new, .btn-watch-hero:not(.btn-outline-hero):not(#watchlist-btn)');
@@ -442,7 +424,6 @@
                 window.open(SMART_LINK_URL, '_blank', 'noopener,noreferrer');
             }
 
-            // अगर यूजर ने पूरे Episode कार्ड पर क्लिक किया है (प्ले बटन के बाहर), तो उसी एपिसोड पर नेविगेट कराओ
             if (epClickable.classList.contains('ep-card-new') && !target.closest('a, button')) {
                 const playLink = epClickable.querySelector('a.play-btn-new');
                 if (playLink && playLink.getAttribute('href')) {
@@ -726,20 +707,63 @@
                                 art.hls.destroy();
                                 art.hls = null;
                             }
+                            // 🚀 SMOOTH STREAMING + SMART ABR CONFIG
                             const hls = new Hls({
-                                maxBufferLength: 30,
-                                maxMaxBufferLength: 60,
-                                startLevel: -1
+                                // Buffer - bada buffer = stall kam
+                                maxBufferLength: 60,
+                                maxMaxBufferLength: 300,
+                                maxBufferSize: 60 * 1000 * 1000,
+                                maxBufferHole: 0.5,
+                                backBufferLength: 30,
+
+                                // ABR - slow net pe turant downgrade, up-switch cautious
+                                startLevel: -1,
+                                testBandwidth: true,
+                                startFragPrefetch: true,
+                                abrEwmaDefaultEstimate: 500000,
+                                abrEwmaFastVoD: 3.0,
+                                abrEwmaSlowVoD: 9.0,
+                                abrBandWidthFactor: 0.7,
+                                abrBandWidthUpFactor: 0.5,
+
+                                // Network retries
+                                manifestLoadingTimeOut: 20000,
+                                manifestLoadingMaxRetry: 4,
+                                levelLoadingMaxRetry: 4,
+                                fragLoadingMaxRetry: 8,
+                                fragLoadingRetryDelay: 500,
+                                fragLoadingMaxRetryTimeout: 30000,
+
+                                // Performance
+                                enableWorker: true,
+                                lowLatencyMode: false,
+                                progressive: false
                             });
                             hls.loadSource(url);
                             hls.attachMedia(video);
                             art.hls = hls;
 
+                            // Soft recovery
                             hls.on(Hls.Events.ERROR, function (event, errData) {
-                                if (errData && errData.fatal) {
-                                    const code = errData.response ? ` (HTTP ${errData.response.code})` : '';
-                                    showPlayerError(artBox, `वीडियो स्ट्रीम लोड नहीं हो सकी: ${errData.details}${code}`);
+                                if (!errData || !errData.fatal) return;
+
+                                if (errData.type === Hls.ErrorTypes.NETWORK_ERROR) {
+                                    try {
+                                        art.notice.show = 'नेटवर्क स्लो है, दोबारा कोशिश कर रहे हैं...';
+                                        hls.startLoad();
+                                    } catch (_) {}
+                                    return;
                                 }
+
+                                if (errData.type === Hls.ErrorTypes.MEDIA_ERROR) {
+                                    try {
+                                        hls.recoverMediaError();
+                                    } catch (_) {}
+                                    return;
+                                }
+
+                                const code = errData.response ? ` (HTTP ${errData.response.code})` : '';
+                                showPlayerError(artBox, `वीडियो स्ट्रीम लोड नहीं हो सकी: ${errData.details}${code}`);
                             });
 
                             hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, function () {
@@ -765,7 +789,26 @@
                                         tooltip: 'Auto',
                                         selector: qualities,
                                         onSelect: function (item) {
-                                            hls.currentLevel = item.level;
+                                            const targetLevel = item.level;
+                                            const curTime = video.currentTime;
+                                            const wasPlaying = !video.paused;
+
+                                            if (targetLevel === -1) {
+                                                // Auto mode
+                                                hls.currentLevel = -1;
+                                                hls.loadLevel = -1;
+                                                art.notice.show = 'Quality: Auto';
+                                            } else {
+                                                // Force specific quality + flush buffer for immediate visual change
+                                                hls.currentLevel = targetLevel;
+                                                hls.loadLevel = targetLevel;
+                                                try {
+                                                    hls.stopLoad();
+                                                    hls.startLoad(curTime);
+                                                    if (wasPlaying) video.play().catch(() => {});
+                                                } catch (_) {}
+                                                art.notice.show = `Quality: ${item.html}`;
+                                            }
                                             return item.html;
                                         },
                                     });
