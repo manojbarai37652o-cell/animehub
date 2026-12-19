@@ -632439,6 +632439,21 @@
                             "url": "https://toonstream.us/episode/firefly-wedding-1x7/",
                             "video_url": "",
                             "servers": []
+                        },
+                        {
+                            "title": "1x8",
+                            "url": "https://toonstream.us/episode/firefly-wedding-1x8/",
+                            "video_url": "https://rubystm.com/e/hwdwq4qtkwrn.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/hwdwq4qtkwrn.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesforever.link/embed/zu6h6u7"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -632539,6 +632554,21 @@
                     "url": "https://toonstream.us/episode/firefly-wedding-1x7/",
                     "video_url": "",
                     "servers": []
+                },
+                {
+                    "title": "1x8",
+                    "url": "https://toonstream.us/episode/firefly-wedding-1x8/",
+                    "video_url": "https://rubystm.com/e/hwdwq4qtkwrn.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/hwdwq4qtkwrn.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/zu6h6u7"
+                        }
+                    ]
                 }
             ]
         },
