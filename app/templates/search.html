@@ -1,5 +1,12 @@
 {% extends "base.html" %}
 
+{% set seo_q = (search_query or '')|trim %}
+
+{% block title %}{% if seo_q %}{{ seo_q }} Anime - Watch Free Hindi Dub & English Sub Online in HD | AnimeNest{% else %}Search Anime Online Free - Watch Hindi Dubbed Anime in HD | AnimeNest{% endif %}{% endblock %}
+{% block description %}{% if seo_q %}Find and watch {{ seo_q }} anime online for free on AnimeNest in Hindi Dub, English Sub, Tamil, Telugu and multi-audio HD quality. Stream all episodes instantly without signup or login.{% else %}Search your favorite anime series, movies and cartoons on AnimeNest and watch them online free in Hindi Dub, English Sub HD quality with multi-audio and fast streaming servers.{% endif %}{% endblock %}
+{% block og_title %}{% if seo_q %}{{ seo_q }} Anime - Watch Free Online in HD | AnimeNest{% else %}Search Anime Online - AnimeNest{% endif %}{% endblock %}
+{% block og_description %}{% if seo_q %}Watch {{ seo_q }} anime online free in Hindi Dub & English Sub HD quality on AnimeNest with multi-audio support.{% else %}Search and watch anime online free in Hindi Dub, English Sub HD quality on AnimeNest.{% endif %}{% endblock %}
+
 {% block content %}
 <style>
     .search-page-container {

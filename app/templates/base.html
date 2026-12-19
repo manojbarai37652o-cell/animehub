@@ -4,9 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     
-    <!-- 🛠️ TITLE FIX: Agar page_title 'Home' hai, to sirf AnimeNest dikhega -->
-    <title>{% block title %}AnimeNest - Watch Anime Free{% endblock %}</title>
-    <meta name="description" content="{% block description %}Watch free Hindi dubbed anime online in HD quality only on AnimeNest.{% endblock %}">
+    <title>{% block title %}AnimeNest - Watch Free Hindi Dubbed Anime Online in HD Quality{% endblock %}</title>
+    <meta name="description" content="{% block description %}Watch free Hindi dubbed anime online in HD quality on AnimeNest. Stream trending anime series, latest episodes, movies and cartoons in Hindi, Tamil, Telugu & English Sub.{% endblock %}">
     
     {% block head %}{% endblock %}
     
@@ -28,13 +27,16 @@
 
     <meta name="adsterra-site-verification" content="8GH9pw32a" />
 
-    <!-- 🛠️ OPEN GRAPH TAGS FIX -->
+    <!-- 🛠️ OPEN GRAPH / TWITTER SEO -->
     <meta property="og:site_name" content="AnimeNest">
-    <meta property="og:title" content="{% block og_title %}AnimeNest - Watch Anime Free{% endblock %}">
+    <meta property="og:title" content="{% block og_title %}AnimeNest - Watch Free Hindi Dubbed Anime Online in HD{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Stream trending anime series, latest episodes, movies and cartoons online free in Hindi Dub & English Sub HD quality on AnimeNest.{% endblock %}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ request.url }}">
     <meta property="og:image" content="https://animenest.co.in/static/images/logo.png">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{% block twitter_title %}AnimeNest - Watch Free Hindi Dubbed Anime Online in HD{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_description %}Watch free Hindi dubbed anime online in HD with English subtitles and multi-audio support on AnimeNest.{% endblock %}">
     <meta name="twitter:image" content="https://animenest.co.in/static/images/logo.png">
 
     <!-- 🛠️ GOOGLE SITE NAME SCHEMA (STRICT) -->

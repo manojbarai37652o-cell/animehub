@@ -6,9 +6,9 @@ from playwright.sync_api import sync_playwright
 
 DB_FILE = "database/storage.json"
 BASE_DOMAIN = "https://toonstream.us"
-TARGET_URL_KEY = "classroom-of-the-elite"
-TARGET_TITLE = "Classroom of the Elite"
-TARGET_SEASON = 4
+TARGET_URL_KEY = "firefly-wedding"
+TARGET_TITLE = "Firefly Wedding"
+TARGET_SEASON = 1
 
 def load_db():
     if os.path.exists(DB_FILE):
@@ -44,6 +44,25 @@ def handle_access_gateway(page):
     except Exception:
         pass
 
+def remove_overlays(page):
+    try:
+        page.evaluate("""
+            () => {
+                ['dontfoid', 'dontfoid2', 'popup-overlay'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.remove();
+                });
+                document.querySelectorAll('.modal-backdrop, .overlay, [id*="ad-"], [class*="ad-overlay"]').forEach(el => {
+                    const st = window.getComputedStyle(el);
+                    if (st.position === 'fixed' || st.position === 'absolute') {
+                        if (parseInt(st.zIndex || 0) > 10) el.style.display = 'none';
+                    }
+                });
+            }
+        """)
+    except Exception:
+        pass
+
 def extract_clean_iframes(html):
     soup = BeautifulSoup(html, "html.parser")
     valid_srcs = []
@@ -61,7 +80,7 @@ def extract_clean_iframes(html):
     return valid_srcs
 
 def get_ep_num_from_obj(ep_obj):
-    """title या url से episode नंबर निकालो (जैसे 4x13 -> 13)"""
+    """title या url से episode नंबर निकालो (जैसे 1x8 -> 8)"""
     title = str(ep_obj.get("title", ""))
     url = str(ep_obj.get("url", ""))
 
@@ -74,10 +93,14 @@ def get_ep_num_from_obj(ep_obj):
     if m:
         return int(m.group(1)), TARGET_SEASON
 
+    m = re.search(r'(\d+)\s*$', title)
+    if m:
+        return int(m.group(1)), TARGET_SEASON
+
     return 0, TARGET_SEASON
 
 def get_db_episode_nums(anime):
-    """डेटाबेस में सीजन 4 के मौजूदा एपिसोड नंबर निकालो"""
+    """डेटाबेस में सीजन 1 के मौजूदा एपिसोड नंबर निकालो"""
     existing = set()
     existing_urls = set()
 
@@ -165,35 +188,56 @@ def run_cote_scraper():
             page = context.new_page()
             page.set_default_timeout(60000)
 
-            # सीरीज़ पेज पर जाओ
             page.goto(series_url, wait_until="domcontentloaded")
             page.wait_for_timeout(3000)
             page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
             page.wait_for_timeout(2000)
             handle_access_gateway(page)
+            remove_overlays(page)
 
-            # सीजन 4 बटन दबाओ
             print(f"🔍 सीजन {TARGET_SEASON} का बटन ढूंढ रहे हैं...")
-            season_btn = page.locator(f'.season-btn[data-season="{TARGET_SEASON}"]').first
-            if season_btn.count() == 0:
-                print(f"❌ सीजन {TARGET_SEASON} का बटन नहीं मिला!")
-                browser.close()
-                return
+            season_selector = f'.season-btn[data-season="{TARGET_SEASON}"]'
+            season_btn = page.locator(season_selector).first
+            btn_count = season_btn.count()
+            print(f"   📌 मिले बटन: {btn_count}")
 
-            try:
-                page.evaluate("() => { const overlay = document.getElementById('dontfoid'); if (overlay) overlay.remove(); }")
-                season_btn.click()
-                print("⏳ सीजन 4 के एपिसोड लोड हो रहे हैं...")
-                page.wait_for_timeout(4000)
-            except Exception as e:
-                print(f"⚠️ बटन क्लिक में दिक्कत: {e}")
-                browser.close()
-                return
+            if btn_count == 0:
+                if TARGET_SEASON == 1:
+                    print("ℹ️ सीजन 1 का बटन नहीं मिला (सिंगल सीजन एनीमे है)। डिफ़ॉल्ट लिस्ट पढ़ रहे हैं...")
+                else:
+                    print(f"❌ सीजन {TARGET_SEASON} का बटन नहीं मिला!")
+                    browser.close()
+                    return
+            else:
+                try:
+                    page.evaluate(f"""
+                        () => {{
+                            const el = document.querySelector('{season_selector}');
+                            if (el) {{
+                                el.style.display = 'block';
+                                el.scrollIntoView({{ behavior: 'instant', block: 'center' }});
+                                el.click();
+                            }}
+                        }}
+                    """)
+                    print(f"⏳ सीजन {TARGET_SEASON} के एपिसोड लोड हो रहे हैं...")
+                    page.wait_for_timeout(4500)
+                    handle_access_gateway(page)
+                    remove_overlays(page)
+                except Exception as e:
+                    print(f"⚠️ बटन क्लिक में दिक्कत: {e}")
+                    browser.close()
+                    return
 
             live_eps = parse_episodes_from_page(page)
             print(f"🌐 ToonStream पर सीजन {TARGET_SEASON} में कुल {len(live_eps)} एपिसोड मिले।")
 
-            # सिर्फ नए एपिसोड (जो DB में नहीं हैं) छानो
+            if not live_eps:
+                page.goto(series_url, wait_until="domcontentloaded")
+                page.wait_for_timeout(2500)
+                live_eps = parse_episodes_from_page(page)
+                print(f"🔁 दोबारा चेक: {len(live_eps)} एपिसोड मिले।")
+
             new_eps = [ep for ep in live_eps if ep["ep_num"] not in db_nums and ep["url"] not in db_urls]
             if not new_eps:
                 print("✅ कोई नया एपिसोड नहीं मिला! सब अप टू डेट है।")
@@ -208,6 +252,7 @@ def run_cote_scraper():
                 page.goto(ep["url"], wait_until="domcontentloaded")
                 page.wait_for_timeout(2000)
                 handle_access_gateway(page)
+                remove_overlays(page)
 
                 srcs = extract_clean_iframes(page.content())
                 servers = [{"server": f"Server {j+1}", "url": u} for j, u in enumerate(srcs)]
@@ -226,7 +271,6 @@ def run_cote_scraper():
 
             browser.close()
 
-            # डेटाबेस अपडेट करो - सिर्फ सीजन 4 में जोड़ो
             seasons = anime.get("seasons", [])
             season_obj = next((s for s in seasons if s.get("season_number") == TARGET_SEASON), None)
             if not season_obj:
@@ -235,11 +279,11 @@ def run_cote_scraper():
             if "episodes" not in season_obj:
                 season_obj["episodes"] = []
 
-            existing_s4_urls = {e.get("url") for e in season_obj["episodes"]}
+            existing_s_urls = {e.get("url") for e in season_obj["episodes"]}
             for ep in scraped_eps:
-                if ep["url"] not in existing_s4_urls:
+                if ep["url"] not in existing_s_urls:
                     season_obj["episodes"].append(ep)
-                    existing_s4_urls.add(ep["url"])
+                    existing_s_urls.add(ep["url"])
 
             def sort_key(x):
                 n, _ = get_ep_num_from_obj(x)
