@@ -430579,6 +430579,17 @@
                                     "url": "https://ravok.buzz/video/82bdd6d74c304d5130239833c88d2f18"
                                 }
                             ]
+                        },
+                        {
+                            "title": "3x9",
+                            "url": "https://animesalt.cx/episode/the-apothecary-diaries-3x9/",
+                            "video_url": "https://ravok.buzz/video/92f57807d7a38f80a3b0f7fd4b639da9",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://ravok.buzz/video/92f57807d7a38f80a3b0f7fd4b639da9"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -430601,6 +430612,34 @@
                     ]
                 },
                 {
+                    "title": "The Apothecary Diaries 2x1",
+                    "ep_num": "1",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x1/",
+                    "video_url": "https://ravok.buzz/video/c1bb2ec7a913e32a2d05cacf3b83cd1b",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/c1bb2ec7a913e32a2d05cacf3b83cd1b"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvTlBKNzQ5OUNxUiJ9LHsibGFuZ3VhZ2UiOiJUYW1pbCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvMnoyaE8yV2tnIn0seyJsYW5ndWFnZSI6IlRlbHVndSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvbUFUT1NvakZwIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL3pwMUdUSGMtdCJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvZUhNUWJkTDJYIn1d"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Apothecary Diaries 3x1",
+                    "ep_num": "1",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-3x1/",
+                    "video_url": "https://ravok.buzz/video/7f7884a41d8cd08c91314fce7f13dd1c",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/7f7884a41d8cd08c91314fce7f13dd1c"
+                        }
+                    ]
+                },
+                {
                     "title": "The Apothecary Diaries 1x2",
                     "ep_num": "2",
                     "url": "https://animesalt.cx/episode/the-apothecary-diaries-1x2/",
@@ -430613,6 +430652,34 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvMm5MRjV0T0tuIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9ma1hINFZ0cFEifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9GTUl3QWhnUjNHIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL1I0THgxS1NPZiJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvVzBiNllyVFotIn1d"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Apothecary Diaries 2x2",
+                    "ep_num": "2",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x2/",
+                    "video_url": "https://ravok.buzz/video/33c5f5bff65aa05a8cd3e5d2597f44ae",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/33c5f5bff65aa05a8cd3e5d2597f44ae"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvbjZaZTdTUHdkRSJ9LHsibGFuZ3VhZ2UiOiJUYW1pbCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvUFhkVC13SmtIIn0seyJsYW5ndWFnZSI6IlRlbHVndSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvRS1DbkV4UW5FIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL2dqSnBucnJySiJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvVkhHY0p3RjIwIn1d"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Apothecary Diaries 3x2",
+                    "ep_num": "2",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-3x2/",
+                    "video_url": "https://ravok.buzz/video/5f6780632f5d27dd0cded5fc9361169e",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/5f6780632f5d27dd0cded5fc9361169e"
                         }
                     ]
                 },
@@ -430633,6 +430700,38 @@
                     ]
                 },
                 {
+                    "title": "The Apothecary Diaries 2x3",
+                    "ep_num": "3",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x3/",
+                    "video_url": "https://ravok.buzz/video/59d9b46aa00c70238bb89056cfeb96c0",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/59d9b46aa00c70238bb89056cfeb96c0"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwva29ub2YxS1M2In0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC85MTdRN1pGaUgifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9HX3dDYlc5MkUifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvanJBejhOX3M2In0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9fckk0VVBTNG4ifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Apothecary Diaries 3x3",
+                    "ep_num": "3",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-3x3/",
+                    "video_url": "https://ravok.buzz/video/d8e04b16451f7f67a5da5005d4e032ee",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/d8e04b16451f7f67a5da5005d4e032ee"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwveVB5bllCVDgtIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9BYy13QnA0TU8ifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9lVHdWNkdYYTgifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvTGE1dkdUZUlKIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9NVFNHVkZwaXkifV0%3D"
+                        }
+                    ]
+                },
+                {
                     "title": "The Apothecary Diaries 1x4",
                     "ep_num": "4",
                     "url": "https://animesalt.cx/episode/the-apothecary-diaries-1x4/",
@@ -430645,6 +430744,34 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwveHVRTDBHUXBhIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9JR3g5cHk2TnkifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC83RUhZczg3S20ifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvTk1sYWk5M0hRIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9yR3BIeS1RNzYifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Apothecary Diaries 2x4",
+                    "ep_num": "4",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x4/",
+                    "video_url": "https://ravok.buzz/video/2ed0828621535a2a85a8f8e3388080d2",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/2ed0828621535a2a85a8f8e3388080d2"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvVGQ4MkVCdzBpIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC82eW5JNHNaYkYifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9PSFg2LTRabDkifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvb3h1N1VKNHEtIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9Zclg1Z2dBUkQifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Apothecary Diaries 3x4",
+                    "ep_num": "4",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-3x4/",
+                    "video_url": "https://ravok.buzz/video/729d1221683eaf66616b5a8b301522d1",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/729d1221683eaf66616b5a8b301522d1"
                         }
                     ]
                 },
@@ -430665,6 +430792,34 @@
                     ]
                 },
                 {
+                    "title": "The Apothecary Diaries 2x5",
+                    "ep_num": "5",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x5/",
+                    "video_url": "https://ravok.buzz/video/d00498d9f077780f5be58d0956ce0458",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/d00498d9f077780f5be58d0956ce0458"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvVndzalVBNXNnIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9MdWhNSGQ4bEQifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9XXzhxaVdpQmwifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvaUM0S1JwNkhJIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9jNHpKUW43YWwifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Apothecary Diaries 3x5",
+                    "ep_num": "5",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-3x5/",
+                    "video_url": "https://ravok.buzz/video/f1543ed948fae345d291eea0a5968985",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/f1543ed948fae345d291eea0a5968985"
+                        }
+                    ]
+                },
+                {
                     "title": "The Apothecary Diaries 1x6",
                     "ep_num": "6",
                     "url": "https://animesalt.cx/episode/the-apothecary-diaries-1x6/",
@@ -430677,6 +430832,34 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvWkdpRVpZS3JnIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9Ra2l1cEcxSG8ifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9sMXF0aGFVTFoifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvQXFscGFOMWU3In0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9SaVNCVUJQT3QifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Apothecary Diaries 2x6",
+                    "ep_num": "6",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x6/",
+                    "video_url": "https://ravok.buzz/video/e46be61f0050f9cc3a98d5d2192cb0eb",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/e46be61f0050f9cc3a98d5d2192cb0eb"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvbmItOFZBZ25KIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9nOWFBVzk3YU0ifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9BdlRYRnBtN1MifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvX2xrQ1Bld2tNIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9kdkR4WkJHaFcifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Apothecary Diaries 3x6",
+                    "ep_num": "6",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-3x6/",
+                    "video_url": "https://ravok.buzz/video/7ac8e3aed47d96120e35e8b2632ba363",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/7ac8e3aed47d96120e35e8b2632ba363"
                         }
                     ]
                 },
@@ -430697,6 +430880,34 @@
                     ]
                 },
                 {
+                    "title": "The Apothecary Diaries 2x7",
+                    "ep_num": "7",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x7/",
+                    "video_url": "https://ravok.buzz/video/615ea20e3e0369b91bbc234215eef456",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/615ea20e3e0369b91bbc234215eef456"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvSEVRbFJLdzZHIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9lWTQyMjkxQnBtIn0seyJsYW5ndWFnZSI6IlRlbHVndSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvSWo5QVcwTXoxIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL25GMjNMcS1TNSJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvNGFscy1zenJxIn1d"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Apothecary Diaries 3x7",
+                    "ep_num": "7",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-3x7/",
+                    "video_url": "https://ravok.buzz/video/fdccddea8522e14b9d8a41551d9256fa",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/fdccddea8522e14b9d8a41551d9256fa"
+                        }
+                    ]
+                },
+                {
                     "title": "The Apothecary Diaries 1x8",
                     "ep_num": "8",
                     "url": "https://animesalt.cx/episode/the-apothecary-diaries-1x8/",
@@ -430709,6 +430920,34 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvWWhMRE51WDRTIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9XTFc2STBZSy0ifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC8wY3puYWp0XzUifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvdy0wSU0wWUJqIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9jaE9kUHRYLVcifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Apothecary Diaries 2x8",
+                    "ep_num": "8",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x8/",
+                    "video_url": "https://ravok.buzz/video/12d16adf4a9355513f9d574b76087a08",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/12d16adf4a9355513f9d574b76087a08"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvUXZDUnZsaWdEIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC83MFhYX0c2T3MifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9XbzR2MG9KMUoifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvYWhxbTRTd0tsIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC90ZTF0Zmo2c04ifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Apothecary Diaries 3x8",
+                    "ep_num": "8",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-3x8/",
+                    "video_url": "https://ravok.buzz/video/82bdd6d74c304d5130239833c88d2f18",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/82bdd6d74c304d5130239833c88d2f18"
                         }
                     ]
                 },
@@ -430729,6 +430968,33 @@
                     ]
                 },
                 {
+                    "title": "The Apothecary Diaries 2x9",
+                    "ep_num": "9",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x9/",
+                    "video_url": "https://ravok.buzz/video/ef126722e64e98d1c33933783e52eafc",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/ef126722e64e98d1c33933783e52eafc"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvOHJmakRINWdnIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9FNDYzVkM4LV8ifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9oUVdmMHYyTkcifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvNzZLdDR2Mm9PIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9BM19NMzNsdXcifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "3x9",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-3x9/",
+                    "video_url": "https://ravok.buzz/video/92f57807d7a38f80a3b0f7fd4b639da9",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://ravok.buzz/video/92f57807d7a38f80a3b0f7fd4b639da9"
+                        }
+                    ]
+                },
+                {
                     "title": "The Apothecary Diaries 1x10",
                     "ep_num": "10",
                     "url": "https://animesalt.cx/episode/the-apothecary-diaries-1x10/",
@@ -430741,6 +431007,22 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvWklwMTl0clFPIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9fdXlzMjIzYjEifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9OdEFEMUctcUsifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvVjk4X0ZNRGFQIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9qQkVUbjFUZGoifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Apothecary Diaries 2x10",
+                    "ep_num": "10",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x10/",
+                    "video_url": "https://ravok.buzz/video/4bdb6179647296e518bd72e62d3bf5c1",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/4bdb6179647296e518bd72e62d3bf5c1"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvN0VnUjAzZjFoIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9ZelQtSGNPNmwifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9BMEZBcWlhbTkifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvV0tlRXFxeEYyIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9JaFJDVVhmNDQifV0%3D"
                         }
                     ]
                 },
@@ -430761,6 +431043,22 @@
                     ]
                 },
                 {
+                    "title": "The Apothecary Diaries 2x11",
+                    "ep_num": "11",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x11/",
+                    "video_url": "https://ravok.buzz/video/c23885620670bb335ef4c917657362b9",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/c23885620670bb335ef4c917657362b9"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvdVl4NHAwVUpEIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9obTVkeVJQRDIifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC95QndJcDBDb2EifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvNk1CU3Z6R1FMIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9RSU9nblAwaUYifV0%3D"
+                        }
+                    ]
+                },
+                {
                     "title": "The Apothecary Diaries 1x12",
                     "ep_num": "12",
                     "url": "https://animesalt.cx/episode/the-apothecary-diaries-1x12/",
@@ -430773,6 +431071,22 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvdm5pSUNNUElMIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC8tXzRsQ2pyUkpRIn0seyJsYW5ndWFnZSI6IlRlbHVndSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvNWxUeEpOaVhZIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL21yV19KU2FoOCJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvWnQzUG9WR0NHIn1d"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Apothecary Diaries 2x12",
+                    "ep_num": "12",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x12/",
+                    "video_url": "https://ravok.buzz/video/bcad7b839e99d2542617d19206b9540a",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/bcad7b839e99d2542617d19206b9540a"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvTzZ5a0VvNGFTIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC92dUVhd2FTeEYifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC85bml5LTlCWnUifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvSDZrazFHZ0dPIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9uS0M2N3R4T1AifV0%3D"
                         }
                     ]
                 },
@@ -430793,6 +431107,22 @@
                     ]
                 },
                 {
+                    "title": "The Apothecary Diaries 2x13",
+                    "ep_num": "13",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x13/",
+                    "video_url": "https://ravok.buzz/video/3fd1b2c1e64d1b6e4a31d9d668849979",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/3fd1b2c1e64d1b6e4a31d9d668849979"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvSlRjMlBEWk83In0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9xb0hHNTVoekIifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9oVnJJc1lQZzYifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwva192RlZyQ254In0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC80WkFkSTgxNVYifV0%3D"
+                        }
+                    ]
+                },
+                {
                     "title": "The Apothecary Diaries 1x14",
                     "ep_num": "14",
                     "url": "https://animesalt.cx/episode/the-apothecary-diaries-1x14/",
@@ -430805,6 +431135,22 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvaGVZR21sXzF5TCJ9LHsibGFuZ3VhZ2UiOiJUYW1pbCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvSHVLaEJzTDZyIn0seyJsYW5ndWFnZSI6IlRlbHVndSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvVzd5bzg1OTFCIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL3hFR0k4VHJ5dyJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvR2F5MjVhRjhyIn1d"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Apothecary Diaries 2x14",
+                    "ep_num": "14",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x14/",
+                    "video_url": "https://ravok.buzz/video/9d0c28b6d738ff820e4fa6cb7e659344",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/9d0c28b6d738ff820e4fa6cb7e659344"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvaWw1Y0lOdjlqIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC85VGdvUjhzTU0ifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9MNWZXOXhJRkQifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvckVOT1BmR19MIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9VRHF6b0dqZ0MifV0%3D"
                         }
                     ]
                 },
@@ -430825,6 +431171,22 @@
                     ]
                 },
                 {
+                    "title": "The Apothecary Diaries 2x15",
+                    "ep_num": "15",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x15/",
+                    "video_url": "https://ravok.buzz/video/7092d5eb1bbca1a22bdc69ba3f517e68",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/7092d5eb1bbca1a22bdc69ba3f517e68"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvRkJsN2xvSWFVIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC93MHgxcGRQQ20ifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC93eHV4UkdwWnIifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvclBEQkJoWGhNIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9DbGlxMXAzVlYifV0%3D"
+                        }
+                    ]
+                },
+                {
                     "title": "The Apothecary Diaries 1x16",
                     "ep_num": "16",
                     "url": "https://animesalt.cx/episode/the-apothecary-diaries-1x16/",
@@ -430837,6 +431199,22 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvRTlFeFBMX3AyIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9QSXp5MTQwc2cifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9yNGppWUlFYTAifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvNWR1RjFTSGczIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9KMU9ibmpXVjAifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Apothecary Diaries 2x16",
+                    "ep_num": "16",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x16/",
+                    "video_url": "https://ravok.buzz/video/4424ce31e37d8c81d626e3b5a3024da5",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/4424ce31e37d8c81d626e3b5a3024da5"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvNEI2ZzRiSzRvIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL1I3UGpuWEN0MTYifSx7Imxhbmd1YWdlIjoiSmFwYW5lc2UiLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL0J1dHQydHRJeSJ9XQ%3D%3D"
                         }
                     ]
                 },
@@ -430861,374 +431239,6 @@
                     ]
                 },
                 {
-                    "title": "The Apothecary Diaries 1x18",
-                    "ep_num": "18",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-1x18/",
-                    "video_url": "https://ravok.buzz/video/a8d2795765fb6a8659fd48d8ca7eb888",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/a8d2795765fb6a8659fd48d8ca7eb888"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvNVI5bGl2b0RiIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9nU2dYeHZqdmJRIn0seyJsYW5ndWFnZSI6IlRlbHVndSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvVV9hdXNYV0FFIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL25fS09ILUN0UiJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvM1VLZjQ0RGFfIn1d"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 1x19",
-                    "ep_num": "19",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-1x19/",
-                    "video_url": "https://ravok.buzz/video/9f655cc8884fda7ad6d8a6fb15cc001e",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/9f655cc8884fda7ad6d8a6fb15cc001e"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvNURKY083cWRCIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9tbWdDWGRKeGsifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9NRG50M1FDdmEifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvOHhaUmdRcC1EIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC80UXZVZTM1SmQifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 1x20",
-                    "ep_num": "20",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-1x20/",
-                    "video_url": "https://ravok.buzz/video/0b3f44d9054402de39441e165a4bdfe0",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/0b3f44d9054402de39441e165a4bdfe0"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvajAxdXZZaDhjIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9YLVFhMGhPQlEifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9YV055azVhZGkifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvdGtCdFRhRzhKIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC93bU8waU5xa2MifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 1x21",
-                    "ep_num": "21",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-1x21/",
-                    "video_url": "https://ravok.buzz/video/8b048efecbe64fe76045e0109de0c2f1",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/8b048efecbe64fe76045e0109de0c2f1"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvT1pTQjNWZjRVIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9tcGNMNTV1aFUifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9OelNoUVBWV1QifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvRXdPeXFqTklhIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9wY3Y0NEhtVG4ifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 1x22",
-                    "ep_num": "22",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-1x22/",
-                    "video_url": "https://ravok.buzz/video/1e0feeaff84a19bf3936e693311fa66d",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/1e0feeaff84a19bf3936e693311fa66d"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvY09EcTJzZE1kIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9weGZjZ2FwamYifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9UeWdIcDV0V25sIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL19pdjZXTHBKbyJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvOGpuY2VXdEI1In1d"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 1x23",
-                    "ep_num": "23",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-1x23/",
-                    "video_url": "https://ravok.buzz/video/47f91db40efc6a22350eca5c953c4742",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/47f91db40efc6a22350eca5c953c4742"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvZEdLODJrMEpDIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9EdWptYzdnMkMifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9XRlFKYUZ5RjUifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvZTI4ZTA4SVpMIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC8yaTJSM2d2emEifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 1x24",
-                    "ep_num": "24",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-1x24/",
-                    "video_url": "https://ravok.buzz/video/e1d4b23fb807f2a1de063bfb84a468d4",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/e1d4b23fb807f2a1de063bfb84a468d4"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvLXpMN3RRNkJQIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9MNzJGVEhSRmQifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9NZW04Y21fZTAifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwveG5RQWw0bGNzIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9iZnVfY291djQifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 2x1",
-                    "ep_num": "1",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x1/",
-                    "video_url": "https://ravok.buzz/video/c1bb2ec7a913e32a2d05cacf3b83cd1b",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/c1bb2ec7a913e32a2d05cacf3b83cd1b"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvTlBKNzQ5OUNxUiJ9LHsibGFuZ3VhZ2UiOiJUYW1pbCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvMnoyaE8yV2tnIn0seyJsYW5ndWFnZSI6IlRlbHVndSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvbUFUT1NvakZwIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL3pwMUdUSGMtdCJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvZUhNUWJkTDJYIn1d"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 2x2",
-                    "ep_num": "2",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x2/",
-                    "video_url": "https://ravok.buzz/video/33c5f5bff65aa05a8cd3e5d2597f44ae",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/33c5f5bff65aa05a8cd3e5d2597f44ae"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvbjZaZTdTUHdkRSJ9LHsibGFuZ3VhZ2UiOiJUYW1pbCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvUFhkVC13SmtIIn0seyJsYW5ndWFnZSI6IlRlbHVndSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvRS1DbkV4UW5FIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL2dqSnBucnJySiJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvVkhHY0p3RjIwIn1d"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 2x3",
-                    "ep_num": "3",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x3/",
-                    "video_url": "https://ravok.buzz/video/59d9b46aa00c70238bb89056cfeb96c0",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/59d9b46aa00c70238bb89056cfeb96c0"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwva29ub2YxS1M2In0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC85MTdRN1pGaUgifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9HX3dDYlc5MkUifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvanJBejhOX3M2In0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9fckk0VVBTNG4ifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 2x4",
-                    "ep_num": "4",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x4/",
-                    "video_url": "https://ravok.buzz/video/2ed0828621535a2a85a8f8e3388080d2",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/2ed0828621535a2a85a8f8e3388080d2"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvVGQ4MkVCdzBpIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC82eW5JNHNaYkYifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9PSFg2LTRabDkifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvb3h1N1VKNHEtIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9Zclg1Z2dBUkQifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 2x5",
-                    "ep_num": "5",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x5/",
-                    "video_url": "https://ravok.buzz/video/d00498d9f077780f5be58d0956ce0458",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/d00498d9f077780f5be58d0956ce0458"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvVndzalVBNXNnIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9MdWhNSGQ4bEQifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9XXzhxaVdpQmwifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvaUM0S1JwNkhJIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9jNHpKUW43YWwifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 2x6",
-                    "ep_num": "6",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x6/",
-                    "video_url": "https://ravok.buzz/video/e46be61f0050f9cc3a98d5d2192cb0eb",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/e46be61f0050f9cc3a98d5d2192cb0eb"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvbmItOFZBZ25KIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9nOWFBVzk3YU0ifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9BdlRYRnBtN1MifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvX2xrQ1Bld2tNIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9kdkR4WkJHaFcifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 2x7",
-                    "ep_num": "7",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x7/",
-                    "video_url": "https://ravok.buzz/video/615ea20e3e0369b91bbc234215eef456",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/615ea20e3e0369b91bbc234215eef456"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvSEVRbFJLdzZHIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9lWTQyMjkxQnBtIn0seyJsYW5ndWFnZSI6IlRlbHVndSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvSWo5QVcwTXoxIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL25GMjNMcS1TNSJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvNGFscy1zenJxIn1d"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 2x8",
-                    "ep_num": "8",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x8/",
-                    "video_url": "https://ravok.buzz/video/12d16adf4a9355513f9d574b76087a08",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/12d16adf4a9355513f9d574b76087a08"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvUXZDUnZsaWdEIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC83MFhYX0c2T3MifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9XbzR2MG9KMUoifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvYWhxbTRTd0tsIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC90ZTF0Zmo2c04ifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 2x9",
-                    "ep_num": "9",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x9/",
-                    "video_url": "https://ravok.buzz/video/ef126722e64e98d1c33933783e52eafc",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/ef126722e64e98d1c33933783e52eafc"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvOHJmakRINWdnIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9FNDYzVkM4LV8ifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9oUVdmMHYyTkcifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvNzZLdDR2Mm9PIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9BM19NMzNsdXcifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 2x10",
-                    "ep_num": "10",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x10/",
-                    "video_url": "https://ravok.buzz/video/4bdb6179647296e518bd72e62d3bf5c1",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/4bdb6179647296e518bd72e62d3bf5c1"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvN0VnUjAzZjFoIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9ZelQtSGNPNmwifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9BMEZBcWlhbTkifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvV0tlRXFxeEYyIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9JaFJDVVhmNDQifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 2x11",
-                    "ep_num": "11",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x11/",
-                    "video_url": "https://ravok.buzz/video/c23885620670bb335ef4c917657362b9",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/c23885620670bb335ef4c917657362b9"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvdVl4NHAwVUpEIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9obTVkeVJQRDIifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC95QndJcDBDb2EifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvNk1CU3Z6R1FMIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9RSU9nblAwaUYifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 2x12",
-                    "ep_num": "12",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x12/",
-                    "video_url": "https://ravok.buzz/video/bcad7b839e99d2542617d19206b9540a",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/bcad7b839e99d2542617d19206b9540a"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvTzZ5a0VvNGFTIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC92dUVhd2FTeEYifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC85bml5LTlCWnUifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvSDZrazFHZ0dPIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9uS0M2N3R4T1AifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 2x13",
-                    "ep_num": "13",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x13/",
-                    "video_url": "https://ravok.buzz/video/3fd1b2c1e64d1b6e4a31d9d668849979",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/3fd1b2c1e64d1b6e4a31d9d668849979"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvSlRjMlBEWk83In0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9xb0hHNTVoekIifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9oVnJJc1lQZzYifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwva192RlZyQ254In0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC80WkFkSTgxNVYifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 2x14",
-                    "ep_num": "14",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x14/",
-                    "video_url": "https://ravok.buzz/video/9d0c28b6d738ff820e4fa6cb7e659344",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/9d0c28b6d738ff820e4fa6cb7e659344"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvaWw1Y0lOdjlqIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC85VGdvUjhzTU0ifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9MNWZXOXhJRkQifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvckVOT1BmR19MIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9VRHF6b0dqZ0MifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 2x15",
-                    "ep_num": "15",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x15/",
-                    "video_url": "https://ravok.buzz/video/7092d5eb1bbca1a22bdc69ba3f517e68",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/7092d5eb1bbca1a22bdc69ba3f517e68"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvRkJsN2xvSWFVIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC93MHgxcGRQQ20ifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC93eHV4UkdwWnIifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvclBEQkJoWGhNIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9DbGlxMXAzVlYifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 2x16",
-                    "ep_num": "16",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x16/",
-                    "video_url": "https://ravok.buzz/video/4424ce31e37d8c81d626e3b5a3024da5",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/4424ce31e37d8c81d626e3b5a3024da5"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvNEI2ZzRiSzRvIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL1I3UGpuWEN0MTYifSx7Imxhbmd1YWdlIjoiSmFwYW5lc2UiLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL0J1dHQydHRJeSJ9XQ%3D%3D"
-                        }
-                    ]
-                },
-                {
                     "title": "The Apothecary Diaries 2x17",
                     "ep_num": "17",
                     "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x17/",
@@ -431241,6 +431251,22 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvWWlHMEdEQXhOIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL2hLamFqV09wTyJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvUjdwN0hBM3daIn1d"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Apothecary Diaries 1x18",
+                    "ep_num": "18",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-1x18/",
+                    "video_url": "https://ravok.buzz/video/a8d2795765fb6a8659fd48d8ca7eb888",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/a8d2795765fb6a8659fd48d8ca7eb888"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvNVI5bGl2b0RiIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9nU2dYeHZqdmJRIn0seyJsYW5ndWFnZSI6IlRlbHVndSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvVV9hdXNYV0FFIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL25fS09ILUN0UiJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvM1VLZjQ0RGFfIn1d"
                         }
                     ]
                 },
@@ -431261,6 +431287,22 @@
                     ]
                 },
                 {
+                    "title": "The Apothecary Diaries 1x19",
+                    "ep_num": "19",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-1x19/",
+                    "video_url": "https://ravok.buzz/video/9f655cc8884fda7ad6d8a6fb15cc001e",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/9f655cc8884fda7ad6d8a6fb15cc001e"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvNURKY083cWRCIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9tbWdDWGRKeGsifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9NRG50M1FDdmEifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvOHhaUmdRcC1EIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC80UXZVZTM1SmQifV0%3D"
+                        }
+                    ]
+                },
+                {
                     "title": "The Apothecary Diaries 2x19",
                     "ep_num": "19",
                     "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x19/",
@@ -431273,6 +431315,22 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvMS1nZWJLR19MIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC93eU83SlBxaUcifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC90NlhxRlc0Z1IifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvLUJZUHV5VlZHIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC82dkFRR29Bb24ifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Apothecary Diaries 1x20",
+                    "ep_num": "20",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-1x20/",
+                    "video_url": "https://ravok.buzz/video/0b3f44d9054402de39441e165a4bdfe0",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/0b3f44d9054402de39441e165a4bdfe0"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvajAxdXZZaDhjIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9YLVFhMGhPQlEifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9YV055azVhZGkifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvdGtCdFRhRzhKIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC93bU8waU5xa2MifV0%3D"
                         }
                     ]
                 },
@@ -431293,6 +431351,22 @@
                     ]
                 },
                 {
+                    "title": "The Apothecary Diaries 1x21",
+                    "ep_num": "21",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-1x21/",
+                    "video_url": "https://ravok.buzz/video/8b048efecbe64fe76045e0109de0c2f1",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/8b048efecbe64fe76045e0109de0c2f1"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvT1pTQjNWZjRVIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9tcGNMNTV1aFUifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9OelNoUVBWV1QifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvRXdPeXFqTklhIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9wY3Y0NEhtVG4ifV0%3D"
+                        }
+                    ]
+                },
+                {
                     "title": "The Apothecary Diaries 2x21",
                     "ep_num": "21",
                     "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x21/",
@@ -431305,6 +431379,22 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvX2lxODg2QlVhNCJ9LHsibGFuZ3VhZ2UiOiJUYW1pbCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwveEZlSGxGc2JHIn0seyJsYW5ndWFnZSI6IlRlbHVndSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvaWFUNVRXZXFPIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL0VDWWgyR0twRiJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvaFFOUkNIam5nIn1d"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Apothecary Diaries 1x22",
+                    "ep_num": "22",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-1x22/",
+                    "video_url": "https://ravok.buzz/video/1e0feeaff84a19bf3936e693311fa66d",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/1e0feeaff84a19bf3936e693311fa66d"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvY09EcTJzZE1kIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9weGZjZ2FwamYifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9UeWdIcDV0V25sIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL19pdjZXTHBKbyJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvOGpuY2VXdEI1In1d"
                         }
                     ]
                 },
@@ -431325,6 +431415,22 @@
                     ]
                 },
                 {
+                    "title": "The Apothecary Diaries 1x23",
+                    "ep_num": "23",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-1x23/",
+                    "video_url": "https://ravok.buzz/video/47f91db40efc6a22350eca5c953c4742",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/47f91db40efc6a22350eca5c953c4742"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvZEdLODJrMEpDIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9EdWptYzdnMkMifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9XRlFKYUZ5RjUifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvZTI4ZTA4SVpMIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC8yaTJSM2d2emEifV0%3D"
+                        }
+                    ]
+                },
+                {
                     "title": "The Apothecary Diaries 2x23",
                     "ep_num": "23",
                     "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x23/",
@@ -431341,6 +431447,22 @@
                     ]
                 },
                 {
+                    "title": "The Apothecary Diaries 1x24",
+                    "ep_num": "24",
+                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-1x24/",
+                    "video_url": "https://ravok.buzz/video/e1d4b23fb807f2a1de063bfb84a468d4",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/e1d4b23fb807f2a1de063bfb84a468d4"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvLXpMN3RRNkJQIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9MNzJGVEhSRmQifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9NZW04Y21fZTAifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwveG5RQWw0bGNzIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9iZnVfY291djQifV0%3D"
+                        }
+                    ]
+                },
+                {
                     "title": "The Apothecary Diaries 2x24",
                     "ep_num": "24",
                     "url": "https://animesalt.cx/episode/the-apothecary-diaries-2x24/",
@@ -431353,106 +431475,6 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvMFdkc1dWUnR3In0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9Dcl9COTVpSVgifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9Ddl94bmMyN2UifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvVldXTEhTUzN3In0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9JLUxZYkU3QnIifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 3x1",
-                    "ep_num": "1",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-3x1/",
-                    "video_url": "https://ravok.buzz/video/7f7884a41d8cd08c91314fce7f13dd1c",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/7f7884a41d8cd08c91314fce7f13dd1c"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 3x2",
-                    "ep_num": "2",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-3x2/",
-                    "video_url": "https://ravok.buzz/video/5f6780632f5d27dd0cded5fc9361169e",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/5f6780632f5d27dd0cded5fc9361169e"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 3x3",
-                    "ep_num": "3",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-3x3/",
-                    "video_url": "https://ravok.buzz/video/d8e04b16451f7f67a5da5005d4e032ee",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/d8e04b16451f7f67a5da5005d4e032ee"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwveVB5bllCVDgtIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9BYy13QnA0TU8ifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9lVHdWNkdYYTgifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvTGE1dkdUZUlKIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9NVFNHVkZwaXkifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 3x4",
-                    "ep_num": "4",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-3x4/",
-                    "video_url": "https://ravok.buzz/video/729d1221683eaf66616b5a8b301522d1",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/729d1221683eaf66616b5a8b301522d1"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 3x5",
-                    "ep_num": "5",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-3x5/",
-                    "video_url": "https://ravok.buzz/video/f1543ed948fae345d291eea0a5968985",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/f1543ed948fae345d291eea0a5968985"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 3x6",
-                    "ep_num": "6",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-3x6/",
-                    "video_url": "https://ravok.buzz/video/7ac8e3aed47d96120e35e8b2632ba363",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/7ac8e3aed47d96120e35e8b2632ba363"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 3x7",
-                    "ep_num": "7",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-3x7/",
-                    "video_url": "https://ravok.buzz/video/fdccddea8522e14b9d8a41551d9256fa",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/fdccddea8522e14b9d8a41551d9256fa"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Apothecary Diaries 3x8",
-                    "ep_num": "8",
-                    "url": "https://animesalt.cx/episode/the-apothecary-diaries-3x8/",
-                    "video_url": "https://ravok.buzz/video/82bdd6d74c304d5130239833c88d2f18",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/82bdd6d74c304d5130239833c88d2f18"
                         }
                     ]
                 }
