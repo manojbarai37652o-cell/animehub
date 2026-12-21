@@ -31,7 +31,7 @@
         --eb-secondary: #38bdf8;
         --eb-deep: #0284c7;
         --eb-glow: rgba(0, 210, 255, 0.55);
-        --eb-glass: rgba(7, 16, 33, 0.9);
+        --eb-glass: rgba(7, 16, 33, 0.96);
     }
 
     #artplayerContainer { display: none; position: absolute; inset: 0; width: 100%; height: 100%; background: #040914; z-index: 20; overflow: hidden; }
@@ -45,8 +45,9 @@
     .yt-dtap-badge.show { opacity: 1; }
 
     /* ⚡ Electric Blue Custom Overlay UI */
-    .eb-player-ui { position: absolute; inset: 0; z-index: 28; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; opacity: 1; transition: opacity 0.25s ease; font-family: system-ui, -apple-system, sans-serif; }
-    .eb-player-ui.auto-hide { opacity: 0; }
+    .eb-player-ui { position: absolute; inset: 0; z-index: 40; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; opacity: 1; transition: opacity 0.25s ease; font-family: system-ui, -apple-system, sans-serif; }
+    .eb-player-ui.auto-hide { opacity: 0; pointer-events: none; }
+    .eb-player-ui.auto-hide * { pointer-events: none; }
     .eb-player-ui * { pointer-events: auto; }
     .eb-top-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: linear-gradient(to bottom, rgba(4, 11, 24, 0.88), transparent); gap: 10px; }
     .eb-top-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -59,7 +60,7 @@
     .eb-skip-intro-btn { background: rgba(6, 18, 38, 0.85); color: #e0f2fe; border: 1.5px solid #00d2ff; box-shadow: 0 0 14px var(--eb-glow); border-radius: 10px; padding: 7px 12px; font-size: 11px; font-weight: 700; cursor: pointer; display: none; align-items: center; gap: 7px; text-align: left; line-height: 1.2; flex-shrink: 0; }
     .eb-skip-intro-btn:hover { background: rgba(0, 210, 255, 0.18); }
 
-    .eb-more-drawer { position: absolute; top: 58px; left: 14px; width: 255px; max-height: calc(100% - 125px); overflow-y: auto; background: var(--eb-glass); backdrop-filter: blur(10px); border: 1.5px solid #00d2ff; box-shadow: 0 0 22px rgba(0, 210, 255, 0.35); border-radius: 12px; padding: 10px 12px; display: none; z-index: 35; }
+    .eb-more-drawer { position: absolute; top: 48px; left: 12px; width: 245px; max-height: calc(100% - 102px); overflow-y: auto; background: var(--eb-glass); backdrop-filter: blur(10px); border: 1.5px solid #00d2ff; box-shadow: 0 0 22px rgba(0, 210, 255, 0.45); border-radius: 12px; padding: 10px 12px; display: none; z-index: 65; }
     .eb-more-drawer.open { display: block; }
     .eb-drawer-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; color: #e0f2fe; padding-bottom: 7px; border-bottom: 1px solid rgba(56, 189, 248, 0.25); }
     .eb-drawer-sec { font-size: 11px; font-weight: 700; color: #38bdf8; margin: 8px 0 4px; }
@@ -669,7 +670,7 @@
                         </div>
                         <div class="eb-right-ctrl">
                             <span style="font-size:13px;color:#38bdf8;">🔊</span>
-                            <input type="range" class="eb-vol-range" id="ebVolInput" min="0" max="1" step="0.05" value="${art.volume || 1}">
+                            <input type="range" class="eb-vol-range" id="ebVolInput" min="0" max="1" step="0.05" value="${art.video ? art.video.volume : 1}">
                             <button type="button" class="eb-mini-pill" id="ebQualityPill">HD</button>
                             <button type="button" class="eb-back-btn" id="ebFsBtn" style="font-size:16px;">⛶</button>
                         </div>
@@ -680,18 +681,21 @@
 
             const drawer = ui.querySelector('#ebMoreDrawer');
             const playBtn = ui.querySelector('#ebPlayPause');
+            const moreBtn = ui.querySelector('#ebMoreToggle');
             const seekInput = ui.querySelector('#ebSeekInput');
             const timeText = ui.querySelector('#ebTimeText');
             const volInput = ui.querySelector('#ebVolInput');
             const skipTopBtn = ui.querySelector('#ebSkipIntroTop');
             const introSecEl = ui.querySelector('#ebIntroSec');
+            const vid = art.video;
 
             let hideTimer = null;
             function wakeUI() {
                 ui.classList.remove('auto-hide');
                 clearTimeout(hideTimer);
-                if (art.playing && !drawer.classList.contains('open')) {
-                    hideTimer = setTimeout(() => ui.classList.add('auto-hide'), 3200);
+                const isPaused = vid ? vid.paused : !art.playing;
+                if (!isPaused && !drawer.classList.contains('open')) {
+                    hideTimer = setTimeout(() => ui.classList.add('auto-hide'), 3500);
                 }
             }
 
@@ -699,32 +703,52 @@
             artBox.addEventListener('pointerdown', wakeUI);
 
             function syncPlayIcon() {
-                playBtn.textContent = art.playing ? '❚❚' : '▶';
+                const paused = vid ? vid.paused : !art.playing;
+                playBtn.textContent = paused ? '▶' : '❚❚';
                 wakeUI();
             }
 
             playBtn.addEventListener('click', (e) => {
+                e.preventDefault();
                 e.stopPropagation();
-                art.toggle();
+                if (vid) {
+                    if (vid.paused) {
+                        vid.play().catch(() => {});
+                    } else {
+                        vid.pause();
+                    }
+                } else {
+                    art.toggle();
+                }
+                setTimeout(syncPlayIcon, 60);
             });
 
+            if (vid) {
+                vid.addEventListener('play', syncPlayIcon);
+                vid.addEventListener('pause', syncPlayIcon);
+            }
             art.on('play', syncPlayIcon);
             art.on('pause', syncPlayIcon);
+            syncPlayIcon();
+
+            moreBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                ui.classList.remove('auto-hide');
+                clearTimeout(hideTimer);
+                drawer.classList.toggle('open');
+            });
+
+            ui.querySelector('#ebCloseDrawer').addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                drawer.classList.remove('open');
+                wakeUI();
+            });
 
             ui.querySelector('#ebBackBtn').addEventListener('click', (e) => {
                 e.stopPropagation();
                 if (window.history.length > 1) window.history.back();
-            });
-
-            ui.querySelector('#ebMoreToggle').addEventListener('click', (e) => {
-                e.stopPropagation();
-                drawer.classList.toggle('open');
-                wakeUI();
-            });
-
-            ui.querySelector('#ebCloseDrawer').addEventListener('click', (e) => {
-                e.stopPropagation();
-                drawer.classList.remove('open');
             });
 
             const speeds = [0.75, 1, 1.25, 1.5, 2];
@@ -732,6 +756,7 @@
             ui.querySelector('#ebSpeedRow').addEventListener('click', (e) => {
                 e.stopPropagation();
                 spdIdx = (spdIdx + 1) % speeds.length;
+                if (vid) vid.playbackRate = speeds[spdIdx];
                 art.playbackRate = speeds[spdIdx];
                 ui.querySelector('#ebSpeedVal').textContent = `${speeds[spdIdx]}x ›`;
                 art.notice.show = `Speed: ${speeds[spdIdx]}x`;
@@ -739,12 +764,13 @@
 
             ui.querySelector('#ebQualityRow').addEventListener('click', (e) => {
                 e.stopPropagation();
-                art.setting.show = true;
                 drawer.classList.remove('open');
+                art.setting.show = true;
             });
 
             ui.querySelector('#ebQualityPill').addEventListener('click', (e) => {
                 e.stopPropagation();
+                drawer.classList.remove('open');
                 art.setting.show = true;
             });
 
@@ -760,7 +786,8 @@
             });
 
             const autoSkipSwitch = ui.querySelector('#ebAutoSkipSwitch');
-            autoSkipSwitch.addEventListener('change', () => {
+            autoSkipSwitch.addEventListener('change', (e) => {
+                e.stopPropagation();
                 opts.setAutoSkip(autoSkipSwitch.checked);
             });
 
@@ -769,8 +796,8 @@
                 try {
                     if (document.pictureInPictureElement) {
                         await document.exitPictureInPicture();
-                    } else if (art.video && art.video.requestPictureInPicture) {
-                        await art.video.requestPictureInPicture();
+                    } else if (vid && vid.requestPictureInPicture) {
+                        await vid.requestPictureInPicture();
                     }
                 } catch (_) {}
             });
@@ -796,20 +823,26 @@
 
             ui.querySelector('#ebRew10').addEventListener('click', (e) => {
                 e.stopPropagation();
-                art.seek = Math.max(0, art.currentTime - 10);
+                if (vid) vid.currentTime = Math.max(0, vid.currentTime - 10);
+                else art.seek = Math.max(0, art.currentTime - 10);
                 wakeUI();
             });
 
             ui.querySelector('#ebFwd10').addEventListener('click', (e) => {
                 e.stopPropagation();
-                const maxD = art.duration > 0 ? art.duration : art.currentTime + 10;
-                art.seek = Math.min(maxD, art.currentTime + 10);
+                const curT = vid ? vid.currentTime : art.currentTime;
+                const maxD = (vid && vid.duration) ? vid.duration : (art.duration || curT + 10);
+                const nextT = Math.min(maxD, curT + 10);
+                if (vid) vid.currentTime = nextT;
+                else art.seek = nextT;
                 wakeUI();
             });
 
             volInput.addEventListener('input', (e) => {
                 e.stopPropagation();
-                art.volume = parseFloat(volInput.value);
+                const val = parseFloat(volInput.value);
+                if (vid) vid.volume = val;
+                art.volume = val;
             });
 
             function toggleFullScreen(e) {
@@ -822,21 +855,25 @@
             let isSeeking = false;
             seekInput.addEventListener('input', () => {
                 isSeeking = true;
-                if (art.duration > 0) {
-                    timeText.textContent = `${fmtTime((seekInput.value / 100) * art.duration)} / ${fmtTime(art.duration)}`;
+                const dur = (vid && vid.duration) || art.duration || 0;
+                if (dur > 0) {
+                    timeText.textContent = `${fmtTime((seekInput.value / 100) * dur)} / ${fmtTime(dur)}`;
                 }
             });
             seekInput.addEventListener('change', () => {
-                if (art.duration > 0) {
-                    art.seek = (seekInput.value / 100) * art.duration;
+                const dur = (vid && vid.duration) || art.duration || 0;
+                if (dur > 0) {
+                    const target = (seekInput.value / 100) * dur;
+                    if (vid) vid.currentTime = target;
+                    else art.seek = target;
                 }
                 isSeeking = false;
                 wakeUI();
             });
 
             art.on('video:timeupdate', () => {
-                const cur = art.currentTime || 0;
-                const dur = art.duration || 0;
+                const cur = (vid ? vid.currentTime : art.currentTime) || 0;
+                const dur = (vid ? vid.duration : art.duration) || 0;
                 if (!isSeeking && dur > 0) {
                     seekInput.value = String((cur / dur) * 100);
                 }
@@ -856,7 +893,8 @@
                 e.stopPropagation();
                 const introRange = opts.getIntroRange();
                 if (introRange) {
-                    art.seek = introRange.end;
+                    if (vid) vid.currentTime = introRange.end;
+                    else art.seek = introRange.end;
                     art.notice.show = '⏭️ Opening Song Skipped';
                     skipTopBtn.style.display = 'none';
                 }
