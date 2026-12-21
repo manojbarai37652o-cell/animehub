@@ -197,6 +197,27 @@
         font-size: 14px;
         color: #888;
     }
+
+    /* 🚫 Search page: block selection/copy everywhere */
+    .search-page-container,
+    .search-page-container * {
+        -webkit-user-select: none !important;
+        -khtml-user-select: none !important;
+        -moz-user-select: none !important;
+        -ms-user-select: none !important;
+        user-select: none !important;
+        -webkit-touch-callout: none !important;
+    }
+    /* ✅ Allow copy/paste ONLY in the search bar (input field) */
+    #search-input {
+        -webkit-user-select: text !important;
+        -khtml-user-select: text !important;
+        -moz-user-select: text !important;
+        -ms-user-select: text !important;
+        user-select: text !important;
+        -webkit-touch-callout: default !important;
+        pointer-events: auto !important;
+    }
 </style>
 
 <div class="search-page-container">
@@ -262,5 +283,39 @@ function clearSearch() {
     document.getElementById('search-input').value = '';
     window.location.href = "/search";
 }
+
+// ✅ Allow copy/paste/right-click ONLY inside the search input; block everywhere else on search page
+(function() {
+    const searchInput = document.getElementById('search-input');
+    const searchContainer = document.querySelector('.search-page-container');
+    if (!searchContainer) return;
+
+    // 1. Allow contextmenu/selection events on search input by stopping propagation before base.html's blocker runs
+    const allowEvents = ['contextmenu', 'selectstart', 'copy', 'cut', 'paste', 'touchstart', 'touchend'];
+    if (searchInput) {
+        allowEvents.forEach(evt => {
+            searchInput.addEventListener(evt, function(e) {
+                e.stopPropagation();
+            }, true);
+        });
+    }
+
+    // 2. Block contextmenu/selectstart everywhere else inside search container
+    searchContainer.addEventListener('contextmenu', function(e) {
+        if (e.target && e.target.closest && e.target.closest('#search-input')) {
+            return; // allow on input
+        }
+        e.preventDefault();
+        e.stopPropagation();
+    }, true);
+
+    searchContainer.addEventListener('selectstart', function(e) {
+        if (e.target && e.target.closest && e.target.closest('#search-input')) {
+            return; // allow on input
+        }
+        e.preventDefault();
+        e.stopPropagation();
+    }, true);
+})();
 </script>
 {% endblock %}
