@@ -26,79 +26,22 @@
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.7/dist/hls.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/artplayer/dist/artplayer.js"></script>
 <style>
-    :root {
-        --eb-primary: #00d2ff;
-        --eb-secondary: #38bdf8;
-        --eb-deep: #0284c7;
-        --eb-glow: rgba(0, 210, 255, 0.55);
-        --eb-glass: rgba(7, 16, 33, 0.96);
-    }
-
-    #artplayerContainer { display: none; position: absolute; inset: 0; width: 100%; height: 100%; background: #040914; z-index: 20; overflow: hidden; }
-    .server3-btn-badge { background: linear-gradient(135deg, #00d2ff, #0284c7); color: #04101d; font-size: 10px; padding: 2px 6px; border-radius: 6px; margin-left: 4px; font-weight: 800; }
-    .skip-song-floating { position: absolute; right: 16px; bottom: 68px; z-index: 50; background: rgba(2, 132, 199, 0.95); color: #fff; border: 1px solid rgba(125, 211, 252, 0.6); padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 16px rgba(0, 210, 255, 0.45); display: none; align-items: center; gap: 6px; }
-    .skip-song-floating:hover { background: rgba(3, 105, 161, 0.98); }
-    .yt-dtap-badge { position: absolute; top: 50%; transform: translateY(-50%); z-index: 45; background: rgba(6, 18, 38, 0.86); color: #e0f2fe; border: 1px solid rgba(0, 210, 255, 0.65); padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; pointer-events: none; opacity: 0; transition: opacity 0.18s ease; }
+    #artplayerContainer { display: none; position: absolute; inset: 0; width: 100%; height: 100%; background: #000; z-index: 20; }
+    .server3-btn-badge { background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 6px; margin-left: 4px; font-weight: 700; }
+    .skip-song-floating { position: absolute; right: 16px; bottom: 64px; z-index: 50; background: rgba(168, 85, 247, 0.94); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.55); display: none; align-items: center; gap: 6px; }
+    .skip-song-floating:hover { background: rgba(147, 51, 234, 0.98); }
+    .yt-dtap-badge { position: absolute; top: 50%; transform: translateY(-50%); z-index: 45; background: rgba(15, 23, 42, 0.82); color: #fff; border: 1px solid rgba(168, 85, 247, 0.55); padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; pointer-events: none; opacity: 0; transition: opacity 0.18s ease; }
     .yt-dtap-badge.left { left: 12%; }
     .yt-dtap-badge.center { left: 50%; transform: translate(-50%, -50%); }
     .yt-dtap-badge.right { right: 12%; }
     .yt-dtap-badge.show { opacity: 1; }
-
-    /* ⚡ Electric Blue Custom Overlay UI */
-    .eb-player-ui { position: absolute; inset: 0; z-index: 40; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; opacity: 1; transition: opacity 0.25s ease; font-family: system-ui, -apple-system, sans-serif; }
-    .eb-player-ui.auto-hide { opacity: 0; pointer-events: none; }
-    .eb-player-ui.auto-hide * { pointer-events: none; }
-    .eb-player-ui * { pointer-events: auto; }
-    .eb-top-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: linear-gradient(to bottom, rgba(4, 11, 24, 0.88), transparent); gap: 10px; }
-    .eb-top-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .eb-back-btn { background: transparent; border: none; color: #e0f2fe; font-size: 22px; line-height: 1; cursor: pointer; padding: 4px 6px; }
-    .eb-brand-text { font-size: 19px; font-weight: 800; letter-spacing: 0.4px; background: linear-gradient(90deg, #00d2ff, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; white-space: nowrap; }
-    .eb-divider { width: 1px; height: 24px; background: rgba(125, 211, 252, 0.35); flex-shrink: 0; }
-    .eb-ep-info { min-width: 0; overflow: hidden; }
-    .eb-ep-main { font-size: 13px; font-weight: 700; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .eb-ep-sub { font-size: 11px; color: #bae6fd; font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .eb-skip-intro-btn { background: rgba(6, 18, 38, 0.85); color: #e0f2fe; border: 1.5px solid #00d2ff; box-shadow: 0 0 14px var(--eb-glow); border-radius: 10px; padding: 7px 12px; font-size: 11px; font-weight: 700; cursor: pointer; display: none; align-items: center; gap: 7px; text-align: left; line-height: 1.2; flex-shrink: 0; }
-    .eb-skip-intro-btn:hover { background: rgba(0, 210, 255, 0.18); }
-
-    .eb-more-drawer { position: absolute; top: 48px; left: 12px; width: 245px; max-height: calc(100% - 102px); overflow-y: auto; background: var(--eb-glass); backdrop-filter: blur(10px); border: 1.5px solid #00d2ff; box-shadow: 0 0 22px rgba(0, 210, 255, 0.45); border-radius: 12px; padding: 10px 12px; display: none; z-index: 65; }
-    .eb-more-drawer.open { display: block; }
-    .eb-drawer-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; color: #e0f2fe; padding-bottom: 7px; border-bottom: 1px solid rgba(56, 189, 248, 0.25); }
-    .eb-drawer-sec { font-size: 11px; font-weight: 700; color: #38bdf8; margin: 8px 0 4px; }
-    .eb-drawer-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 4px; font-size: 12px; color: #f1f5f9; border-radius: 6px; cursor: pointer; }
-    .eb-drawer-row:hover { background: rgba(0, 210, 255, 0.14); }
-    .eb-drawer-val { color: #93c5fd; font-size: 11px; font-weight: 600; }
-
-    .eb-switch { position: relative; width: 34px; height: 18px; display: inline-block; }
-    .eb-switch input { opacity: 0; width: 0; height: 0; }
-    .eb-slider { position: absolute; inset: 0; background: #334155; border-radius: 999px; transition: 0.2s; }
-    .eb-slider:before { content: ""; position: absolute; width: 12px; height: 12px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
-    .eb-switch input:checked + .eb-slider { background: #00d2ff; }
-    .eb-switch input:checked + .eb-slider:before { transform: translateX(16px); }
-
-    .eb-bottom-bar { padding: 8px 16px 12px; background: linear-gradient(to top, rgba(4, 11, 24, 0.94), transparent); }
-    .eb-progress-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-    .eb-time-txt { font-size: 11px; font-weight: 700; color: #e0f2fe; min-width: 78px; }
-    input[type="range"].eb-seek { flex: 1; accent-color: #00d2ff; height: 5px; cursor: pointer; }
-    .eb-hd-badge { background: #0284c7; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
-    .eb-controls-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .eb-left-ctrl, .eb-center-ctrl, .eb-right-ctrl { display: flex; align-items: center; gap: 10px; }
-    .eb-more-btn { background: rgba(8, 22, 46, 0.85); color: #38bdf8; border: 1.5px solid #00d2ff; box-shadow: 0 0 12px var(--eb-glow); border-radius: 10px; padding: 4px 11px; font-size: 14px; font-weight: 800; cursor: pointer; }
-    .eb-seek-btn { background: transparent; border: none; color: #e0f2fe; font-size: 11px; font-weight: 700; cursor: pointer; padding: 4px; }
-    .eb-play-btn { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #00d2ff; background: rgba(6, 20, 44, 0.9); box-shadow: 0 0 18px var(--eb-glow); color: #fff; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-    .eb-vol-range { width: 70px; accent-color: #00d2ff; cursor: pointer; }
-    .eb-mini-pill { background: rgba(8, 22, 46, 0.85); color: #e0f2fe; border: 1px solid rgba(56, 189, 248, 0.55); border-radius: 6px; padding: 2px 6px; font-size: 10px; font-weight: 800; cursor: pointer; }
-
-    #artplayerContainer.eb-custom-active .art-bottom,
-    #artplayerContainer.eb-custom-active .art-top,
-    #artplayerContainer.eb-custom-active .art-mask { opacity: 0 !important; pointer-events: none !important; }
-
     #artplayerContainer .art-loading, .art-video-player .art-loading { position: absolute; inset: 0; width: 100%; height: 100%; }
     #artplayerContainer .art-loading > *, .art-video-player .art-loading > * { display: none !important; }
     #artplayerContainer .art-loading::after, .art-video-player .art-loading::after {
         content: ""; position: absolute; inset: 0; margin: auto; width: 46px; height: 46px; display: block;
         border-radius: 50%; box-sizing: border-box;
-        border: 4px solid rgba(0, 210, 255, 0.24); border-top-color: #00d2ff; border-right-color: #38bdf8; border-bottom-color: #0284c7;
-        animation: ytRingSpin 0.8s linear infinite; box-shadow: 0 0 12px rgba(0, 210, 255, 0.45);
+        border: 4px solid rgba(255, 255, 255, 0.22); border-top-color: #fff; border-right-color: #fff; border-bottom-color: #fff;
+        animation: ytRingSpin 0.8s linear infinite; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
     }
     @keyframes ytRingSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
@@ -495,10 +438,10 @@
             });
             if (btn) {
                 btn.classList.add('active');
-                btn.style.background = 'linear-gradient(135deg, #00d2ff, #0284c7)';
-                btn.style.color = '#04101d';
-                btn.style.borderColor = '#00d2ff';
-                btn.style.boxShadow = '0 0 15px rgba(0, 210, 255, 0.45)';
+                btn.style.background = '#a855f7';
+                btn.style.color = '#fff';
+                btn.style.borderColor = '#a855f7';
+                btn.style.boxShadow = '0 0 15px rgba(168, 85, 247, 0.4)';
             }
         }
 
@@ -507,12 +450,11 @@
                 activeArtPlayer.destroy(false);
                 activeArtPlayer = null;
             }
-            artBox.classList.remove('eb-custom-active');
             artBox.style.display = 'block';
             artBox.innerHTML = `
-                <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#050d1c;color:#fff;gap:10px;padding:16px;text-align:center;font-size:14px;">
-                    <i class="fas fa-exclamation-circle" style="font-size:28px;color:#38bdf8;"></i>
-                    <span style="color:#bae6fd;font-weight:600;max-width:90%;">${message}</span>
+                <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0f19;color:#fff;gap:10px;padding:16px;text-align:center;font-size:14px;">
+                    <i class="fas fa-exclamation-circle" style="font-size:28px;color:#f87171;"></i>
+                    <span style="color:#fca5a5;font-weight:600;max-width:90%;">${message}</span>
                 </div>
             `;
         }
@@ -561,7 +503,7 @@
             }
 
             container.addEventListener('pointerup', (e) => {
-                if (e.target.closest('.eb-player-ui, .art-controls, .art-setting, .art-layer, .skip-song-floating, button, input')) {
+                if (e.target.closest('.art-controls, .art-setting, .art-layer, .skip-song-floating, button')) {
                     return;
                 }
                 const rect = container.getBoundingClientRect();
@@ -590,331 +532,6 @@
             });
         }
 
-        function fmtTime(sec) {
-            if (!isFinite(sec) || sec < 0) return '00:00';
-            const m = Math.floor(sec / 60);
-            const s = Math.floor(sec % 60);
-            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-        }
-
-        function mountElectricBlueOverlay(art, artBox, opts) {
-            artBox.classList.add('eb-custom-active');
-            artBox.querySelectorAll('.eb-player-ui').forEach(el => el.remove());
-
-            const ui = document.createElement('div');
-            ui.className = 'eb-player-ui';
-            ui.innerHTML = `
-                <div class="eb-top-bar">
-                    <div class="eb-top-left">
-                        <button type="button" class="eb-back-btn" id="ebBackBtn" title="Back">‹</button>
-                        <span class="eb-brand-text">AnimeNest</span>
-                        <span class="eb-divider"></span>
-                        <div class="eb-ep-info">
-                            <div class="eb-ep-main">${animeData.title} • S${currentSeason} E${epNumFromUrl}</div>
-                            <div class="eb-ep-sub">${currentEp.title || ('Episode ' + epNumFromUrl)}</div>
-                        </div>
-                    </div>
-                    <button type="button" class="eb-skip-intro-btn" id="ebSkipIntroTop">
-                        <span>⏭</span>
-                        <span>Skip Intro<br><small id="ebIntroSec">(85s)</small></span>
-                    </button>
-                </div>
-
-                <div class="eb-more-drawer" id="ebMoreDrawer">
-                    <div class="eb-drawer-head">
-                        <span>More Options</span>
-                        <button type="button" class="eb-back-btn" id="ebCloseDrawer" style="font-size:14px;">✕</button>
-                    </div>
-                    <div class="eb-drawer-sec">Playback Controls</div>
-                    <div class="eb-drawer-row" id="ebSpeedRow">
-                        <span>⚡ Playback Speed</span>
-                        <span class="eb-drawer-val" id="ebSpeedVal">1x ›</span>
-                    </div>
-                    <div class="eb-drawer-row" id="ebQualityRow">
-                        <span>⚙ Video Quality</span>
-                        <span class="eb-drawer-val" id="ebQualityVal">Auto ›</span>
-                    </div>
-                    <div class="eb-drawer-row" id="ebAudioRow">
-                        <span>🔊 Audio Track</span>
-                        <span class="eb-drawer-val" id="ebAudioVal">Default ›</span>
-                    </div>
-
-                    <div class="eb-drawer-sec">Display & View</div>
-                    <div class="eb-drawer-row">
-                        <span>⏭ Auto Skip OP/ED</span>
-                        <label class="eb-switch">
-                            <input type="checkbox" id="ebAutoSkipSwitch" ${opts.getAutoSkip() ? 'checked' : ''}>
-                            <span class="eb-slider"></span>
-                        </label>
-                    </div>
-                    <div class="eb-drawer-row" id="ebPipRow"><span>⧉ Picture-in-Picture</span></div>
-                    <div class="eb-drawer-row" id="ebTheaterRow"><span>▭ Theater Mode</span></div>
-                    <div class="eb-drawer-row" id="ebReportRow"><span>⚑ Report</span></div>
-                </div>
-
-                <div class="eb-bottom-bar">
-                    <div class="eb-progress-row">
-                        <span class="eb-time-txt" id="ebTimeText">00:00 / 00:00</span>
-                        <input type="range" class="eb-seek" id="ebSeekInput" min="0" max="100" step="0.1" value="0">
-                        <span class="eb-hd-badge">HD</span>
-                        <button type="button" class="eb-back-btn" id="ebFsTopIcon" style="font-size:14px;">⛶</button>
-                    </div>
-                    <div class="eb-controls-row">
-                        <div class="eb-left-ctrl">
-                            <button type="button" class="eb-more-btn" id="ebMoreToggle">•••</button>
-                        </div>
-                        <div class="eb-center-ctrl">
-                            <button type="button" class="eb-seek-btn" id="ebRew10">↺ 10s</button>
-                            <button type="button" class="eb-play-btn" id="ebPlayPause">❚❚</button>
-                            <button type="button" class="eb-seek-btn" id="ebFwd10">↻ 10s</button>
-                        </div>
-                        <div class="eb-right-ctrl">
-                            <span style="font-size:13px;color:#38bdf8;">🔊</span>
-                            <input type="range" class="eb-vol-range" id="ebVolInput" min="0" max="1" step="0.05" value="${art.video ? art.video.volume : 1}">
-                            <button type="button" class="eb-mini-pill" id="ebQualityPill">HD</button>
-                            <button type="button" class="eb-back-btn" id="ebFsBtn" style="font-size:16px;">⛶</button>
-                        </div>
-                    </div>
-                </div>
-            `;
-            artBox.appendChild(ui);
-
-            const drawer = ui.querySelector('#ebMoreDrawer');
-            const playBtn = ui.querySelector('#ebPlayPause');
-            const moreBtn = ui.querySelector('#ebMoreToggle');
-            const seekInput = ui.querySelector('#ebSeekInput');
-            const timeText = ui.querySelector('#ebTimeText');
-            const volInput = ui.querySelector('#ebVolInput');
-            const skipTopBtn = ui.querySelector('#ebSkipIntroTop');
-            const introSecEl = ui.querySelector('#ebIntroSec');
-            const vid = art.video;
-
-            let hideTimer = null;
-            function wakeUI() {
-                ui.classList.remove('auto-hide');
-                clearTimeout(hideTimer);
-                const isPaused = vid ? vid.paused : !art.playing;
-                if (!isPaused && !drawer.classList.contains('open')) {
-                    hideTimer = setTimeout(() => ui.classList.add('auto-hide'), 3500);
-                }
-            }
-
-            artBox.addEventListener('pointermove', wakeUI);
-            artBox.addEventListener('pointerdown', wakeUI);
-
-            function syncPlayIcon() {
-                const paused = vid ? vid.paused : !art.playing;
-                playBtn.textContent = paused ? '▶' : '❚❚';
-                wakeUI();
-            }
-
-            playBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                if (vid) {
-                    if (vid.paused) {
-                        vid.play().catch(() => {});
-                    } else {
-                        vid.pause();
-                    }
-                } else {
-                    art.toggle();
-                }
-                setTimeout(syncPlayIcon, 60);
-            });
-
-            if (vid) {
-                vid.addEventListener('play', syncPlayIcon);
-                vid.addEventListener('pause', syncPlayIcon);
-            }
-            art.on('play', syncPlayIcon);
-            art.on('pause', syncPlayIcon);
-            syncPlayIcon();
-
-            moreBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                ui.classList.remove('auto-hide');
-                clearTimeout(hideTimer);
-                drawer.classList.toggle('open');
-            });
-
-            ui.querySelector('#ebCloseDrawer').addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                drawer.classList.remove('open');
-                wakeUI();
-            });
-
-            ui.querySelector('#ebBackBtn').addEventListener('click', (e) => {
-                e.stopPropagation();
-                if (window.history.length > 1) window.history.back();
-            });
-
-            const speeds = [0.75, 1, 1.25, 1.5, 2];
-            let spdIdx = 1;
-            ui.querySelector('#ebSpeedRow').addEventListener('click', (e) => {
-                e.stopPropagation();
-                spdIdx = (spdIdx + 1) % speeds.length;
-                if (vid) vid.playbackRate = speeds[spdIdx];
-                art.playbackRate = speeds[spdIdx];
-                ui.querySelector('#ebSpeedVal').textContent = `${speeds[spdIdx]}x ›`;
-                art.notice.show = `Speed: ${speeds[spdIdx]}x`;
-            });
-
-            ui.querySelector('#ebQualityRow').addEventListener('click', (e) => {
-                e.stopPropagation();
-                drawer.classList.remove('open');
-                art.setting.show = true;
-            });
-
-            ui.querySelector('#ebQualityPill').addEventListener('click', (e) => {
-                e.stopPropagation();
-                drawer.classList.remove('open');
-                art.setting.show = true;
-            });
-
-            ui.querySelector('#ebAudioRow').addEventListener('click', (e) => {
-                e.stopPropagation();
-                const audioCtrl = art.controls['audio-lang'];
-                if (audioCtrl && audioCtrl.$el) {
-                    const btnEl = audioCtrl.$el.querySelector('button, [role="button"]') || audioCtrl.$el;
-                    btnEl.click();
-                } else {
-                    art.notice.show = 'Audio Track controls check kar rahe hain...';
-                }
-            });
-
-            const autoSkipSwitch = ui.querySelector('#ebAutoSkipSwitch');
-            autoSkipSwitch.addEventListener('change', (e) => {
-                e.stopPropagation();
-                opts.setAutoSkip(autoSkipSwitch.checked);
-            });
-
-            ui.querySelector('#ebPipRow').addEventListener('click', async (e) => {
-                e.stopPropagation();
-                try {
-                    if (document.pictureInPictureElement) {
-                        await document.exitPictureInPicture();
-                    } else if (vid && vid.requestPictureInPicture) {
-                        await vid.requestPictureInPicture();
-                    }
-                } catch (_) {}
-            });
-
-            ui.querySelector('#ebTheaterRow').addEventListener('click', (e) => {
-                e.stopPropagation();
-                const wrap = document.getElementById('videoSectionWrapper');
-                if (wrap) {
-                    wrap.classList.toggle('eb-theater-mode');
-                    const active = wrap.classList.contains('eb-theater-mode');
-                    wrap.style.maxWidth = active ? '100%' : '';
-                    wrap.style.width = active ? '100%' : '';
-                    art.notice.show = active ? 'Theater Mode On' : 'Theater Mode Off';
-                }
-            });
-
-            ui.querySelector('#ebReportRow').addEventListener('click', (e) => {
-                e.stopPropagation();
-                if (typeof window.triggerAdAndReport === 'function') {
-                    window.triggerAdAndReport();
-                }
-            });
-
-            ui.querySelector('#ebRew10').addEventListener('click', (e) => {
-                e.stopPropagation();
-                if (vid) vid.currentTime = Math.max(0, vid.currentTime - 10);
-                else art.seek = Math.max(0, art.currentTime - 10);
-                wakeUI();
-            });
-
-            ui.querySelector('#ebFwd10').addEventListener('click', (e) => {
-                e.stopPropagation();
-                const curT = vid ? vid.currentTime : art.currentTime;
-                const maxD = (vid && vid.duration) ? vid.duration : (art.duration || curT + 10);
-                const nextT = Math.min(maxD, curT + 10);
-                if (vid) vid.currentTime = nextT;
-                else art.seek = nextT;
-                wakeUI();
-            });
-
-            volInput.addEventListener('input', (e) => {
-                e.stopPropagation();
-                const val = parseFloat(volInput.value);
-                if (vid) vid.volume = val;
-                art.volume = val;
-            });
-
-            function toggleFullScreen(e) {
-                if (e) e.stopPropagation();
-                art.fullscreen = !art.fullscreen;
-            }
-            ui.querySelector('#ebFsBtn').addEventListener('click', toggleFullScreen);
-            ui.querySelector('#ebFsTopIcon').addEventListener('click', toggleFullScreen);
-
-            let isSeeking = false;
-            seekInput.addEventListener('input', () => {
-                isSeeking = true;
-                const dur = (vid && vid.duration) || art.duration || 0;
-                if (dur > 0) {
-                    timeText.textContent = `${fmtTime((seekInput.value / 100) * dur)} / ${fmtTime(dur)}`;
-                }
-            });
-            seekInput.addEventListener('change', () => {
-                const dur = (vid && vid.duration) || art.duration || 0;
-                if (dur > 0) {
-                    const target = (seekInput.value / 100) * dur;
-                    if (vid) vid.currentTime = target;
-                    else art.seek = target;
-                }
-                isSeeking = false;
-                wakeUI();
-            });
-
-            art.on('video:timeupdate', () => {
-                const cur = (vid ? vid.currentTime : art.currentTime) || 0;
-                const dur = (vid ? vid.duration : art.duration) || 0;
-                if (!isSeeking && dur > 0) {
-                    seekInput.value = String((cur / dur) * 100);
-                }
-                timeText.textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
-
-                const introRange = opts.getIntroRange();
-                if (introRange && cur >= introRange.start && cur < introRange.end) {
-                    const rem = Math.max(1, Math.ceil(introRange.end - cur));
-                    introSecEl.textContent = `(${rem}s)`;
-                    skipTopBtn.style.display = 'inline-flex';
-                } else {
-                    skipTopBtn.style.display = 'none';
-                }
-            });
-
-            skipTopBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const introRange = opts.getIntroRange();
-                if (introRange) {
-                    if (vid) vid.currentTime = introRange.end;
-                    else art.seek = introRange.end;
-                    art.notice.show = '⏭️ Opening Song Skipped';
-                    skipTopBtn.style.display = 'none';
-                }
-            });
-
-            return {
-                setQualityLabel: (lbl) => {
-                    const el = ui.querySelector('#ebQualityVal');
-                    if (el) el.textContent = `${lbl} ›`;
-                },
-                setAudioLabel: (lbl) => {
-                    const el = ui.querySelector('#ebAudioVal');
-                    if (el) el.textContent = `${lbl} ›`;
-                },
-                syncAutoSkipSwitch: (val) => {
-                    autoSkipSwitch.checked = !!val;
-                }
-            };
-        }
-
         function launchM3u8InArtPlayer(artBox, streamData, fallbackRefUrl) {
             const workerBase = CF_WORKER_URL.replace(/\/$/, '');
             const refUrl = streamData.embed_url || fallbackRefUrl || 'https://ravok.buzz/';
@@ -941,7 +558,6 @@
 
             let pendingSeekTime = 0;
             let pendingAutoPlay = true;
-            let overlayApi = null;
 
             artBox.innerHTML = '';
 
@@ -1001,18 +617,13 @@
                         html: track.name || track.lang || `Audio ${idx + 1}`,
                         trackId: idx,
                     }));
-                    if (overlayApi && audios[matchedIdx]) {
-                        overlayApi.setAudioLabel(audios[matchedIdx].html);
-                    }
                     setAudioLanguageButton(art, audios, function (item) {
                         hls.audioTrack = item.trackId;
                         localStorage.setItem('animeNestPrefAudio', item.html.toLowerCase());
-                        if (overlayApi) overlayApi.setAudioLabel(item.html);
                         art.notice.show = `Audio: ${item.html}`;
                     });
                 } else if (!art.controls['audio-lang']) {
                     const singleLabel = (tracks[0] && (tracks[0].name || tracks[0].lang)) || 'Default Audio';
-                    if (overlayApi) overlayApi.setAudioLabel(singleLabel);
                     setAudioLanguageButton(
                         art,
                         [{ default: true, html: singleLabel }],
@@ -1037,7 +648,7 @@
                 pip: false,
                 fastForward: false,
                 lock: false,
-                theme: '#00d2ff',
+                theme: '#a855f7',
                 settings: [
                     {
                         html: 'Auto Skip OP/ED',
@@ -1045,7 +656,6 @@
                         onSwitch: function (item) {
                             autoSkipSongs = !item.switch;
                             localStorage.setItem('animeNestAutoSkipSongs', autoSkipSongs ? '1' : '0');
-                            if (overlayApi) overlayApi.syncAutoSkipSwitch(autoSkipSongs);
                             return autoSkipSongs;
                         },
                     },
@@ -1143,7 +753,6 @@
                                                 } catch (_) {}
                                                 art.notice.show = `Quality: ${item.html}`;
                                             }
-                                            if (overlayApi) overlayApi.setQualityLabel(item.html);
                                             return item.html;
                                         },
                                     });
@@ -1157,15 +766,6 @@
                 },
             });
 
-            overlayApi = mountElectricBlueOverlay(activeArtPlayer, artBox, {
-                getAutoSkip: () => autoSkipSongs,
-                setAutoSkip: (val) => {
-                    autoSkipSongs = !!val;
-                    localStorage.setItem('animeNestAutoSkipSongs', autoSkipSongs ? '1' : '0');
-                },
-                getIntroRange: () => (opEnd > opStart ? { start: opStart, end: opEnd } : null),
-            });
-
             attachInsideDoubleTap(activeArtPlayer, artBox);
 
             if (workerAudioTracks.length > 1) {
@@ -1175,15 +775,10 @@
                     streamUrl: buildManifestUrl(track.url),
                 }));
 
-                if (overlayApi && langSelector[defaultWorkerIdx]) {
-                    overlayApi.setAudioLabel(langSelector[defaultWorkerIdx].html);
-                }
-
                 setAudioLanguageButton(activeArtPlayer, langSelector, function (item) {
                     pendingSeekTime = activeArtPlayer.currentTime;
                     pendingAutoPlay = activeArtPlayer.playing;
                     localStorage.setItem('animeNestPrefAudio', item.html.toLowerCase());
-                    if (overlayApi) overlayApi.setAudioLabel(item.html);
                     activeArtPlayer.switchUrl(item.streamUrl);
                     activeArtPlayer.notice.show = `Audio: ${item.html}`;
                 });
@@ -1265,7 +860,6 @@
                 activeArtPlayer = null;
             }
             if (artBox) {
-                artBox.classList.remove('eb-custom-active');
                 artBox.style.display = 'none';
                 artBox.innerHTML = '';
             }
@@ -1291,12 +885,11 @@
                 activeArtPlayer = null;
             }
 
-            artBox.classList.remove('eb-custom-active');
             artBox.style.display = 'block';
             artBox.innerHTML = `
-                <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#050d1c;color:#bae6fd;gap:10px;padding:16px;text-align:center;font-size:14px;">
-                    <i class="fas fa-spinner fa-spin" style="font-size:28px;color:#00d2ff;"></i>
-                    <span style="color:#e0f2fe;font-weight:600;">⚡ Server 3 (Ad-Free) लोड हो रहा है...</span>
+                <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0f19;color:#e9d5ff;gap:10px;padding:16px;text-align:center;font-size:14px;">
+                    <i class="fas fa-spinner fa-spin" style="font-size:28px;color:#a855f7;"></i>
+                    <span style="color:#e9d5ff;font-weight:600;">⚡ Server 3 (Ad-Free) लोड हो रहा है...</span>
                 </div>
             `;
 
@@ -1360,7 +953,7 @@
         const localGuestName = localStorage.getItem('animeNestUser') || "Guest" + Math.floor(Math.random() * 10000);
         const avatarEl = document.getElementById('currentUserAvatar');
         if (avatarEl) {
-            avatarEl.src = `https://ui-avatars.com/api/?name=${localGuestName}&background=0284c7&color=fff`;
+            avatarEl.src = `https://ui-avatars.com/api/?name=${localGuestName}&background=a855f7&color=fff`;
         }
 
         async function loadComments() {
@@ -1375,7 +968,7 @@
                 }
                 list.innerHTML = comments.map(c => `
                     <div class="comment-item">
-                        <img src="https://ui-avatars.com/api/?name=${c.username}&background=${c.avatar_color || '0284c7'}&color=fff" alt="${c.username}" class="comment-avatar">
+                        <img src="https://ui-avatars.com/api/?name=${c.username}&background=${c.avatar_color || '0D8ABC'}&color=fff" alt="${c.username}" class="comment-avatar">
                         <div class="comment-content">
                             <div class="comment-user">${c.username} <i class="fas fa-check-circle verified-tick"></i></div>
                             <div class="comment-time">${c.timestamp}</div>
@@ -1404,7 +997,7 @@
                 await fetch(`/api/comments/${animeId}`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ text: text, username: localGuestName, avatar_color: '0284c7' })
+                    body: JSON.stringify({ text: text, username: localGuestName, avatar_color: 'a855f7' })
                 });
                 input.value = '';
                 await loadComments();
