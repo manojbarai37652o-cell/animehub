@@ -58623,6 +58623,17 @@
                                     "url": "https://ravok.buzz/video/023974618d255e24c14b5b47c5282260"
                                 }
                             ]
+                        },
+                        {
+                            "title": "2x10",
+                            "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-2x10/",
+                            "video_url": "https://ravok.buzz/video/048517851c55e77cf9daf170c6fdd7ab",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://ravok.buzz/video/048517851c55e77cf9daf170c6fdd7ab"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -58644,6 +58655,22 @@
                     ]
                 },
                 {
+                    "title": "A Wild Last Boss Appeared! 2x1",
+                    "ep_num": "1",
+                    "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-2x1/",
+                    "video_url": "https://ravok.buzz/video/5f04cbcc7f0a335ed1517e9f24ffb30e",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/5f04cbcc7f0a335ed1517e9f24ffb30e"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvTURzUld6dXdPIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9XU1hRZGUzSncifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9WYXAtZ1loMXcifSx7Imxhbmd1YWdlIjoiSmFwYW5lc2UiLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL09rODNpR216aSJ9XQ%3D%3D"
+                        }
+                    ]
+                },
+                {
                     "title": "Episode 2",
                     "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-1x2/",
                     "video_url": "https://ravok.buzz/video/f1b4a1e8b4c12f7c7f2e390c76b4cc12",
@@ -58655,6 +58682,18 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvNmc5eTlYaFFSIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC8weHVuNmo3Z0o4In0seyJsYW5ndWFnZSI6IlRlbHVndSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvMVh2SGNKd2JWIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9VOVRhMTdvM3QifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "A Wild Last Boss Appeared! 2x2",
+                    "ep_num": "2",
+                    "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-2x2/",
+                    "video_url": "https://ravok.buzz/video/484cc97087d1d8aaf81262a30d94851f",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/484cc97087d1d8aaf81262a30d94851f"
                         }
                     ]
                 },
@@ -58674,6 +58713,18 @@
                     ]
                 },
                 {
+                    "title": "A Wild Last Boss Appeared! 2x3",
+                    "ep_num": "3",
+                    "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-2x3/",
+                    "video_url": "https://ravok.buzz/video/dfba6121d0dbcf806a79e74a7ba58a7b",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/dfba6121d0dbcf806a79e74a7ba58a7b"
+                        }
+                    ]
+                },
+                {
                     "title": "Episode 4",
                     "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-1x4/",
                     "video_url": "https://ravok.buzz/video/fbe9c2670248dedcd8fe4a00f37cefac",
@@ -58685,6 +58736,22 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvaGQ4Q0JoRTR0In0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC94cGtrYlhXa0IifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC8zb29xRmlkcWMifSx7Imxhbmd1YWdlIjoiSmFwYW5lc2UiLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cLzJieV82ODFGdiJ9XQ%3D%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "A Wild Last Boss Appeared! 2x4",
+                    "ep_num": "4",
+                    "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-2x4/",
+                    "video_url": "https://ravok.buzz/video/7e8f7238ab0896d715cb6b1cc132e687",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/7e8f7238ab0896d715cb6b1cc132e687"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvTEIxUmtnNENPIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9waDBRUC1NckMifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9yMGVNX0NBS1gifSx7Imxhbmd1YWdlIjoiSmFwYW5lc2UiLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL2VoRmNvUUNhTiJ9XQ%3D%3D"
                         }
                     ]
                 },
@@ -58704,6 +58771,18 @@
                     ]
                 },
                 {
+                    "title": "A Wild Last Boss Appeared! 2x5",
+                    "ep_num": "5",
+                    "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-2x5/",
+                    "video_url": "https://ravok.buzz/video/a1ede0fbb325095eeddd665433fb969c",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/a1ede0fbb325095eeddd665433fb969c"
+                        }
+                    ]
+                },
+                {
                     "title": "Episode 6",
                     "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-1x6/",
                     "video_url": "https://ravok.buzz/video/261c369066740deaa9693387b5e701c5",
@@ -58715,6 +58794,18 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvd1pKUjh4b25jIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC91bUxYR1phV2EifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9DYTE3QWFrYlAifSx7Imxhbmd1YWdlIjoiSmFwYW5lc2UiLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cLzdpbDl4Um1qaSJ9XQ%3D%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "A Wild Last Boss Appeared! 2x6",
+                    "ep_num": "6",
+                    "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-2x6/",
+                    "video_url": "https://ravok.buzz/video/b24e8379f02a337976cc22e17ade2786",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/b24e8379f02a337976cc22e17ade2786"
                         }
                     ]
                 },
@@ -58734,6 +58825,18 @@
                     ]
                 },
                 {
+                    "title": "A Wild Last Boss Appeared! 2x7",
+                    "ep_num": "7",
+                    "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-2x7/",
+                    "video_url": "https://ravok.buzz/video/c5daf8f412cb6470ad672ceb57717192",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/c5daf8f412cb6470ad672ceb57717192"
+                        }
+                    ]
+                },
+                {
                     "title": "Episode 8",
                     "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-1x8/",
                     "video_url": "https://ravok.buzz/video/40d4415f72e9b4896ac2406b4a458d64",
@@ -58745,6 +58848,18 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvb1o1Zm9CdG91In0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC93YlY4VkN0V0EifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9lelNzdjE5NGEifSx7Imxhbmd1YWdlIjoiSmFwYW5lc2UiLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL1lGU2p5R0tvWVAifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "A Wild Last Boss Appeared! 2x8",
+                    "ep_num": "8",
+                    "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-2x8/",
+                    "video_url": "https://ravok.buzz/video/7a456d7f29b4e7e92bb9a14c24dce430",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/7a456d7f29b4e7e92bb9a14c24dce430"
                         }
                     ]
                 },
@@ -58764,6 +58879,18 @@
                     ]
                 },
                 {
+                    "title": "A Wild Last Boss Appeared! 2x9",
+                    "ep_num": "9",
+                    "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-2x9/",
+                    "video_url": "https://ravok.buzz/video/023974618d255e24c14b5b47c5282260",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/023974618d255e24c14b5b47c5282260"
+                        }
+                    ]
+                },
+                {
                     "title": "Episode 10",
                     "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-1x10/",
                     "video_url": "https://ravok.buzz/video/154fa0133bf213ebda06227166605423",
@@ -58775,6 +58902,17 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvR3U5SjF0RUhHIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9nV1BiUDZaYUEifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9YMldYNHZqTUhuIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9SX1JCbE5kejgifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "2x10",
+                    "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-2x10/",
+                    "video_url": "https://ravok.buzz/video/048517851c55e77cf9daf170c6fdd7ab",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://ravok.buzz/video/048517851c55e77cf9daf170c6fdd7ab"
                         }
                     ]
                 },
@@ -58801,122 +58939,6 @@
                         {
                             "name": "Server 1",
                             "url": "https://ravok.buzz/video/9d15081dc54bcd9dc23a74f99646b2a6"
-                        }
-                    ]
-                },
-                {
-                    "title": "A Wild Last Boss Appeared! 2x1",
-                    "ep_num": "1",
-                    "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-2x1/",
-                    "video_url": "https://ravok.buzz/video/5f04cbcc7f0a335ed1517e9f24ffb30e",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/5f04cbcc7f0a335ed1517e9f24ffb30e"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvTURzUld6dXdPIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9XU1hRZGUzSncifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9WYXAtZ1loMXcifSx7Imxhbmd1YWdlIjoiSmFwYW5lc2UiLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL09rODNpR216aSJ9XQ%3D%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "A Wild Last Boss Appeared! 2x2",
-                    "ep_num": "2",
-                    "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-2x2/",
-                    "video_url": "https://ravok.buzz/video/484cc97087d1d8aaf81262a30d94851f",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/484cc97087d1d8aaf81262a30d94851f"
-                        }
-                    ]
-                },
-                {
-                    "title": "A Wild Last Boss Appeared! 2x3",
-                    "ep_num": "3",
-                    "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-2x3/",
-                    "video_url": "https://ravok.buzz/video/dfba6121d0dbcf806a79e74a7ba58a7b",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/dfba6121d0dbcf806a79e74a7ba58a7b"
-                        }
-                    ]
-                },
-                {
-                    "title": "A Wild Last Boss Appeared! 2x4",
-                    "ep_num": "4",
-                    "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-2x4/",
-                    "video_url": "https://ravok.buzz/video/7e8f7238ab0896d715cb6b1cc132e687",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/7e8f7238ab0896d715cb6b1cc132e687"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvTEIxUmtnNENPIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9waDBRUC1NckMifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9yMGVNX0NBS1gifSx7Imxhbmd1YWdlIjoiSmFwYW5lc2UiLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL2VoRmNvUUNhTiJ9XQ%3D%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "A Wild Last Boss Appeared! 2x5",
-                    "ep_num": "5",
-                    "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-2x5/",
-                    "video_url": "https://ravok.buzz/video/a1ede0fbb325095eeddd665433fb969c",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/a1ede0fbb325095eeddd665433fb969c"
-                        }
-                    ]
-                },
-                {
-                    "title": "A Wild Last Boss Appeared! 2x6",
-                    "ep_num": "6",
-                    "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-2x6/",
-                    "video_url": "https://ravok.buzz/video/b24e8379f02a337976cc22e17ade2786",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/b24e8379f02a337976cc22e17ade2786"
-                        }
-                    ]
-                },
-                {
-                    "title": "A Wild Last Boss Appeared! 2x7",
-                    "ep_num": "7",
-                    "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-2x7/",
-                    "video_url": "https://ravok.buzz/video/c5daf8f412cb6470ad672ceb57717192",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/c5daf8f412cb6470ad672ceb57717192"
-                        }
-                    ]
-                },
-                {
-                    "title": "A Wild Last Boss Appeared! 2x8",
-                    "ep_num": "8",
-                    "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-2x8/",
-                    "video_url": "https://ravok.buzz/video/7a456d7f29b4e7e92bb9a14c24dce430",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/7a456d7f29b4e7e92bb9a14c24dce430"
-                        }
-                    ]
-                },
-                {
-                    "title": "A Wild Last Boss Appeared! 2x9",
-                    "ep_num": "9",
-                    "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-2x9/",
-                    "video_url": "https://ravok.buzz/video/023974618d255e24c14b5b47c5282260",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/023974618d255e24c14b5b47c5282260"
                         }
                     ]
                 }
@@ -258860,6 +258882,17 @@
                                     "url": "https://ravok.buzz/video/89bdedf8c38bda669ba5aba697d7703b"
                                 }
                             ]
+                        },
+                        {
+                            "title": "3x12",
+                            "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-3x12/",
+                            "video_url": "https://ravok.buzz/video/4367fac13a0c0b12eabbd2f483581b2a",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://ravok.buzz/video/4367fac13a0c0b12eabbd2f483581b2a"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -258882,182 +258915,6 @@
                     ]
                 },
                 {
-                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 1x2",
-                    "ep_num": "2",
-                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-1x2/",
-                    "video_url": "https://ravok.buzz/video/d57812289771598c8a5e3f9aaae10358",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/d57812289771598c8a5e3f9aaae10358"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvQzJqR24xOFF1In0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9SWmIzRmp3RXQifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9oOHNteHpnSUdEIn0seyJsYW5ndWFnZSI6Ikthbm5hZGEiLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cLzZidmRMMnNOSyJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvOWdHVVdmMXV0In1d"
-                        }
-                    ]
-                },
-                {
-                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 1x3",
-                    "ep_num": "3",
-                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-1x3/",
-                    "video_url": "https://ravok.buzz/video/e375a58ebc307dbc4633ac7fe91f2394",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/e375a58ebc307dbc4633ac7fe91f2394"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvODBTdE5sRTJjIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC93UElhSmYtQ3UifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9NVFVmTmpaRlUifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwveS1vcDJTaWRVIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9oTFFGZ0h2OUEifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 1x4",
-                    "ep_num": "4",
-                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-1x4/",
-                    "video_url": "https://ravok.buzz/video/19c768e48aca9308d1a11fe86157731f",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/19c768e48aca9308d1a11fe86157731f"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvdENsTUkzeklOIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC94bGFhWDBrSU8ifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9mLXJzcTM2OE1UIn0seyJsYW5ndWFnZSI6Ikthbm5hZGEiLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL1NxZmNzbG1EeiJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvV2ZDSmhMck1LIn1d"
-                        }
-                    ]
-                },
-                {
-                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 1x5",
-                    "ep_num": "5",
-                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-1x5/",
-                    "video_url": "https://ravok.buzz/video/b9ba7122b9e4bdbedf144589ffd294f5",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/b9ba7122b9e4bdbedf144589ffd294f5"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvWkVPNmVnZVc1In0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC93M1pmejk2UmMifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9zVlZMd3NGWGsifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvQmQyeE5iUFY5In0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9Hdzc3NWl2d1oifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 1x6",
-                    "ep_num": "6",
-                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-1x6/",
-                    "video_url": "https://ravok.buzz/video/e5085f260c2bc7e50f153bd3d3a463d9",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/e5085f260c2bc7e50f153bd3d3a463d9"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvRUM1MlExZ29TIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC80eTZXRjE3THgifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9RNmFuTERJNksifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvUzVWSDRreW1HIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9vdnFvZmtEblcifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 1x7",
-                    "ep_num": "7",
-                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-1x7/",
-                    "video_url": "https://ravok.buzz/video/faccafbeafb441f36660f0747fea7950",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/faccafbeafb441f36660f0747fea7950"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvUXREdC1TQ1dxIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC8ycHhVcVlNUVIifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9sSUt6ZmhfQjUifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvMzlCZENtUnBESSJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvbkJFRmFyOW5lIn1d"
-                        }
-                    ]
-                },
-                {
-                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 1x8",
-                    "ep_num": "8",
-                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-1x8/",
-                    "video_url": "https://ravok.buzz/video/2390243c9f76219138eed6daa4beee0f",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/2390243c9f76219138eed6daa4beee0f"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvWlFGdjB5YkoxIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC8xdWRYR1p1aDYifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9FeXZlM2FTZE8ifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvb1FXWUtvbTFPIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9vWHF6UVktdzAifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 1x9",
-                    "ep_num": "9",
-                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-1x9/",
-                    "video_url": "https://ravok.buzz/video/5f9ce39aec46f3e8e8aebbc722d8ceeb",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/5f9ce39aec46f3e8e8aebbc722d8ceeb"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvOEpTQXA4blh6In0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9ZSTd5ZnBJZmUifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC84QVV6OGNnTGwifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvc0VDNnQtOWpOIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC80Y3E2UjR2dUMifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 1x10",
-                    "ep_num": "10",
-                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-1x10/",
-                    "video_url": "https://ravok.buzz/video/c748d62f6ad7729b0ddaa4e50fc51134",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/c748d62f6ad7729b0ddaa4e50fc51134"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvSGVhLTBBUHN1In0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC82SmpSS0FsQm0ifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC93VURtb2xzVXQifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvZGJDblp4WlB6In0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9Mc1pRdW5SRWQifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 1x11",
-                    "ep_num": "11",
-                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-1x11/",
-                    "video_url": "https://ravok.buzz/video/bb1d545891bbbebcf457ed1cad5394f8",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/bb1d545891bbbebcf457ed1cad5394f8"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvT01YSWJGM3pMIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9uNm41eFJtWXQifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9WUjJvTHROYUpGIn0seyJsYW5ndWFnZSI6Ikthbm5hZGEiLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL0s4MXR4a05wTiJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvSTdVVWg2aTJzIn1d"
-                        }
-                    ]
-                },
-                {
-                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 1x12",
-                    "ep_num": "12",
-                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-1x12/",
-                    "video_url": "https://ravok.buzz/video/e9076ea3f13f41a6bd874117c97da12f",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/e9076ea3f13f41a6bd874117c97da12f"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvWjJTZHRRM1hxIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9TLVRuaWlraTEifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC93OHh1eVBaTnkifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvTVIzU3RNSjlyIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC80SHF6bmtSbVkifV0%3D"
-                        }
-                    ]
-                },
-                {
                     "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 2x1",
                     "ep_num": "1",
                     "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-2x1/",
@@ -259070,182 +258927,6 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvdE1KbnNQd29LIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC8zUVN0QUxxOW8ifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC92TWZzU09vYjEifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvbjdPMVZndnVRIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9tcC1RaVpHQjMifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 2x2",
-                    "ep_num": "2",
-                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-2x2/",
-                    "video_url": "https://ravok.buzz/video/09c66f4ca2b7bec442cbe8d09d5e0d54",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/09c66f4ca2b7bec442cbe8d09d5e0d54"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvY1phMFhHTktsIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9KdFkwbGVvbGcifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9YSnhIbWtUMHExIn0seyJsYW5ndWFnZSI6Ikthbm5hZGEiLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL1R0VVFxLU1faCJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvMGNubFB0Ukw0In1d"
-                        }
-                    ]
-                },
-                {
-                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 2x3",
-                    "ep_num": "3",
-                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-2x3/",
-                    "video_url": "https://ravok.buzz/video/e735133a3cde8ee533d95d2150e869e5",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/e735133a3cde8ee533d95d2150e869e5"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvdGxadDJsQ0hiIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9FMm9NYWdaZ2MifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9TcE5pMnhRN1ZfIn0seyJsYW5ndWFnZSI6Ikthbm5hZGEiLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cLzFxdVRheGF1SiJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvcFRYWFVNZEpRIn1d"
-                        }
-                    ]
-                },
-                {
-                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 2x4",
-                    "ep_num": "4",
-                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-2x4/",
-                    "video_url": "https://ravok.buzz/video/204fdcae117b31aa8d74aad10e7e37ce",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/204fdcae117b31aa8d74aad10e7e37ce"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvZGhxaEsyR01fIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9wS1Zack5FMDYifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC96Mk5YVmRaOS0ifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvWVlSQzg3cXkzIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9IVlZxcDJEQTYifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 2x5",
-                    "ep_num": "5",
-                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-2x5/",
-                    "video_url": "https://ravok.buzz/video/5a7e322fae2b1140884858180a4353a7",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/5a7e322fae2b1140884858180a4353a7"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvaXFUekdJRkN3In0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9xVFZJZ3c2cXAifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC91ak4wb3kwRGEifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvLVUzd3NQeFh0In0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9QeF8xZGVzX2UifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 2x6",
-                    "ep_num": "6",
-                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-2x6/",
-                    "video_url": "https://ravok.buzz/video/d8c1d317721776ba9d38a3cccd33a79a",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/d8c1d317721776ba9d38a3cccd33a79a"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvNUtqR2pjZVZjIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9QbkZwZ1h1cDMifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9PZU5KWDJZckcifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvUWtmSHpXQjB0eSJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvNTZDem9HOG1GIn1d"
-                        }
-                    ]
-                },
-                {
-                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 2x7",
-                    "ep_num": "7",
-                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-2x7/",
-                    "video_url": "https://ravok.buzz/video/6e6dfb0bdbd1a0d2591c32e5959e0578",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/6e6dfb0bdbd1a0d2591c32e5959e0578"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvTjJ5eG53YUZYIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9qM3NEQWVGcWQifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9IUnQ3cWxhQnoifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvRTlFYTV2VldFIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9qcmFLSFc3Q0MifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 2x8",
-                    "ep_num": "8",
-                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-2x8/",
-                    "video_url": "https://ravok.buzz/video/1afd71d0597a1948560c79080eda548f",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/1afd71d0597a1948560c79080eda548f"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvdnZjcXdoYmd3In0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9qN1A4YU5YVmQifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9JeDNLbm1aOEUifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvOThZQzNHXzFJIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9VWC1UREQwSnAifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 2x9",
-                    "ep_num": "9",
-                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-2x9/",
-                    "video_url": "https://ravok.buzz/video/2adfd952d109f78f310901931aa1675b",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/2adfd952d109f78f310901931aa1675b"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvSkVqLWVQYnRHIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9ZUEY0MEhSajYifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9iNzVSdUlXZEQifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvVVpuN1RFMER5In0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC95VHYxSjZIalgifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 2x10",
-                    "ep_num": "10",
-                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-2x10/",
-                    "video_url": "https://ravok.buzz/video/eef15e7066deb4f1a7a6c1e2d24eda9e",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/eef15e7066deb4f1a7a6c1e2d24eda9e"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvY0Z1UUpKbnNVIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9SUW9UUDJhVk4ifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC91QnNYUVV5Y0sifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvVjkyM1ZDcVBPIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9naGpTYWZFY24ifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 2x11",
-                    "ep_num": "11",
-                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-2x11/",
-                    "video_url": "https://ravok.buzz/video/e7728fab6844dee91aa0cc03c0b97bdd",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/e7728fab6844dee91aa0cc03c0b97bdd"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvRmtRT25sMUZuIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9vNGFOSjNmaVUifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9jcXFvcWZHUm8ifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwva0U2ak4wQ2hKIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9WanZfLXJRZXUifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 2x12",
-                    "ep_num": "12",
-                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-2x12/",
-                    "video_url": "https://ravok.buzz/video/3f97b78c2ce73939fca9916a27115445",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/3f97b78c2ce73939fca9916a27115445"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvTFBrUHhwaVJMIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9RZ1RuZVNaWkEifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9wUEhuRi1CS3AifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvM0lqajkzZUhNIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9RNWljVjhzZ18ifV0%3D"
                         }
                     ]
                 },
@@ -259266,6 +258947,38 @@
                     ]
                 },
                 {
+                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 1x2",
+                    "ep_num": "2",
+                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-1x2/",
+                    "video_url": "https://ravok.buzz/video/d57812289771598c8a5e3f9aaae10358",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/d57812289771598c8a5e3f9aaae10358"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvQzJqR24xOFF1In0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9SWmIzRmp3RXQifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9oOHNteHpnSUdEIn0seyJsYW5ndWFnZSI6Ikthbm5hZGEiLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cLzZidmRMMnNOSyJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvOWdHVVdmMXV0In1d"
+                        }
+                    ]
+                },
+                {
+                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 2x2",
+                    "ep_num": "2",
+                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-2x2/",
+                    "video_url": "https://ravok.buzz/video/09c66f4ca2b7bec442cbe8d09d5e0d54",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/09c66f4ca2b7bec442cbe8d09d5e0d54"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvY1phMFhHTktsIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9KdFkwbGVvbGcifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9YSnhIbWtUMHExIn0seyJsYW5ndWFnZSI6Ikthbm5hZGEiLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL1R0VVFxLU1faCJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvMGNubFB0Ukw0In1d"
+                        }
+                    ]
+                },
+                {
                     "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 3x2",
                     "ep_num": "2",
                     "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-3x2/",
@@ -259278,6 +258991,38 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvRm5MVzNFSW5TIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9EMnV6cjN0cFdqIn0seyJsYW5ndWFnZSI6IlRlbHVndSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvbTdxcTFnTmRpIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC85aFRrNGpGNG0ifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 1x3",
+                    "ep_num": "3",
+                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-1x3/",
+                    "video_url": "https://ravok.buzz/video/e375a58ebc307dbc4633ac7fe91f2394",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/e375a58ebc307dbc4633ac7fe91f2394"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvODBTdE5sRTJjIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC93UElhSmYtQ3UifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9NVFVmTmpaRlUifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwveS1vcDJTaWRVIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9oTFFGZ0h2OUEifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 2x3",
+                    "ep_num": "3",
+                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-2x3/",
+                    "video_url": "https://ravok.buzz/video/e735133a3cde8ee533d95d2150e869e5",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/e735133a3cde8ee533d95d2150e869e5"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvdGxadDJsQ0hiIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9FMm9NYWdaZ2MifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9TcE5pMnhRN1ZfIn0seyJsYW5ndWFnZSI6Ikthbm5hZGEiLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cLzFxdVRheGF1SiJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvcFRYWFVNZEpRIn1d"
                         }
                     ]
                 },
@@ -259298,6 +259043,38 @@
                     ]
                 },
                 {
+                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 1x4",
+                    "ep_num": "4",
+                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-1x4/",
+                    "video_url": "https://ravok.buzz/video/19c768e48aca9308d1a11fe86157731f",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/19c768e48aca9308d1a11fe86157731f"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvdENsTUkzeklOIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC94bGFhWDBrSU8ifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9mLXJzcTM2OE1UIn0seyJsYW5ndWFnZSI6Ikthbm5hZGEiLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL1NxZmNzbG1EeiJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvV2ZDSmhMck1LIn1d"
+                        }
+                    ]
+                },
+                {
+                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 2x4",
+                    "ep_num": "4",
+                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-2x4/",
+                    "video_url": "https://ravok.buzz/video/204fdcae117b31aa8d74aad10e7e37ce",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/204fdcae117b31aa8d74aad10e7e37ce"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvZGhxaEsyR01fIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9wS1Zack5FMDYifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC96Mk5YVmRaOS0ifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvWVlSQzg3cXkzIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9IVlZxcDJEQTYifV0%3D"
+                        }
+                    ]
+                },
+                {
                     "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 3x4",
                     "ep_num": "4",
                     "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-3x4/",
@@ -259310,6 +259087,38 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvVWtxekFpQnBIIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC94SjVoV1BRaEMifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9HblpNQlZUZk8ifSx7Imxhbmd1YWdlIjoiSmFwYW5lc2UiLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cLzdRUm9rOTMtayJ9XQ%3D%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 1x5",
+                    "ep_num": "5",
+                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-1x5/",
+                    "video_url": "https://ravok.buzz/video/b9ba7122b9e4bdbedf144589ffd294f5",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/b9ba7122b9e4bdbedf144589ffd294f5"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvWkVPNmVnZVc1In0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC93M1pmejk2UmMifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9zVlZMd3NGWGsifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvQmQyeE5iUFY5In0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9Hdzc3NWl2d1oifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 2x5",
+                    "ep_num": "5",
+                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-2x5/",
+                    "video_url": "https://ravok.buzz/video/5a7e322fae2b1140884858180a4353a7",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/5a7e322fae2b1140884858180a4353a7"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvaXFUekdJRkN3In0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9xVFZJZ3c2cXAifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC91ak4wb3kwRGEifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvLVUzd3NQeFh0In0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9QeF8xZGVzX2UifV0%3D"
                         }
                     ]
                 },
@@ -259330,6 +259139,38 @@
                     ]
                 },
                 {
+                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 1x6",
+                    "ep_num": "6",
+                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-1x6/",
+                    "video_url": "https://ravok.buzz/video/e5085f260c2bc7e50f153bd3d3a463d9",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/e5085f260c2bc7e50f153bd3d3a463d9"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvRUM1MlExZ29TIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC80eTZXRjE3THgifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9RNmFuTERJNksifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvUzVWSDRreW1HIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9vdnFvZmtEblcifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 2x6",
+                    "ep_num": "6",
+                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-2x6/",
+                    "video_url": "https://ravok.buzz/video/d8c1d317721776ba9d38a3cccd33a79a",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/d8c1d317721776ba9d38a3cccd33a79a"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvNUtqR2pjZVZjIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9QbkZwZ1h1cDMifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9PZU5KWDJZckcifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvUWtmSHpXQjB0eSJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvNTZDem9HOG1GIn1d"
+                        }
+                    ]
+                },
+                {
                     "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 3x6",
                     "ep_num": "6",
                     "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-3x6/",
@@ -259338,6 +259179,70 @@
                         {
                             "name": "Server 1",
                             "url": "https://ravok.buzz/video/c82864f384d7a8f675b311a9d9560aba"
+                        }
+                    ]
+                },
+                {
+                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 1x7",
+                    "ep_num": "7",
+                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-1x7/",
+                    "video_url": "https://ravok.buzz/video/faccafbeafb441f36660f0747fea7950",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/faccafbeafb441f36660f0747fea7950"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvUXREdC1TQ1dxIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC8ycHhVcVlNUVIifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9sSUt6ZmhfQjUifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvMzlCZENtUnBESSJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvbkJFRmFyOW5lIn1d"
+                        }
+                    ]
+                },
+                {
+                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 2x7",
+                    "ep_num": "7",
+                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-2x7/",
+                    "video_url": "https://ravok.buzz/video/6e6dfb0bdbd1a0d2591c32e5959e0578",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/6e6dfb0bdbd1a0d2591c32e5959e0578"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvTjJ5eG53YUZYIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9qM3NEQWVGcWQifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9IUnQ3cWxhQnoifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvRTlFYTV2VldFIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9qcmFLSFc3Q0MifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 1x8",
+                    "ep_num": "8",
+                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-1x8/",
+                    "video_url": "https://ravok.buzz/video/2390243c9f76219138eed6daa4beee0f",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/2390243c9f76219138eed6daa4beee0f"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvWlFGdjB5YkoxIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC8xdWRYR1p1aDYifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9FeXZlM2FTZE8ifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvb1FXWUtvbTFPIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9vWHF6UVktdzAifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 2x8",
+                    "ep_num": "8",
+                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-2x8/",
+                    "video_url": "https://ravok.buzz/video/1afd71d0597a1948560c79080eda548f",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/1afd71d0597a1948560c79080eda548f"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvdnZjcXdoYmd3In0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9qN1A4YU5YVmQifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9JeDNLbm1aOEUifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvOThZQzNHXzFJIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9VWC1UREQwSnAifV0%3D"
                         }
                     ]
                 },
@@ -259354,6 +259259,38 @@
                     ]
                 },
                 {
+                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 1x9",
+                    "ep_num": "9",
+                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-1x9/",
+                    "video_url": "https://ravok.buzz/video/5f9ce39aec46f3e8e8aebbc722d8ceeb",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/5f9ce39aec46f3e8e8aebbc722d8ceeb"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvOEpTQXA4blh6In0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9ZSTd5ZnBJZmUifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC84QVV6OGNnTGwifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvc0VDNnQtOWpOIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC80Y3E2UjR2dUMifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 2x9",
+                    "ep_num": "9",
+                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-2x9/",
+                    "video_url": "https://ravok.buzz/video/2adfd952d109f78f310901931aa1675b",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/2adfd952d109f78f310901931aa1675b"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvSkVqLWVQYnRHIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9ZUEY0MEhSajYifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9iNzVSdUlXZEQifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvVVpuN1RFMER5In0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC95VHYxSjZIalgifV0%3D"
+                        }
+                    ]
+                },
+                {
                     "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 3x9",
                     "ep_num": "9",
                     "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-3x9/",
@@ -259362,6 +259299,38 @@
                         {
                             "name": "Server 1",
                             "url": "https://ravok.buzz/video/6e117946c3865270453226df079b8d5f"
+                        }
+                    ]
+                },
+                {
+                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 1x10",
+                    "ep_num": "10",
+                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-1x10/",
+                    "video_url": "https://ravok.buzz/video/c748d62f6ad7729b0ddaa4e50fc51134",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/c748d62f6ad7729b0ddaa4e50fc51134"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvSGVhLTBBUHN1In0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC82SmpSS0FsQm0ifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC93VURtb2xzVXQifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvZGJDblp4WlB6In0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9Mc1pRdW5SRWQifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 2x10",
+                    "ep_num": "10",
+                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-2x10/",
+                    "video_url": "https://ravok.buzz/video/eef15e7066deb4f1a7a6c1e2d24eda9e",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/eef15e7066deb4f1a7a6c1e2d24eda9e"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvY0Z1UUpKbnNVIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9SUW9UUDJhVk4ifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC91QnNYUVV5Y0sifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvVjkyM1ZDcVBPIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9naGpTYWZFY24ifV0%3D"
                         }
                     ]
                 },
@@ -259378,6 +259347,38 @@
                     ]
                 },
                 {
+                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 1x11",
+                    "ep_num": "11",
+                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-1x11/",
+                    "video_url": "https://ravok.buzz/video/bb1d545891bbbebcf457ed1cad5394f8",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/bb1d545891bbbebcf457ed1cad5394f8"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvT01YSWJGM3pMIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9uNm41eFJtWXQifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9WUjJvTHROYUpGIn0seyJsYW5ndWFnZSI6Ikthbm5hZGEiLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL0s4MXR4a05wTiJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvSTdVVWg2aTJzIn1d"
+                        }
+                    ]
+                },
+                {
+                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 2x11",
+                    "ep_num": "11",
+                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-2x11/",
+                    "video_url": "https://ravok.buzz/video/e7728fab6844dee91aa0cc03c0b97bdd",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/e7728fab6844dee91aa0cc03c0b97bdd"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvRmtRT25sMUZuIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9vNGFOSjNmaVUifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9jcXFvcWZHUm8ifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwva0U2ak4wQ2hKIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9WanZfLXJRZXUifV0%3D"
+                        }
+                    ]
+                },
+                {
                     "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 3x11",
                     "ep_num": "11",
                     "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-3x11/",
@@ -259386,6 +259387,49 @@
                         {
                             "name": "Server 1",
                             "url": "https://ravok.buzz/video/89bdedf8c38bda669ba5aba697d7703b"
+                        }
+                    ]
+                },
+                {
+                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 1x12",
+                    "ep_num": "12",
+                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-1x12/",
+                    "video_url": "https://ravok.buzz/video/e9076ea3f13f41a6bd874117c97da12f",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/e9076ea3f13f41a6bd874117c97da12f"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvWjJTZHRRM1hxIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9TLVRuaWlraTEifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC93OHh1eVBaTnkifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvTVIzU3RNSjlyIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC80SHF6bmtSbVkifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World 2x12",
+                    "ep_num": "12",
+                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-2x12/",
+                    "video_url": "https://ravok.buzz/video/3f97b78c2ce73939fca9916a27115445",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/3f97b78c2ce73939fca9916a27115445"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvTFBrUHhwaVJMIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9RZ1RuZVNaWkEifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9wUEhuRi1CS3AifSx7Imxhbmd1YWdlIjoiS2FubmFkYSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvM0lqajkzZUhNIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9RNWljVjhzZ18ifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "3x12",
+                    "url": "https://animesalt.cx/episode/as-a-reincarnated-aristocrat-ill-use-my-appraisal-skill-to-rise-in-the-world-3x12/",
+                    "video_url": "https://ravok.buzz/video/4367fac13a0c0b12eabbd2f483581b2a",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://ravok.buzz/video/4367fac13a0c0b12eabbd2f483581b2a"
                         }
                     ]
                 }
@@ -336261,6 +336305,17 @@
                                     "url": "https://ravok.buzz/video/c022cf41a12658e227aeb252f734364d"
                                 }
                             ]
+                        },
+                        {
+                            "title": "2x11",
+                            "url": "https://animesalt.cx/episode/blue-box-2x11/",
+                            "video_url": "https://ravok.buzz/video/45204519c15e0b1ce35f9d4b63749226",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://ravok.buzz/video/45204519c15e0b1ce35f9d4b63749226"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -336283,6 +336338,22 @@
                     ]
                 },
                 {
+                    "title": "Blue Box 2x1",
+                    "ep_num": "1",
+                    "url": "https://animesalt.cx/episode/blue-box-2x1/",
+                    "video_url": "https://ravok.buzz/video/acc1fc2a7746c567f63c3c0490c35ddc",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/acc1fc2a7746c567f63c3c0490c35ddc"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvLTl0Wm44SDZSIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9MZTNPWW5IRzMifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC84RjNFdkhBZWEifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvbUtMc2txeF9SIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC85NVJLQkhtU0MifV0%3D"
+                        }
+                    ]
+                },
+                {
                     "title": "Blue Box 1x2",
                     "ep_num": "2",
                     "url": "https://animesalt.cx/episode/blue-box-1x2/",
@@ -336299,6 +336370,22 @@
                     ]
                 },
                 {
+                    "title": "Blue Box 2x2",
+                    "ep_num": "2",
+                    "url": "https://animesalt.cx/episode/blue-box-2x2/",
+                    "video_url": "https://ravok.buzz/video/b5839f3b37f86762f4e300e32db051ea",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/b5839f3b37f86762f4e300e32db051ea"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvWWpJTjJqRWdIIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9OVTNLbEtleFYifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9SSXJpdGlWSHAifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvMkdFRFBzWlJTIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9DLWF4eVZJMVcifV0%3D"
+                        }
+                    ]
+                },
+                {
                     "title": "Blue Box 1x3",
                     "ep_num": "3",
                     "url": "https://animesalt.cx/episode/blue-box-1x3/",
@@ -336307,6 +336394,18 @@
                         {
                             "name": "Server 1",
                             "url": "https://ravok.buzz/video/20c2353f84c70aee669d3af094e1f056"
+                        }
+                    ]
+                },
+                {
+                    "title": "Blue Box 2x3",
+                    "ep_num": "3",
+                    "url": "https://animesalt.cx/episode/blue-box-2x3/",
+                    "video_url": "https://ravok.buzz/video/a36f6b9d583ea08a055977ee4eb06264",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/a36f6b9d583ea08a055977ee4eb06264"
                         }
                     ]
                 },
@@ -336327,6 +336426,22 @@
                     ]
                 },
                 {
+                    "title": "Blue Box 2x4",
+                    "ep_num": "4",
+                    "url": "https://animesalt.cx/episode/blue-box-2x4/",
+                    "video_url": "https://ravok.buzz/video/9a2645cb664378e50626065996e58791",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/9a2645cb664378e50626065996e58791"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvMGpzcVRrcW1DIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9RTmFVa01WdGtuIn0seyJsYW5ndWFnZSI6IlRlbHVndSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvVVlfRUNPWWVkIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL2I4ejR1YmV2eiJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvX2FuRkt0RFhZIn1d"
+                        }
+                    ]
+                },
+                {
                     "title": "Blue Box 1x5",
                     "ep_num": "5",
                     "url": "https://animesalt.cx/episode/blue-box-1x5/",
@@ -336339,6 +336454,18 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwveGZKVUJtMWd5In0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9zU01naXNJcldHIn0seyJsYW5ndWFnZSI6IlRlbHVndSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvWF9zS0JhTG9WIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL21ZYnlSMnN4SiJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvd3AweDNTYlpCIn1d"
+                        }
+                    ]
+                },
+                {
+                    "title": "Blue Box 2x5",
+                    "ep_num": "5",
+                    "url": "https://animesalt.cx/episode/blue-box-2x5/",
+                    "video_url": "https://ravok.buzz/video/fc60881482701eecdb18102735fc2308",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/fc60881482701eecdb18102735fc2308"
                         }
                     ]
                 },
@@ -336359,6 +336486,18 @@
                     ]
                 },
                 {
+                    "title": "Blue Box 2x6",
+                    "ep_num": "6",
+                    "url": "https://animesalt.cx/episode/blue-box-2x6/",
+                    "video_url": "https://ravok.buzz/video/0065827f588a93273fc4573b432622cf",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/0065827f588a93273fc4573b432622cf"
+                        }
+                    ]
+                },
+                {
                     "title": "Blue Box 1x7",
                     "ep_num": "7",
                     "url": "https://animesalt.cx/episode/blue-box-1x7/",
@@ -336371,6 +336510,18 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvUEFzRmh1NTlDIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC83OWFrcFBRQnMifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC91MWNoWno5T2sifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvbVd1R1NQSEZhIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9pTGJHVk5fNXhZMyJ9XQ%3D%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "Blue Box 2x7",
+                    "ep_num": "7",
+                    "url": "https://animesalt.cx/episode/blue-box-2x7/",
+                    "video_url": "https://ravok.buzz/video/ce651728d53387a4dc56052bc6d035dd",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/ce651728d53387a4dc56052bc6d035dd"
                         }
                     ]
                 },
@@ -336391,6 +336542,18 @@
                     ]
                 },
                 {
+                    "title": "Blue Box 2x8",
+                    "ep_num": "8",
+                    "url": "https://animesalt.cx/episode/blue-box-2x8/",
+                    "video_url": "https://ravok.buzz/video/61dee0400b6103176dbc54320450c12f",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/61dee0400b6103176dbc54320450c12f"
+                        }
+                    ]
+                },
+                {
                     "title": "Blue Box 1x9",
                     "ep_num": "9",
                     "url": "https://animesalt.cx/episode/blue-box-1x9/",
@@ -336403,6 +336566,18 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvUkVtMEtERTRnIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9mbjdUV2pGNGMifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9zRnlaX2tyYmUifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwveS0tLVpDZWtiIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC8wcnRBYy1xZW4ifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "Blue Box 2x9",
+                    "ep_num": "9",
+                    "url": "https://animesalt.cx/episode/blue-box-2x9/",
+                    "video_url": "https://ravok.buzz/video/39acb542878b92997468cd17aa72399e",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/39acb542878b92997468cd17aa72399e"
                         }
                     ]
                 },
@@ -336423,6 +336598,18 @@
                     ]
                 },
                 {
+                    "title": "Blue Box 2x10",
+                    "ep_num": "10",
+                    "url": "https://animesalt.cx/episode/blue-box-2x10/",
+                    "video_url": "https://ravok.buzz/video/c022cf41a12658e227aeb252f734364d",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/c022cf41a12658e227aeb252f734364d"
+                        }
+                    ]
+                },
+                {
                     "title": "Blue Box 1x11",
                     "ep_num": "11",
                     "url": "https://animesalt.cx/episode/blue-box-1x11/",
@@ -336435,6 +336622,17 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvUE5udDl0NFlpIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC81Tjh5ZWdnWm8ifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9FVFlBZ0MtSjIifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvcnI3bkpFV2VDIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9ETGJVSkV3Vy0ifV0%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "2x11",
+                    "url": "https://animesalt.cx/episode/blue-box-2x11/",
+                    "video_url": "https://ravok.buzz/video/45204519c15e0b1ce35f9d4b63749226",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://ravok.buzz/video/45204519c15e0b1ce35f9d4b63749226"
                         }
                     ]
                 },
@@ -336659,138 +336857,6 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvOU9kTWVuVDZtIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC81dm1qY2VXTGRVIn0seyJsYW5ndWFnZSI6IlRlbHVndSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvZl9hYzExc2xlIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL2FYd1JoZU9LbkYifSx7Imxhbmd1YWdlIjoiSmFwYW5lc2UiLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL1hqQUlEOUZMOCJ9XQ%3D%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "Blue Box 2x1",
-                    "ep_num": "1",
-                    "url": "https://animesalt.cx/episode/blue-box-2x1/",
-                    "video_url": "https://ravok.buzz/video/acc1fc2a7746c567f63c3c0490c35ddc",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/acc1fc2a7746c567f63c3c0490c35ddc"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvLTl0Wm44SDZSIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9MZTNPWW5IRzMifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC84RjNFdkhBZWEifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvbUtMc2txeF9SIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC85NVJLQkhtU0MifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "Blue Box 2x2",
-                    "ep_num": "2",
-                    "url": "https://animesalt.cx/episode/blue-box-2x2/",
-                    "video_url": "https://ravok.buzz/video/b5839f3b37f86762f4e300e32db051ea",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/b5839f3b37f86762f4e300e32db051ea"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvWWpJTjJqRWdIIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9OVTNLbEtleFYifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9SSXJpdGlWSHAifSx7Imxhbmd1YWdlIjoiRW5nbGlzaCIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvMkdFRFBzWlJTIn0seyJsYW5ndWFnZSI6IkphcGFuZXNlIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9DLWF4eVZJMVcifV0%3D"
-                        }
-                    ]
-                },
-                {
-                    "title": "Blue Box 2x3",
-                    "ep_num": "3",
-                    "url": "https://animesalt.cx/episode/blue-box-2x3/",
-                    "video_url": "https://ravok.buzz/video/a36f6b9d583ea08a055977ee4eb06264",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/a36f6b9d583ea08a055977ee4eb06264"
-                        }
-                    ]
-                },
-                {
-                    "title": "Blue Box 2x4",
-                    "ep_num": "4",
-                    "url": "https://animesalt.cx/episode/blue-box-2x4/",
-                    "video_url": "https://ravok.buzz/video/9a2645cb664378e50626065996e58791",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/9a2645cb664378e50626065996e58791"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvMGpzcVRrcW1DIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9RTmFVa01WdGtuIn0seyJsYW5ndWFnZSI6IlRlbHVndSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvVVlfRUNPWWVkIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL2I4ejR1YmV2eiJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvX2FuRkt0RFhZIn1d"
-                        }
-                    ]
-                },
-                {
-                    "title": "Blue Box 2x5",
-                    "ep_num": "5",
-                    "url": "https://animesalt.cx/episode/blue-box-2x5/",
-                    "video_url": "https://ravok.buzz/video/fc60881482701eecdb18102735fc2308",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/fc60881482701eecdb18102735fc2308"
-                        }
-                    ]
-                },
-                {
-                    "title": "Blue Box 2x6",
-                    "ep_num": "6",
-                    "url": "https://animesalt.cx/episode/blue-box-2x6/",
-                    "video_url": "https://ravok.buzz/video/0065827f588a93273fc4573b432622cf",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/0065827f588a93273fc4573b432622cf"
-                        }
-                    ]
-                },
-                {
-                    "title": "Blue Box 2x7",
-                    "ep_num": "7",
-                    "url": "https://animesalt.cx/episode/blue-box-2x7/",
-                    "video_url": "https://ravok.buzz/video/ce651728d53387a4dc56052bc6d035dd",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/ce651728d53387a4dc56052bc6d035dd"
-                        }
-                    ]
-                },
-                {
-                    "title": "Blue Box 2x8",
-                    "ep_num": "8",
-                    "url": "https://animesalt.cx/episode/blue-box-2x8/",
-                    "video_url": "https://ravok.buzz/video/61dee0400b6103176dbc54320450c12f",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/61dee0400b6103176dbc54320450c12f"
-                        }
-                    ]
-                },
-                {
-                    "title": "Blue Box 2x9",
-                    "ep_num": "9",
-                    "url": "https://animesalt.cx/episode/blue-box-2x9/",
-                    "video_url": "https://ravok.buzz/video/39acb542878b92997468cd17aa72399e",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/39acb542878b92997468cd17aa72399e"
-                        }
-                    ]
-                },
-                {
-                    "title": "Blue Box 2x10",
-                    "ep_num": "10",
-                    "url": "https://animesalt.cx/episode/blue-box-2x10/",
-                    "video_url": "https://ravok.buzz/video/c022cf41a12658e227aeb252f734364d",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/c022cf41a12658e227aeb252f734364d"
                         }
                     ]
                 }
@@ -468582,6 +468648,141 @@
                                     "type": "iframe"
                                 }
                             ]
+                        },
+                        {
+                            "title": "3x4",
+                            "url": "https://toonstream.us/episode/ranma1-2-3x4/",
+                            "video_url": "https://rubystm.com/e/ue0h05zq1w2l.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/ue0h05zq1w2l.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesforever.link/embed/trvmqyn"
+                                }
+                            ]
+                        },
+                        {
+                            "title": "3x5",
+                            "url": "https://toonstream.us/episode/ranma1-2-3x5/",
+                            "video_url": "https://rubystm.com/e/76fygkjpm8a3.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/76fygkjpm8a3.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesforever.link/embed/d0olhxw"
+                                }
+                            ]
+                        },
+                        {
+                            "title": "3x6",
+                            "url": "https://toonstream.us/episode/ranma1-2-3x6/",
+                            "video_url": "https://rubystm.com/e/t2qcqqhj7ons.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/t2qcqqhj7ons.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesforever.link/embed/x4282vh"
+                                }
+                            ]
+                        },
+                        {
+                            "title": "3x7",
+                            "url": "https://toonstream.us/episode/ranma1-2-3x7/",
+                            "video_url": "https://rubystm.com/e/cdct8hg31qle.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/cdct8hg31qle.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesforever.link/embed/ak31sx2"
+                                }
+                            ]
+                        },
+                        {
+                            "title": "3x8",
+                            "url": "https://toonstream.us/episode/ranma1-2-3x8/",
+                            "video_url": "https://rubystm.com/e/ja2de46tckvw.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/ja2de46tckvw.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesforever.link/embed/eb6pkm1"
+                                }
+                            ]
+                        },
+                        {
+                            "title": "3x9",
+                            "url": "https://toonstream.us/episode/ranma1-2-3x9/",
+                            "video_url": "https://rubystm.com/e/70sy02rlalvg.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/70sy02rlalvg.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesforever.link/embed/ks3ofny"
+                                }
+                            ]
+                        },
+                        {
+                            "title": "3x10",
+                            "url": "https://toonstream.us/episode/ranma1-2-3x10/",
+                            "video_url": "https://rubystm.com/e/vcd8uh8m6tbq.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/vcd8uh8m6tbq.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesforever.link/embed/vvnn334"
+                                }
+                            ]
+                        },
+                        {
+                            "title": "3x11",
+                            "url": "https://toonstream.us/episode/ranma1-2-3x11/",
+                            "video_url": "https://rubystm.com/e/2vkdwd0p4min.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/2vkdwd0p4min.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesforever.link/embed/a3xfgvg"
+                                }
+                            ]
+                        },
+                        {
+                            "title": "3x12",
+                            "url": "https://toonstream.us/episode/ranma1-2-3x12/",
+                            "video_url": "https://rubystm.com/e/yqu4mb8voqkw.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/yqu4mb8voqkw.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesforever.link/embed/asi45v6"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -468608,226 +468809,6 @@
                     ]
                 },
                 {
-                    "title": "1x2",
-                    "url": "https://toonstream.us/episode/ranma1-2-1x2/",
-                    "video_url": "https://rubystm.com/e/thghyt3v0g53.html",
-                    "servers": [
-                        {
-                            "server": "Server 1",
-                            "url": "https://rubystm.com/e/thghyt3v0g53.html"
-                        },
-                        {
-                            "server": "Server 2",
-                            "url": "https://filesforever.link/embed/lwlcsv5"
-                        },
-                        {
-                            "name": "Server 4 (Ravok)",
-                            "url": "https://ravok.buzz/video/1a2ba93313d0d654d3974d09654b4559",
-                            "type": "iframe"
-                        }
-                    ]
-                },
-                {
-                    "title": "1x3",
-                    "url": "https://toonstream.us/episode/ranma1-2-1x3/",
-                    "video_url": "https://rubystm.com/e/vfsl148wb86e.html",
-                    "servers": [
-                        {
-                            "server": "Server 1",
-                            "url": "https://rubystm.com/e/vfsl148wb86e.html"
-                        },
-                        {
-                            "server": "Server 2",
-                            "url": "https://filesforever.link/embed/thwepfy"
-                        },
-                        {
-                            "name": "Server 4 (Ravok)",
-                            "url": "https://ravok.buzz/video/f7ab113fb2bdb9d5674ef9ab826d7979",
-                            "type": "iframe"
-                        }
-                    ]
-                },
-                {
-                    "title": "1x4",
-                    "url": "https://toonstream.us/episode/ranma1-2-1x4/",
-                    "video_url": "https://rubystm.com/e/ps8we853nr3u.html",
-                    "servers": [
-                        {
-                            "server": "Server 1",
-                            "url": "https://rubystm.com/e/ps8we853nr3u.html"
-                        },
-                        {
-                            "server": "Server 2",
-                            "url": "https://filesforever.link/embed/m13dgmc"
-                        },
-                        {
-                            "name": "Server 4 (Ravok)",
-                            "url": "https://ravok.buzz/video/fada3d8ed2d4a4ace2863798fece05ac",
-                            "type": "iframe"
-                        }
-                    ]
-                },
-                {
-                    "title": "1x5",
-                    "url": "https://toonstream.us/episode/ranma1-2-1x5/",
-                    "video_url": "https://rubystm.com/e/ssv5e8qbho5w.html",
-                    "servers": [
-                        {
-                            "server": "Server 1",
-                            "url": "https://rubystm.com/e/ssv5e8qbho5w.html"
-                        },
-                        {
-                            "server": "Server 2",
-                            "url": "https://filesforever.link/embed/ewbrtwh"
-                        },
-                        {
-                            "name": "Server 4 (Ravok)",
-                            "url": "https://ravok.buzz/video/42dac78c17149caac83296b32af38f59",
-                            "type": "iframe"
-                        }
-                    ]
-                },
-                {
-                    "title": "1x6",
-                    "url": "https://toonstream.us/episode/ranma1-2-1x6/",
-                    "video_url": "https://rubystm.com/e/r7ivph5ypvco.html",
-                    "servers": [
-                        {
-                            "server": "Server 1",
-                            "url": "https://rubystm.com/e/r7ivph5ypvco.html"
-                        },
-                        {
-                            "server": "Server 2",
-                            "url": "https://filesforever.link/embed/bstcuw4"
-                        },
-                        {
-                            "name": "Server 4 (Ravok)",
-                            "url": "https://ravok.buzz/video/72be476187889df5a41b67e8365203f5",
-                            "type": "iframe"
-                        }
-                    ]
-                },
-                {
-                    "title": "1x7",
-                    "url": "https://toonstream.us/episode/ranma1-2-1x7/",
-                    "video_url": "https://rubystm.com/e/y64n2j0mzg4b.html",
-                    "servers": [
-                        {
-                            "server": "Server 1",
-                            "url": "https://rubystm.com/e/y64n2j0mzg4b.html"
-                        },
-                        {
-                            "server": "Server 2",
-                            "url": "https://filesforever.link/embed/z6bevnz"
-                        },
-                        {
-                            "name": "Server 4 (Ravok)",
-                            "url": "https://ravok.buzz/video/278343ac714751e68175058a9bfb4e43",
-                            "type": "iframe"
-                        }
-                    ]
-                },
-                {
-                    "title": "1x8",
-                    "url": "https://toonstream.us/episode/ranma1-2-1x8/",
-                    "video_url": "https://rubystm.com/e/xqr4dtf0sf3o.html",
-                    "servers": [
-                        {
-                            "server": "Server 1",
-                            "url": "https://rubystm.com/e/xqr4dtf0sf3o.html"
-                        },
-                        {
-                            "server": "Server 2",
-                            "url": "https://filesforever.link/embed/jnd1xwa"
-                        },
-                        {
-                            "name": "Server 4 (Ravok)",
-                            "url": "https://ravok.buzz/video/dfd079e3f84300e65dea6b55d0c8e158",
-                            "type": "iframe"
-                        }
-                    ]
-                },
-                {
-                    "title": "1x9",
-                    "url": "https://toonstream.us/episode/ranma1-2-1x9/",
-                    "video_url": "https://rubystm.com/e/e1k1h574rlbw.html",
-                    "servers": [
-                        {
-                            "server": "Server 1",
-                            "url": "https://rubystm.com/e/e1k1h574rlbw.html"
-                        },
-                        {
-                            "server": "Server 2",
-                            "url": "https://filesforever.link/embed/d35i3te"
-                        },
-                        {
-                            "name": "Server 4 (Ravok)",
-                            "url": "https://ravok.buzz/video/0b823d8b45ee3eaf26e538b6cff6f451",
-                            "type": "iframe"
-                        }
-                    ]
-                },
-                {
-                    "title": "1x10",
-                    "url": "https://toonstream.us/episode/ranma1-2-1x10/",
-                    "video_url": "https://rubystm.com/e/3uq5y2fvyuot.html",
-                    "servers": [
-                        {
-                            "server": "Server 1",
-                            "url": "https://rubystm.com/e/3uq5y2fvyuot.html"
-                        },
-                        {
-                            "server": "Server 2",
-                            "url": "https://filesforever.link/embed/sebnvng"
-                        },
-                        {
-                            "name": "Server 4 (Ravok)",
-                            "url": "https://ravok.buzz/video/4c40792e5998965f300247b4b43a879b",
-                            "type": "iframe"
-                        }
-                    ]
-                },
-                {
-                    "title": "1x11",
-                    "url": "https://toonstream.us/episode/ranma1-2-1x11/",
-                    "video_url": "https://rubystm.com/e/ish7owx7hxfp.html",
-                    "servers": [
-                        {
-                            "server": "Server 1",
-                            "url": "https://rubystm.com/e/ish7owx7hxfp.html"
-                        },
-                        {
-                            "server": "Server 2",
-                            "url": "https://filesforever.link/embed/xgntadl"
-                        },
-                        {
-                            "name": "Server 4 (Ravok)",
-                            "url": "https://ravok.buzz/video/f8aee2c37235d0f679aa23371280367e",
-                            "type": "iframe"
-                        }
-                    ]
-                },
-                {
-                    "title": "1x12",
-                    "url": "https://toonstream.us/episode/ranma1-2-1x12/",
-                    "video_url": "https://rubystm.com/e/e79b56xr5hdm.html",
-                    "servers": [
-                        {
-                            "server": "Server 1",
-                            "url": "https://rubystm.com/e/e79b56xr5hdm.html"
-                        },
-                        {
-                            "server": "Server 2",
-                            "url": "https://filesforever.link/embed/qvuzdp6"
-                        },
-                        {
-                            "name": "Server 4 (Ravok)",
-                            "url": "https://ravok.buzz/video/aa43cf733f0e3e7a02ce7a6faf7c9e07",
-                            "type": "iframe"
-                        }
-                    ]
-                },
-                {
                     "title": "2x1",
                     "url": "https://toonstream.us/episode/ranma1-2-2x1/",
                     "video_url": "https://rubystm.com/e/0ibt4lnym8t4.html",
@@ -468843,226 +468824,6 @@
                         {
                             "name": "Server 4 (Ravok)",
                             "url": "https://ravok.buzz/video/ab43c4e87d82d0c6b0f9b02654aaf23c",
-                            "type": "iframe"
-                        }
-                    ]
-                },
-                {
-                    "title": "2x2",
-                    "url": "https://toonstream.us/episode/ranma1-2-2x2/",
-                    "video_url": "https://rubystm.com/e/th25bbdd05tf.html",
-                    "servers": [
-                        {
-                            "server": "Server 1",
-                            "url": "https://rubystm.com/e/th25bbdd05tf.html"
-                        },
-                        {
-                            "server": "Server 2",
-                            "url": "https://filesforever.link/embed/jytt276"
-                        },
-                        {
-                            "name": "Server 4 (Ravok)",
-                            "url": "https://ravok.buzz/video/e46060ebe60134e00b6c6bbcfe77e1f6",
-                            "type": "iframe"
-                        }
-                    ]
-                },
-                {
-                    "title": "2x3",
-                    "url": "https://toonstream.us/episode/ranma1-2-2x3/",
-                    "video_url": "https://rubystm.com/e/eyf6prlalf4f.html",
-                    "servers": [
-                        {
-                            "server": "Server 1",
-                            "url": "https://rubystm.com/e/eyf6prlalf4f.html"
-                        },
-                        {
-                            "server": "Server 2",
-                            "url": "https://filesforever.link/embed/dp05ebi"
-                        },
-                        {
-                            "name": "Server 4 (Ravok)",
-                            "url": "https://ravok.buzz/video/d5a4eb6752402a76b54dc91c36852ca8",
-                            "type": "iframe"
-                        }
-                    ]
-                },
-                {
-                    "title": "2x4",
-                    "url": "https://toonstream.us/episode/ranma1-2-2x4/",
-                    "video_url": "https://rubystm.com/e/muon8ntsuww5.html",
-                    "servers": [
-                        {
-                            "server": "Server 1",
-                            "url": "https://rubystm.com/e/muon8ntsuww5.html"
-                        },
-                        {
-                            "server": "Server 2",
-                            "url": "https://filesforever.link/embed/c4cxg0e"
-                        },
-                        {
-                            "name": "Server 4 (Ravok)",
-                            "url": "https://ravok.buzz/video/fd185653133c8f9e0b33040ff252b481",
-                            "type": "iframe"
-                        }
-                    ]
-                },
-                {
-                    "title": "2x5",
-                    "url": "https://toonstream.us/episode/ranma1-2-2x5/",
-                    "video_url": "https://rubystm.com/e/2ka3cmcz4trd.html",
-                    "servers": [
-                        {
-                            "server": "Server 1",
-                            "url": "https://rubystm.com/e/2ka3cmcz4trd.html"
-                        },
-                        {
-                            "server": "Server 2",
-                            "url": "https://filesforever.link/embed/zxjm7ei"
-                        },
-                        {
-                            "name": "Server 4 (Ravok)",
-                            "url": "https://ravok.buzz/video/a85dfcdc20a09f0a5d1799d902d1ce94",
-                            "type": "iframe"
-                        }
-                    ]
-                },
-                {
-                    "title": "2x6",
-                    "url": "https://toonstream.us/episode/ranma1-2-2x6/",
-                    "video_url": "https://rubystm.com/e/5k1qei81pira.html",
-                    "servers": [
-                        {
-                            "server": "Server 1",
-                            "url": "https://rubystm.com/e/5k1qei81pira.html"
-                        },
-                        {
-                            "server": "Server 2",
-                            "url": "https://filesforever.link/embed/tx1hynj"
-                        },
-                        {
-                            "name": "Server 4 (Ravok)",
-                            "url": "https://ravok.buzz/video/6070e54fb69614dce3d06d1ae4682d37",
-                            "type": "iframe"
-                        }
-                    ]
-                },
-                {
-                    "title": "2x7",
-                    "url": "https://toonstream.us/episode/ranma1-2-2x7/",
-                    "video_url": "https://rubystm.com/e/ct88ihc1pnza.html",
-                    "servers": [
-                        {
-                            "server": "Server 1",
-                            "url": "https://rubystm.com/e/ct88ihc1pnza.html"
-                        },
-                        {
-                            "server": "Server 2",
-                            "url": "https://filesforever.link/embed/r2ylgph"
-                        },
-                        {
-                            "name": "Server 4 (Ravok)",
-                            "url": "https://ravok.buzz/video/32b31047bf68aefa8bb491d46a432e8c",
-                            "type": "iframe"
-                        }
-                    ]
-                },
-                {
-                    "title": "2x8",
-                    "url": "https://toonstream.us/episode/ranma1-2-2x8/",
-                    "video_url": "https://rubystm.com/e/jwiosa0bcvbj.html",
-                    "servers": [
-                        {
-                            "server": "Server 1",
-                            "url": "https://rubystm.com/e/jwiosa0bcvbj.html"
-                        },
-                        {
-                            "server": "Server 2",
-                            "url": "https://filesforever.link/embed/ikq7xvk"
-                        },
-                        {
-                            "name": "Server 4 (Ravok)",
-                            "url": "https://ravok.buzz/video/d7678df0f1716c9893c21506a07c809d",
-                            "type": "iframe"
-                        }
-                    ]
-                },
-                {
-                    "title": "2x9",
-                    "url": "https://toonstream.us/episode/ranma1-2-2x9/",
-                    "video_url": "https://rubystm.com/e/jj5y57fx05oz.html",
-                    "servers": [
-                        {
-                            "server": "Server 1",
-                            "url": "https://rubystm.com/e/jj5y57fx05oz.html"
-                        },
-                        {
-                            "server": "Server 2",
-                            "url": "https://filesforever.link/embed/h2ix2w1"
-                        },
-                        {
-                            "name": "Server 4 (Ravok)",
-                            "url": "https://ravok.buzz/video/863a76ba2c63cb56d4e4c40508ac3de0",
-                            "type": "iframe"
-                        }
-                    ]
-                },
-                {
-                    "title": "2x10",
-                    "url": "https://toonstream.us/episode/ranma1-2-2x10/",
-                    "video_url": "https://rubystm.com/e/n6l2rk7xjnwb.html",
-                    "servers": [
-                        {
-                            "server": "Server 1",
-                            "url": "https://rubystm.com/e/n6l2rk7xjnwb.html"
-                        },
-                        {
-                            "server": "Server 2",
-                            "url": "https://filesforever.link/embed/iya71et"
-                        },
-                        {
-                            "name": "Server 4 (Ravok)",
-                            "url": "https://ravok.buzz/video/708633e902f815941088bda74ddfa8d8",
-                            "type": "iframe"
-                        }
-                    ]
-                },
-                {
-                    "title": "2x11",
-                    "url": "https://toonstream.us/episode/ranma1-2-2x11/",
-                    "video_url": "https://rubystm.com/e/m1k6hx37pnq7.html",
-                    "servers": [
-                        {
-                            "server": "Server 1",
-                            "url": "https://rubystm.com/e/m1k6hx37pnq7.html"
-                        },
-                        {
-                            "server": "Server 2",
-                            "url": "https://filesforever.link/embed/ldk68pf"
-                        },
-                        {
-                            "name": "Server 4 (Ravok)",
-                            "url": "https://ravok.buzz/video/b09e9b8f288432a0628bf7a6f1b8ed42",
-                            "type": "iframe"
-                        }
-                    ]
-                },
-                {
-                    "title": "2x12",
-                    "url": "https://toonstream.us/episode/ranma1-2-2x12/",
-                    "video_url": "https://rubystm.com/e/2cvl3qpg1wn9.html",
-                    "servers": [
-                        {
-                            "server": "Server 1",
-                            "url": "https://rubystm.com/e/2cvl3qpg1wn9.html"
-                        },
-                        {
-                            "server": "Server 2",
-                            "url": "https://filesforever.link/embed/qidfd4x"
-                        },
-                        {
-                            "name": "Server 4 (Ravok)",
-                            "url": "https://ravok.buzz/video/63537aa78867273a6b7dac4b391a9eef",
                             "type": "iframe"
                         }
                     ]
@@ -469088,6 +468849,46 @@
                     ]
                 },
                 {
+                    "title": "1x2",
+                    "url": "https://toonstream.us/episode/ranma1-2-1x2/",
+                    "video_url": "https://rubystm.com/e/thghyt3v0g53.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/thghyt3v0g53.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/lwlcsv5"
+                        },
+                        {
+                            "name": "Server 4 (Ravok)",
+                            "url": "https://ravok.buzz/video/1a2ba93313d0d654d3974d09654b4559",
+                            "type": "iframe"
+                        }
+                    ]
+                },
+                {
+                    "title": "2x2",
+                    "url": "https://toonstream.us/episode/ranma1-2-2x2/",
+                    "video_url": "https://rubystm.com/e/th25bbdd05tf.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/th25bbdd05tf.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/jytt276"
+                        },
+                        {
+                            "name": "Server 4 (Ravok)",
+                            "url": "https://ravok.buzz/video/e46060ebe60134e00b6c6bbcfe77e1f6",
+                            "type": "iframe"
+                        }
+                    ]
+                },
+                {
                     "title": "3x2",
                     "url": "https://toonstream.us/episode/ranma1-2-3x2/",
                     "video_url": "https://rubystm.com/e/1ej4vc3l9216.html",
@@ -469103,6 +468904,46 @@
                         {
                             "name": "Server 4 (Ravok)",
                             "url": "https://ravok.buzz/video/b4c740208036d64c467b9cb682edb0c5",
+                            "type": "iframe"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x3",
+                    "url": "https://toonstream.us/episode/ranma1-2-1x3/",
+                    "video_url": "https://rubystm.com/e/vfsl148wb86e.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/vfsl148wb86e.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/thwepfy"
+                        },
+                        {
+                            "name": "Server 4 (Ravok)",
+                            "url": "https://ravok.buzz/video/f7ab113fb2bdb9d5674ef9ab826d7979",
+                            "type": "iframe"
+                        }
+                    ]
+                },
+                {
+                    "title": "2x3",
+                    "url": "https://toonstream.us/episode/ranma1-2-2x3/",
+                    "video_url": "https://rubystm.com/e/eyf6prlalf4f.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/eyf6prlalf4f.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/dp05ebi"
+                        },
+                        {
+                            "name": "Server 4 (Ravok)",
+                            "url": "https://ravok.buzz/video/d5a4eb6752402a76b54dc91c36852ca8",
                             "type": "iframe"
                         }
                     ]
@@ -469124,6 +468965,501 @@
                             "name": "Server 4 (Ravok)",
                             "url": "https://ravok.buzz/video/042b0f3dc6ef1da5755f972bcce7c1cc",
                             "type": "iframe"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x4",
+                    "url": "https://toonstream.us/episode/ranma1-2-1x4/",
+                    "video_url": "https://rubystm.com/e/ps8we853nr3u.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/ps8we853nr3u.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/m13dgmc"
+                        },
+                        {
+                            "name": "Server 4 (Ravok)",
+                            "url": "https://ravok.buzz/video/fada3d8ed2d4a4ace2863798fece05ac",
+                            "type": "iframe"
+                        }
+                    ]
+                },
+                {
+                    "title": "2x4",
+                    "url": "https://toonstream.us/episode/ranma1-2-2x4/",
+                    "video_url": "https://rubystm.com/e/muon8ntsuww5.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/muon8ntsuww5.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/c4cxg0e"
+                        },
+                        {
+                            "name": "Server 4 (Ravok)",
+                            "url": "https://ravok.buzz/video/fd185653133c8f9e0b33040ff252b481",
+                            "type": "iframe"
+                        }
+                    ]
+                },
+                {
+                    "title": "3x4",
+                    "url": "https://toonstream.us/episode/ranma1-2-3x4/",
+                    "video_url": "https://rubystm.com/e/ue0h05zq1w2l.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/ue0h05zq1w2l.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/trvmqyn"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x5",
+                    "url": "https://toonstream.us/episode/ranma1-2-1x5/",
+                    "video_url": "https://rubystm.com/e/ssv5e8qbho5w.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/ssv5e8qbho5w.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/ewbrtwh"
+                        },
+                        {
+                            "name": "Server 4 (Ravok)",
+                            "url": "https://ravok.buzz/video/42dac78c17149caac83296b32af38f59",
+                            "type": "iframe"
+                        }
+                    ]
+                },
+                {
+                    "title": "2x5",
+                    "url": "https://toonstream.us/episode/ranma1-2-2x5/",
+                    "video_url": "https://rubystm.com/e/2ka3cmcz4trd.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/2ka3cmcz4trd.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/zxjm7ei"
+                        },
+                        {
+                            "name": "Server 4 (Ravok)",
+                            "url": "https://ravok.buzz/video/a85dfcdc20a09f0a5d1799d902d1ce94",
+                            "type": "iframe"
+                        }
+                    ]
+                },
+                {
+                    "title": "3x5",
+                    "url": "https://toonstream.us/episode/ranma1-2-3x5/",
+                    "video_url": "https://rubystm.com/e/76fygkjpm8a3.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/76fygkjpm8a3.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/d0olhxw"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x6",
+                    "url": "https://toonstream.us/episode/ranma1-2-1x6/",
+                    "video_url": "https://rubystm.com/e/r7ivph5ypvco.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/r7ivph5ypvco.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/bstcuw4"
+                        },
+                        {
+                            "name": "Server 4 (Ravok)",
+                            "url": "https://ravok.buzz/video/72be476187889df5a41b67e8365203f5",
+                            "type": "iframe"
+                        }
+                    ]
+                },
+                {
+                    "title": "2x6",
+                    "url": "https://toonstream.us/episode/ranma1-2-2x6/",
+                    "video_url": "https://rubystm.com/e/5k1qei81pira.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/5k1qei81pira.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/tx1hynj"
+                        },
+                        {
+                            "name": "Server 4 (Ravok)",
+                            "url": "https://ravok.buzz/video/6070e54fb69614dce3d06d1ae4682d37",
+                            "type": "iframe"
+                        }
+                    ]
+                },
+                {
+                    "title": "3x6",
+                    "url": "https://toonstream.us/episode/ranma1-2-3x6/",
+                    "video_url": "https://rubystm.com/e/t2qcqqhj7ons.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/t2qcqqhj7ons.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/x4282vh"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x7",
+                    "url": "https://toonstream.us/episode/ranma1-2-1x7/",
+                    "video_url": "https://rubystm.com/e/y64n2j0mzg4b.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/y64n2j0mzg4b.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/z6bevnz"
+                        },
+                        {
+                            "name": "Server 4 (Ravok)",
+                            "url": "https://ravok.buzz/video/278343ac714751e68175058a9bfb4e43",
+                            "type": "iframe"
+                        }
+                    ]
+                },
+                {
+                    "title": "2x7",
+                    "url": "https://toonstream.us/episode/ranma1-2-2x7/",
+                    "video_url": "https://rubystm.com/e/ct88ihc1pnza.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/ct88ihc1pnza.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/r2ylgph"
+                        },
+                        {
+                            "name": "Server 4 (Ravok)",
+                            "url": "https://ravok.buzz/video/32b31047bf68aefa8bb491d46a432e8c",
+                            "type": "iframe"
+                        }
+                    ]
+                },
+                {
+                    "title": "3x7",
+                    "url": "https://toonstream.us/episode/ranma1-2-3x7/",
+                    "video_url": "https://rubystm.com/e/cdct8hg31qle.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/cdct8hg31qle.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/ak31sx2"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x8",
+                    "url": "https://toonstream.us/episode/ranma1-2-1x8/",
+                    "video_url": "https://rubystm.com/e/xqr4dtf0sf3o.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/xqr4dtf0sf3o.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/jnd1xwa"
+                        },
+                        {
+                            "name": "Server 4 (Ravok)",
+                            "url": "https://ravok.buzz/video/dfd079e3f84300e65dea6b55d0c8e158",
+                            "type": "iframe"
+                        }
+                    ]
+                },
+                {
+                    "title": "2x8",
+                    "url": "https://toonstream.us/episode/ranma1-2-2x8/",
+                    "video_url": "https://rubystm.com/e/jwiosa0bcvbj.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/jwiosa0bcvbj.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/ikq7xvk"
+                        },
+                        {
+                            "name": "Server 4 (Ravok)",
+                            "url": "https://ravok.buzz/video/d7678df0f1716c9893c21506a07c809d",
+                            "type": "iframe"
+                        }
+                    ]
+                },
+                {
+                    "title": "3x8",
+                    "url": "https://toonstream.us/episode/ranma1-2-3x8/",
+                    "video_url": "https://rubystm.com/e/ja2de46tckvw.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/ja2de46tckvw.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/eb6pkm1"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x9",
+                    "url": "https://toonstream.us/episode/ranma1-2-1x9/",
+                    "video_url": "https://rubystm.com/e/e1k1h574rlbw.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/e1k1h574rlbw.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/d35i3te"
+                        },
+                        {
+                            "name": "Server 4 (Ravok)",
+                            "url": "https://ravok.buzz/video/0b823d8b45ee3eaf26e538b6cff6f451",
+                            "type": "iframe"
+                        }
+                    ]
+                },
+                {
+                    "title": "2x9",
+                    "url": "https://toonstream.us/episode/ranma1-2-2x9/",
+                    "video_url": "https://rubystm.com/e/jj5y57fx05oz.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/jj5y57fx05oz.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/h2ix2w1"
+                        },
+                        {
+                            "name": "Server 4 (Ravok)",
+                            "url": "https://ravok.buzz/video/863a76ba2c63cb56d4e4c40508ac3de0",
+                            "type": "iframe"
+                        }
+                    ]
+                },
+                {
+                    "title": "3x9",
+                    "url": "https://toonstream.us/episode/ranma1-2-3x9/",
+                    "video_url": "https://rubystm.com/e/70sy02rlalvg.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/70sy02rlalvg.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/ks3ofny"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x10",
+                    "url": "https://toonstream.us/episode/ranma1-2-1x10/",
+                    "video_url": "https://rubystm.com/e/3uq5y2fvyuot.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/3uq5y2fvyuot.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/sebnvng"
+                        },
+                        {
+                            "name": "Server 4 (Ravok)",
+                            "url": "https://ravok.buzz/video/4c40792e5998965f300247b4b43a879b",
+                            "type": "iframe"
+                        }
+                    ]
+                },
+                {
+                    "title": "2x10",
+                    "url": "https://toonstream.us/episode/ranma1-2-2x10/",
+                    "video_url": "https://rubystm.com/e/n6l2rk7xjnwb.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/n6l2rk7xjnwb.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/iya71et"
+                        },
+                        {
+                            "name": "Server 4 (Ravok)",
+                            "url": "https://ravok.buzz/video/708633e902f815941088bda74ddfa8d8",
+                            "type": "iframe"
+                        }
+                    ]
+                },
+                {
+                    "title": "3x10",
+                    "url": "https://toonstream.us/episode/ranma1-2-3x10/",
+                    "video_url": "https://rubystm.com/e/vcd8uh8m6tbq.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/vcd8uh8m6tbq.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/vvnn334"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x11",
+                    "url": "https://toonstream.us/episode/ranma1-2-1x11/",
+                    "video_url": "https://rubystm.com/e/ish7owx7hxfp.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/ish7owx7hxfp.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/xgntadl"
+                        },
+                        {
+                            "name": "Server 4 (Ravok)",
+                            "url": "https://ravok.buzz/video/f8aee2c37235d0f679aa23371280367e",
+                            "type": "iframe"
+                        }
+                    ]
+                },
+                {
+                    "title": "2x11",
+                    "url": "https://toonstream.us/episode/ranma1-2-2x11/",
+                    "video_url": "https://rubystm.com/e/m1k6hx37pnq7.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/m1k6hx37pnq7.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/ldk68pf"
+                        },
+                        {
+                            "name": "Server 4 (Ravok)",
+                            "url": "https://ravok.buzz/video/b09e9b8f288432a0628bf7a6f1b8ed42",
+                            "type": "iframe"
+                        }
+                    ]
+                },
+                {
+                    "title": "3x11",
+                    "url": "https://toonstream.us/episode/ranma1-2-3x11/",
+                    "video_url": "https://rubystm.com/e/2vkdwd0p4min.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/2vkdwd0p4min.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/a3xfgvg"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x12",
+                    "url": "https://toonstream.us/episode/ranma1-2-1x12/",
+                    "video_url": "https://rubystm.com/e/e79b56xr5hdm.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/e79b56xr5hdm.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/qvuzdp6"
+                        },
+                        {
+                            "name": "Server 4 (Ravok)",
+                            "url": "https://ravok.buzz/video/aa43cf733f0e3e7a02ce7a6faf7c9e07",
+                            "type": "iframe"
+                        }
+                    ]
+                },
+                {
+                    "title": "2x12",
+                    "url": "https://toonstream.us/episode/ranma1-2-2x12/",
+                    "video_url": "https://rubystm.com/e/2cvl3qpg1wn9.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/2cvl3qpg1wn9.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/qidfd4x"
+                        },
+                        {
+                            "name": "Server 4 (Ravok)",
+                            "url": "https://ravok.buzz/video/63537aa78867273a6b7dac4b391a9eef",
+                            "type": "iframe"
+                        }
+                    ]
+                },
+                {
+                    "title": "3x12",
+                    "url": "https://toonstream.us/episode/ranma1-2-3x12/",
+                    "video_url": "https://rubystm.com/e/yqu4mb8voqkw.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/yqu4mb8voqkw.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/asi45v6"
                         }
                     ]
                 }
@@ -469339,6 +469675,21 @@
                                     "type": "iframe"
                                 }
                             ]
+                        },
+                        {
+                            "title": "1x11",
+                            "url": "https://toonstream.us/episode/the-seven-knights-of-the-marronnier-kingdom-1x11/",
+                            "video_url": "https://rubystm.com/e/o2m5mvw87x3k.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/o2m5mvw87x3k.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesforever.link/embed/ups0vy4"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -469541,6 +469892,21 @@
                             "name": "Server 4 (Ravok)",
                             "url": "https://ravok.buzz/video/5b32eb1adf7d661dfc01777ed24cc7ad",
                             "type": "iframe"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x11",
+                    "url": "https://toonstream.us/episode/the-seven-knights-of-the-marronnier-kingdom-1x11/",
+                    "video_url": "https://rubystm.com/e/o2m5mvw87x3k.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/o2m5mvw87x3k.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/ups0vy4"
                         }
                     ]
                 }
@@ -616177,6 +616543,21 @@
                                     "url": "https://filesforever.link/embed/wcw3lpm"
                                 }
                             ]
+                        },
+                        {
+                            "title": "1x9",
+                            "url": "https://toonstream.us/episode/even-though-i'm-a-super-timid-noble-girl,-i-accepted-the-bet-from-my-cunning-fiancé-1x9/",
+                            "video_url": "https://rubystm.com/e/rly5avnlancg.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/rly5avnlancg.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesforever.link/embed/bpdiqje"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -616299,6 +616680,21 @@
                         {
                             "server": "Server 2",
                             "url": "https://filesforever.link/embed/wcw3lpm"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x9",
+                    "url": "https://toonstream.us/episode/even-though-i'm-a-super-timid-noble-girl,-i-accepted-the-bet-from-my-cunning-fiancé-1x9/",
+                    "video_url": "https://rubystm.com/e/rly5avnlancg.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/rly5avnlancg.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/bpdiqje"
                         }
                     ]
                 }
@@ -716916,6 +717312,21 @@
                                     "url": "https://filesforever.link/embed/z52gzf8"
                                 }
                             ]
+                        },
+                        {
+                            "title": "1x4",
+                            "url": "https://toonstream.us/episode/love-unseen-beneath-the-clear-night-sky-1x4/",
+                            "video_url": "https://rubystm.com/e/50turbw9ljz0.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/50turbw9ljz0.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesforever.link/embed/pp183ql"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -716963,6 +717374,21 @@
                         {
                             "server": "Server 2",
                             "url": "https://filesforever.link/embed/z52gzf8"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x4",
+                    "url": "https://toonstream.us/episode/love-unseen-beneath-the-clear-night-sky-1x4/",
+                    "video_url": "https://rubystm.com/e/50turbw9ljz0.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/50turbw9ljz0.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/pp183ql"
                         }
                     ]
                 }
