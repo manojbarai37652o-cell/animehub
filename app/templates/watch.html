@@ -397,6 +397,68 @@
         const SMART_LINK_URL = "https://directyp.org/4/d2b39fbde15d7b68b44abb33ed83e114";
         let lastEpisodeAdTs = 0;
         let activeArtPlayer = null;
+        let m3u8RefreshTimer = null;
+        let isRefreshingM3u8 = false;
+
+        function clearM3u8RefreshTimer() {
+            if (m3u8RefreshTimer) {
+                clearTimeout(m3u8RefreshTimer);
+                m3u8RefreshTimer = null;
+            }
+            isRefreshingM3u8 = false;
+        }
+
+        function getStreamExpiryMs(data) {
+            const now = Date.now();
+            if (data && data.expires_at) {
+                const expMs = typeof data.expires_at === 'number'
+                    ? (data.expires_at < 1e12 ? data.expires_at * 1000 : data.expires_at)
+                    : Date.parse(data.expires_at);
+                if (!Number.isNaN(expMs) && expMs > now) return expMs;
+            }
+            if (data && Number(data.expires_in) > 0) {
+                return now + Number(data.expires_in) * 1000;
+            }
+            try {
+                const rawUrl = data && data.m3u8_url ? data.m3u8_url : '';
+                const parsed = new URL(rawUrl);
+                const expParam = parsed.searchParams.get('expires') || parsed.searchParams.get('exp');
+                if (expParam && /^\d+$/.test(expParam)) {
+                    const pMs = Number(expParam) < 1e12 ? Number(expParam) * 1000 : Number(expParam);
+                    if (pMs > now) return pMs;
+                }
+            } catch (_) {}
+            return now + 300 * 1000;
+        }
+
+        async function fetchFreshStreamFromWorker() {
+            const rawSources = [];
+            document.querySelectorAll('.server-btn[data-server-url]').forEach(el => {
+                const u = (el.getAttribute('data-server-url') || '').trim();
+                if (u && !rawSources.includes(u)) rawSources.push(u);
+            });
+            if (epPageUrl && !rawSources.includes(epPageUrl)) {
+                rawSources.push(epPageUrl);
+            }
+
+            const isDirectHost = (u) => /rubystm|nuvorel|streamruby|rubyvid|ravok\.buzz/i.test(u);
+            const epSources = [
+                ...rawSources.filter(isDirectHost),
+                ...rawSources.filter(u => !isDirectHost(u))
+            ];
+
+            const workerBase = CF_WORKER_URL.replace(/\/$/, '');
+            const wRes = await fetch(`${workerBase}/extract`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ urls: epSources })
+            });
+            const wJson = await wRes.json();
+            if (!wJson || !wJson.ok || !wJson.m3u8_url) {
+                throw new Error('Fresh m3u8 not received from worker');
+            }
+            return wJson;
+        }
 
         document.addEventListener('click', function(e) {
             const target = e.target;
@@ -475,6 +537,7 @@
         }
 
         function showPlayerError(artBox, message) {
+            clearM3u8RefreshTimer();
             if (activeArtPlayer) {
                 activeArtPlayer.destroy(false);
                 activeArtPlayer = null;
@@ -562,15 +625,17 @@
         }
 
         function launchM3u8InArtPlayer(artBox, streamData, fallbackRefUrl) {
+            clearM3u8RefreshTimer();
             const workerBase = CF_WORKER_URL.replace(/\/$/, '');
-            const refUrl = streamData.embed_url || fallbackRefUrl || 'https://ravok.buzz/';
-            const buildManifestUrl = (rawM3u8) =>
-                `${workerBase}/manifest?url=${encodeURIComponent(rawM3u8)}&cookie=${encodeURIComponent(streamData.cookie_str || '')}&ref=${encodeURIComponent(refUrl)}`;
+            let currentStreamData = streamData;
+            const getRefUrl = (d) => (d && d.embed_url) || fallbackRefUrl || 'https://ravok.buzz/';
+            const buildManifestUrl = (rawM3u8, d = currentStreamData) =>
+                `${workerBase}/manifest?url=${encodeURIComponent(rawM3u8)}&cookie=${encodeURIComponent((d && d.cookie_str) || '')}&ref=${encodeURIComponent(getRefUrl(d))}`;
 
             const workerAudioTracks = Array.isArray(streamData.audio_tracks) ? streamData.audio_tracks : [];
             const prefLang = (localStorage.getItem('animeNestPrefAudio') || '').toLowerCase();
 
-            let initialStreamUrl = buildManifestUrl(streamData.m3u8_url);
+            let initialStreamUrl = buildManifestUrl(streamData.m3u8_url, streamData);
             let defaultWorkerIdx = 0;
 
             if (workerAudioTracks.length > 1) {
@@ -581,7 +646,7 @@
                     if (matched !== -1) defaultWorkerIdx = matched;
                 }
                 if (workerAudioTracks[defaultWorkerIdx] && workerAudioTracks[defaultWorkerIdx].url) {
-                    initialStreamUrl = buildManifestUrl(workerAudioTracks[defaultWorkerIdx].url);
+                    initialStreamUrl = buildManifestUrl(workerAudioTracks[defaultWorkerIdx].url, streamData);
                 }
             }
 
@@ -801,7 +866,7 @@
                 const langSelector = workerAudioTracks.map((track, idx) => ({
                     default: idx === defaultWorkerIdx,
                     html: track.name || `Audio ${idx + 1}`,
-                    streamUrl: buildManifestUrl(track.url),
+                    streamUrl: buildManifestUrl(track.url, streamData),
                 }));
 
                 setAudioLanguageButton(activeArtPlayer, langSelector, function (item) {
@@ -855,6 +920,7 @@
             };
 
             activeArtPlayer.on('video:ended', () => {
+                clearM3u8RefreshTimer();
                 localStorage.removeItem(resumeKey);
                 if (nextEpNum) {
                     activeArtPlayer.notice.show = '⏭️ Next Episode 3 सेकंड में चल रहा है...';
@@ -863,9 +929,58 @@
                     }, 3000);
                 }
             });
+
+            activeArtPlayer.on('destroy', () => {
+                clearM3u8RefreshTimer();
+            });
+
+            // 🔄 60-SECOND EARLY REFRESH FOR M3U8 STREAM FROM CLOUDFLARE WORKER
+            function schedule60sEarlyRefresh(dataObj) {
+                if (m3u8RefreshTimer) {
+                    clearTimeout(m3u8RefreshTimer);
+                    m3u8RefreshTimer = null;
+                }
+                const expiryMs = getStreamExpiryMs(dataObj);
+                const leadTimeMs = 60 * 1000;
+                const delayMs = Math.max(5000, (expiryMs - leadTimeMs) - Date.now());
+
+                m3u8RefreshTimer = setTimeout(async () => {
+                    if (isRefreshingM3u8 || !activeArtPlayer) return;
+                    isRefreshingM3u8 = true;
+                    try {
+                        const freshData = await fetchFreshStreamFromWorker();
+                        if (!activeArtPlayer) return;
+                        currentStreamData = freshData;
+
+                        let targetRawM3u8 = freshData.m3u8_url;
+                        const freshTracks = Array.isArray(freshData.audio_tracks) ? freshData.audio_tracks : [];
+                        const activePref = (localStorage.getItem('animeNestPrefAudio') || '').toLowerCase();
+                        if (freshTracks.length > 1 && activePref) {
+                            const matched = freshTracks.find(t => (t.name || '').toLowerCase().includes(activePref));
+                            if (matched && matched.url) targetRawM3u8 = matched.url;
+                        }
+
+                        const nextManifestUrl = buildManifestUrl(targetRawM3u8, freshData);
+                        pendingSeekTime = activeArtPlayer.currentTime || 0;
+                        pendingAutoPlay = !activeArtPlayer.video.paused;
+                        activeArtPlayer.switchUrl(nextManifestUrl);
+                        schedule60sEarlyRefresh(freshData);
+                    } catch (_) {
+                        m3u8RefreshTimer = setTimeout(() => {
+                            isRefreshingM3u8 = false;
+                            schedule60sEarlyRefresh(dataObj);
+                        }, 15000);
+                        return;
+                    }
+                    isRefreshingM3u8 = false;
+                }, delayMs);
+            }
+
+            schedule60sEarlyRefresh(streamData);
         }
 
         window.changeServer = function(url, btn) {
+            clearM3u8RefreshTimer();
             const iframe = document.getElementById('videoIframe');
             const artBox = document.getElementById('artplayerContainer');
             const cleanUrl = (url || '').trim();
@@ -899,6 +1014,7 @@
         };
 
         window.activateServer3 = async function(btn) {
+            clearM3u8RefreshTimer();
             const iframe = document.getElementById('videoIframe');
             const artBox = document.getElementById('artplayerContainer');
             if (!artBox) return;
