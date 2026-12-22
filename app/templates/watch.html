@@ -45,6 +45,28 @@
     }
     @keyframes ytRingSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
+    /* 🎯 NATIVE BANNER AD WRAPPER (BELOW SERVERS, ABOVE EPISODE TABS) */
+    .native-banner-wrapper {
+        max-width: 1100px;
+        margin: 12px auto 14px;
+        padding: 10px 12px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    .native-banner-label {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        color: #94a3b8;
+        background: rgba(148, 163, 184, 0.12);
+        padding: 2px 7px;
+        border-radius: 999px;
+        margin-bottom: 6px;
+    }
+
     /* 🛠️ FIX: HERO DESCRIPTION CLIPPING / SCROLL ISSUE */
     .watch-page .hero-detail {
         min-height: 380px !important;
@@ -152,6 +174,13 @@
         </button>
     </div>
 
+    <!-- 🎯 NATIVE BANNER AD: BELOW SERVERS, ABOVE EPISODE TABS -->
+    <div class="native-banner-wrapper" id="nativeBannerSection">
+        <span class="native-banner-label">SPONSORED</span>
+        <script async fetchpriority="high" data-cfasync="false" src="https://bancadeltempoidea.org/21/c175b497adc51883a26cf85545acb2f8"></script>
+        <div id="container-c175b497adc51883a26cf85545acb2f8"></div>
+    </div>
+    
     {% else %}
     <div class="hero-detail hero-fade-in">
         <img src="{{ anime.image }}" alt="{{ anime.title }}" class="hero-bg-image" onerror="this.src='https://via.placeholder.com/800x400?text=No+Poster';">
