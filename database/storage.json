@@ -434325,6 +434325,17 @@
                                     "url": "https://ravok.buzz/video/ecc1d44b677d62d29e0f646131316ca6"
                                 }
                             ]
+                        },
+                        {
+                            "title": "2x9",
+                            "url": "https://animesalt.cx/episode/the-detective-is-already-dead-2x9/",
+                            "video_url": "https://ravok.buzz/video/e082709f3e06a243b4722c670f8edcdf",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://ravok.buzz/video/e082709f3e06a243b4722c670f8edcdf"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -434347,6 +434358,22 @@
                     ]
                 },
                 {
+                    "title": "The Detective Is Already Dead 2x1",
+                    "ep_num": "1",
+                    "url": "https://animesalt.cx/episode/the-detective-is-already-dead-2x1/",
+                    "video_url": "https://ravok.buzz/video/5c18451ace5d9c3f7e8b54576eb89ee8",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/5c18451ace5d9c3f7e8b54576eb89ee8"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvWU9tazU2aXNRIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL0hDaDlINU9odCJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvWjFZdnB4ZmpNIn1d"
+                        }
+                    ]
+                },
+                {
                     "title": "The Detective Is Already Dead 1x2",
                     "ep_num": "2",
                     "url": "https://animesalt.cx/episode/the-detective-is-already-dead-1x2/",
@@ -434359,6 +434386,22 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvYzNiT3BVMml3In0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL3RLUnV2V1VSUyJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvMUYyMjdsVGJGcyJ9XQ%3D%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Detective Is Already Dead 2x2",
+                    "ep_num": "2",
+                    "url": "https://animesalt.cx/episode/the-detective-is-already-dead-2x2/",
+                    "video_url": "https://ravok.buzz/video/a4376b1e16378bd96b9ca18a1efb03a8",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/a4376b1e16378bd96b9ca18a1efb03a8"
+                        },
+                        {
+                            "name": "Server 2",
+                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvTkNncE1KNTVrIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL2Q5X0FtU005UyJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvaUpOU3dYLVM1In1d"
                         }
                     ]
                 },
@@ -434379,6 +434422,18 @@
                     ]
                 },
                 {
+                    "title": "The Detective Is Already Dead 2x3",
+                    "ep_num": "3",
+                    "url": "https://animesalt.cx/episode/the-detective-is-already-dead-2x3/",
+                    "video_url": "https://ravok.buzz/video/5df66942fc13bbf265e17d1a3cb14b91",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/5df66942fc13bbf265e17d1a3cb14b91"
+                        }
+                    ]
+                },
+                {
                     "title": "The Detective Is Already Dead 1x4",
                     "ep_num": "4",
                     "url": "https://animesalt.cx/episode/the-detective-is-already-dead-1x4/",
@@ -434395,6 +434450,18 @@
                     ]
                 },
                 {
+                    "title": "The Detective Is Already Dead 2x4",
+                    "ep_num": "4",
+                    "url": "https://animesalt.cx/episode/the-detective-is-already-dead-2x4/",
+                    "video_url": "https://ravok.buzz/video/87c04785ed9bce046df7b17642eed05a",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/87c04785ed9bce046df7b17642eed05a"
+                        }
+                    ]
+                },
+                {
                     "title": "The Detective Is Already Dead 1x5",
                     "ep_num": "5",
                     "url": "https://animesalt.cx/episode/the-detective-is-already-dead-1x5/",
@@ -434407,6 +434474,18 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvZ1M2dGZGcWZJIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL3dBc0RsNXNGWCJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvU2FzV3Y0eXhWIn1d"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Detective Is Already Dead 2x5",
+                    "ep_num": "5",
+                    "url": "https://animesalt.cx/episode/the-detective-is-already-dead-2x5/",
+                    "video_url": "https://ravok.buzz/video/43f1556b3de0b4278ac5ead369494cdb",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/43f1556b3de0b4278ac5ead369494cdb"
                         }
                     ]
                 },
@@ -434431,6 +434510,18 @@
                     ]
                 },
                 {
+                    "title": "The Detective Is Already Dead 2x6",
+                    "ep_num": "6",
+                    "url": "https://animesalt.cx/episode/the-detective-is-already-dead-2x6/",
+                    "video_url": "https://ravok.buzz/video/ae490cce121bcb4989be859bcbda433a",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/ae490cce121bcb4989be859bcbda433a"
+                        }
+                    ]
+                },
+                {
                     "title": "The Detective Is Already Dead 1x7",
                     "ep_num": "7",
                     "url": "https://animesalt.cx/episode/the-detective-is-already-dead-1x7/",
@@ -434443,6 +434534,18 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvR1MydGFkbmlUIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cLzRGcTJnUWktZSJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvelNReEZTSjJhIn1d"
+                        }
+                    ]
+                },
+                {
+                    "title": "The Detective Is Already Dead 2x7",
+                    "ep_num": "7",
+                    "url": "https://animesalt.cx/episode/the-detective-is-already-dead-2x7/",
+                    "video_url": "https://ravok.buzz/video/7007052b2206fece53fd3750fb3016d0",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/7007052b2206fece53fd3750fb3016d0"
                         }
                     ]
                 },
@@ -434467,6 +434570,18 @@
                     ]
                 },
                 {
+                    "title": "The Detective Is Already Dead 2x8",
+                    "ep_num": "8",
+                    "url": "https://animesalt.cx/episode/the-detective-is-already-dead-2x8/",
+                    "video_url": "https://ravok.buzz/video/ecc1d44b677d62d29e0f646131316ca6",
+                    "servers": [
+                        {
+                            "name": "Server 1",
+                            "url": "https://ravok.buzz/video/ecc1d44b677d62d29e0f646131316ca6"
+                        }
+                    ]
+                },
+                {
                     "title": "The Detective Is Already Dead 1x9",
                     "ep_num": "9",
                     "url": "https://animesalt.cx/episode/the-detective-is-already-dead-1x9/",
@@ -434479,6 +434594,17 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvbDh5Mmhhb3pkIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL0JiT2I5WUFGQiJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvM2R4eEc1VVZpIn1d"
+                        }
+                    ]
+                },
+                {
+                    "title": "2x9",
+                    "url": "https://animesalt.cx/episode/the-detective-is-already-dead-2x9/",
+                    "video_url": "https://ravok.buzz/video/e082709f3e06a243b4722c670f8edcdf",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://ravok.buzz/video/e082709f3e06a243b4722c670f8edcdf"
                         }
                     ]
                 },
@@ -434527,110 +434653,6 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvUjNzNjF1TF8wIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL3J4RktpazUyUCJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvcWdqM0NmWGRZIn1d"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Detective Is Already Dead 2x1",
-                    "ep_num": "1",
-                    "url": "https://animesalt.cx/episode/the-detective-is-already-dead-2x1/",
-                    "video_url": "https://ravok.buzz/video/5c18451ace5d9c3f7e8b54576eb89ee8",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/5c18451ace5d9c3f7e8b54576eb89ee8"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvWU9tazU2aXNRIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL0hDaDlINU9odCJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvWjFZdnB4ZmpNIn1d"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Detective Is Already Dead 2x2",
-                    "ep_num": "2",
-                    "url": "https://animesalt.cx/episode/the-detective-is-already-dead-2x2/",
-                    "video_url": "https://ravok.buzz/video/a4376b1e16378bd96b9ca18a1efb03a8",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/a4376b1e16378bd96b9ca18a1efb03a8"
-                        },
-                        {
-                            "name": "Server 2",
-                            "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvTkNncE1KNTVrIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL2Q5X0FtU005UyJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvaUpOU3dYLVM1In1d"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Detective Is Already Dead 2x3",
-                    "ep_num": "3",
-                    "url": "https://animesalt.cx/episode/the-detective-is-already-dead-2x3/",
-                    "video_url": "https://ravok.buzz/video/5df66942fc13bbf265e17d1a3cb14b91",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/5df66942fc13bbf265e17d1a3cb14b91"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Detective Is Already Dead 2x4",
-                    "ep_num": "4",
-                    "url": "https://animesalt.cx/episode/the-detective-is-already-dead-2x4/",
-                    "video_url": "https://ravok.buzz/video/87c04785ed9bce046df7b17642eed05a",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/87c04785ed9bce046df7b17642eed05a"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Detective Is Already Dead 2x5",
-                    "ep_num": "5",
-                    "url": "https://animesalt.cx/episode/the-detective-is-already-dead-2x5/",
-                    "video_url": "https://ravok.buzz/video/43f1556b3de0b4278ac5ead369494cdb",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/43f1556b3de0b4278ac5ead369494cdb"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Detective Is Already Dead 2x6",
-                    "ep_num": "6",
-                    "url": "https://animesalt.cx/episode/the-detective-is-already-dead-2x6/",
-                    "video_url": "https://ravok.buzz/video/ae490cce121bcb4989be859bcbda433a",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/ae490cce121bcb4989be859bcbda433a"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Detective Is Already Dead 2x7",
-                    "ep_num": "7",
-                    "url": "https://animesalt.cx/episode/the-detective-is-already-dead-2x7/",
-                    "video_url": "https://ravok.buzz/video/7007052b2206fece53fd3750fb3016d0",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/7007052b2206fece53fd3750fb3016d0"
-                        }
-                    ]
-                },
-                {
-                    "title": "The Detective Is Already Dead 2x8",
-                    "ep_num": "8",
-                    "url": "https://animesalt.cx/episode/the-detective-is-already-dead-2x8/",
-                    "video_url": "https://ravok.buzz/video/ecc1d44b677d62d29e0f646131316ca6",
-                    "servers": [
-                        {
-                            "name": "Server 1",
-                            "url": "https://ravok.buzz/video/ecc1d44b677d62d29e0f646131316ca6"
                         }
                     ]
                 }
