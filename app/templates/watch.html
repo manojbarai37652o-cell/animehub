@@ -428,7 +428,20 @@
                     if (pMs > now) return pMs;
                 }
             } catch (_) {}
-            return now + 300 * 1000;
+            // 🛠️ FIX: pehle 300s (5 min) tha -> har 4 min me bekar refresh/stall.
+            return now + 3600 * 1000;
+        }
+
+        // 🛠️ NEW: expiry meta hai ya nahi — tabhi refresh schedule karo
+        function hasStreamExpiryMeta(data) {
+            if (!data) return false;
+            if (data.expires_at || Number(data.expires_in) > 0) return true;
+            try {
+                const p = new URL(data.m3u8_url || '');
+                return !!(p.searchParams.get('expires') || p.searchParams.get('exp') || p.searchParams.get('e'));
+            } catch (_) {
+                return false;
+            }
         }
 
         async function fetchFreshStreamFromWorker() {
@@ -728,6 +741,39 @@
                 }
             }
 
+            // 🛠️ NEW: auto recovery — 401/403/410 ya 2 retry fail par Worker se fresh stream leke continue
+            let lastRecoveryTs = 0;
+            async function recoverStream(art, videoEl) {
+                if (isRefreshingM3u8) return;
+                const now = Date.now();
+                if (now - lastRecoveryTs < 30000) return;
+                lastRecoveryTs = now;
+                isRefreshingM3u8 = true;
+                try {
+                    const freshData = await fetchFreshStreamFromWorker();
+                    currentStreamData = freshData;
+                    let targetRawM3u8 = freshData.m3u8_url;
+                    const freshTracks = Array.isArray(freshData.audio_tracks) ? freshData.audio_tracks : [];
+                    const activePref = (localStorage.getItem('animeNestPrefAudio') || '').toLowerCase();
+                    if (freshTracks.length > 1 && activePref) {
+                        const matched = freshTracks.find(t => (t.name || '').toLowerCase().includes(activePref));
+                        if (matched && matched.url) targetRawM3u8 = matched.url;
+                    }
+                    const nextManifestUrl = buildManifestUrl(targetRawM3u8, freshData);
+                    pendingSeekTime = (videoEl && videoEl.currentTime) ? videoEl.currentTime : (activeArtPlayer ? activeArtPlayer.currentTime : 0);
+                    pendingAutoPlay = videoEl ? !videoEl.paused : true;
+                    art.switchUrl(nextManifestUrl);
+                    art.notice.show = 'स्ट्रीम रिफ्रेश हो गया';
+                    if (hasStreamExpiryMeta(freshData)) {
+                        schedule60sEarlyRefresh(freshData);
+                    }
+                } catch (_) {
+                    art.notice.show = 'स्ट्रीम रिफ्रेश नहीं हो पाया';
+                } finally {
+                    isRefreshingM3u8 = false;
+                }
+            }
+
             activeArtPlayer = new Artplayer({
                 container: artBox,
                 url: initialStreamUrl,
@@ -762,19 +808,20 @@
                                 art.hls = null;
                             }
                             const hls = new Hls({
-                                maxBufferLength: 60,
-                                maxMaxBufferLength: 300,
-                                maxBufferSize: 60 * 1000 * 1000,
+                                // 🛠️ FIX: bada buffer, tez ABR ramp-up (smooth streaming)
+                                maxBufferLength: 90,
+                                maxMaxBufferLength: 600,
+                                maxBufferSize: 100 * 1000 * 1000,
                                 maxBufferHole: 0.5,
                                 backBufferLength: 30,
                                 startLevel: -1,
                                 testBandwidth: true,
                                 startFragPrefetch: true,
-                                abrEwmaDefaultEstimate: 500000,
+                                abrEwmaDefaultEstimate: 1000000,
                                 abrEwmaFastVoD: 3.0,
                                 abrEwmaSlowVoD: 9.0,
                                 abrBandWidthFactor: 0.7,
-                                abrBandWidthUpFactor: 0.5,
+                                abrBandWidthUpFactor: 0.7,
                                 manifestLoadingTimeOut: 20000,
                                 manifestLoadingMaxRetry: 4,
                                 levelLoadingMaxRetry: 4,
@@ -792,18 +839,34 @@
                             hls.on(Hls.Events.ERROR, function (event, errData) {
                                 if (!errData || !errData.fatal) return;
                                 if (errData.type === Hls.ErrorTypes.NETWORK_ERROR) {
-                                    try {
-                                        art.notice.show = 'नेटवर्क स्लो है, दोबारा कोशिश कर रहे हैं...';
-                                        hls.startLoad();
-                                    } catch (_) {}
+                                    const code = errData.response ? errData.response.code : 0;
+                                    const isAuthExpired = code === 401 || code === 403 || code === 410;
+                                    if (!art._netRetryCount) art._netRetryCount = 0;
+                                    if (isAuthExpired || art._netRetryCount >= 2) {
+                                        art._netRetryCount = 0;
+                                        art.notice.show = 'स्ट्रीम लिंक रिफ्रेश हो रहा है...';
+                                        recoverStream(art, video);
+                                    } else {
+                                        art._netRetryCount++;
+                                        try {
+                                            art.notice.show = 'नेटवर्क स्लो है, दोबारा कोशिश कर रहे हैं...';
+                                            setTimeout(() => {
+                                                try { hls.startLoad(); } catch (_) {}
+                                            }, 700);
+                                        } catch (_) {}
+                                    }
                                     return;
                                 }
                                 if (errData.type === Hls.ErrorTypes.MEDIA_ERROR) {
                                     try { hls.recoverMediaError(); } catch (_) {}
                                     return;
                                 }
-                                const code = errData.response ? ` (HTTP ${errData.response.code})` : '';
-                                showPlayerError(artBox, `वीडियो स्ट्रीम लोड नहीं हो सकी: ${errData.details}${code}`);
+                                const codeStr = errData.response ? ` (HTTP ${errData.response.code})` : '';
+                                showPlayerError(artBox, `वीडियो स्ट्रीम लोड नहीं हो सकी: ${errData.details}${codeStr}`);
+                            });
+
+                            hls.on(Hls.Events.FRAG_LOADED, function () {
+                                art._netRetryCount = 0;
                             });
 
                             hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, function () {
@@ -976,7 +1039,10 @@
                 }, delayMs);
             }
 
-            schedule60sEarlyRefresh(streamData);
+            // 🛠️ FIX: sirf tab schedule karo jab sach me expiry meta ho
+            if (hasStreamExpiryMeta(streamData)) {
+                schedule60sEarlyRefresh(streamData);
+            }
         }
 
         window.changeServer = function(url, btn) {
