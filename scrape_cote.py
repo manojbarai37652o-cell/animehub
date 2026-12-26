@@ -80,7 +80,6 @@ def extract_clean_iframes(html):
     return valid_srcs
 
 def get_ep_num_from_obj(ep_obj):
-    """title या url से episode नंबर निकालो (जैसे 1x8 -> 8)"""
     title = str(ep_obj.get("title", ""))
     url = str(ep_obj.get("url", ""))
 
@@ -93,14 +92,13 @@ def get_ep_num_from_obj(ep_obj):
     if m:
         return int(m.group(1)), TARGET_SEASON
 
-    m = re.search(r'(\d+)\s*$', title)
+    m = re.search(r'(\d+)\s*$', title.strip())
     if m:
         return int(m.group(1)), TARGET_SEASON
 
     return 0, TARGET_SEASON
 
 def get_db_episode_nums(anime):
-    """डेटाबेस में सीजन 1 के मौजूदा एपिसोड नंबर निकालो"""
     existing = set()
     existing_urls = set()
 
@@ -138,7 +136,9 @@ def parse_episodes_from_page(page):
             continue
 
         ep_url = normalize_url(ep_link["href"])
-        ep_title_text = ep_link.get_text(" ", strip=True)
+        ep_title_el = li.find("h2", class_="entry-title") or li.find("span", class_="num-epi")
+        ep_title_text = ep_title_el.get_text(" ", strip=True) if ep_title_el else ep_link.get_text(" ", strip=True)
+
         ep_num, season = get_ep_num_from_obj({"url": ep_url, "title": ep_title_text})
         if ep_num == 0:
             continue
@@ -172,7 +172,7 @@ def run_cote_scraper():
         return
 
     anime = anime_list[target_idx]
-    series_url = anime.get("url", "")
+    series_url = f"{BASE_DOMAIN}/series/{TARGET_URL_KEY}"
     print(f"✅ डेटाबेस में मिल गया: {anime.get('title')}")
     print(f"🔗 URL: {series_url}")
 
