@@ -647,7 +647,7 @@ Watch {{ page_title }} online free on AnimeNest. Stream high-quality anime episo
             </div>
             <div class="az-grid">
                 {% for letter in ['#', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'] %}
-                <a href="/az/{{ letter }}" class="az-btn">{{ letter }}</a>
+                <a href="/az/{{ '%23' if letter == '#' else letter }}" class="az-btn">{{ letter }}</a>
                 {% endfor %}
             </div>
             
