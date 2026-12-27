@@ -74,11 +74,18 @@ Watch {{ page_title }} online free on AnimeNest. Stream high-quality anime episo
         font-weight: 600 !important;
     }
 
-    /* 🛠️ FIX FOR PC BLACK POSTER ISSUE */
+    /* 🛠️ FIX FOR BLACK POSTER ISSUE & CARD SHAPE */
+    .anime-card {
+        background: transparent !important;
+        height: auto !important;
+    }
     .anime-card-image-wrapper {
         background: transparent !important;
         position: relative;
         overflow: hidden;
+        aspect-ratio: 2 / 3 !important;
+        height: auto !important;
+        border-radius: 10px !important;
     }
     .anime-card-image-wrapper img {
         width: 100% !important;
@@ -86,16 +93,9 @@ Watch {{ page_title }} online free on AnimeNest. Stream high-quality anime episo
         object-fit: cover !important;
         display: block !important;
     }
+    /* 🛠️ BLACK GRADIENT HATA DIYA (pehle 50% poster black kar deta tha) */
     .anime-card-image-wrapper::after {
-        content: '' !important;
-        position: absolute !important;
-        bottom: 0 !important;
-        left: 0 !important;
-        width: 100% !important;
-        height: 50% !important;
-        background: linear-gradient(to top, rgba(15, 15, 20, 0.9) 0%, transparent 100%) !important;
-        pointer-events: none !important;
-        z-index: 1 !important;
+        display: none !important;
     }
     .play-overlay {
         z-index: 2 !important; 
@@ -206,27 +206,36 @@ Watch {{ page_title }} online free on AnimeNest. Stream high-quality anime episo
             max-width: 600px !important;
         }
         .az-anime-grid, .anime-grid-2-col {
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)) !important;
-            gap: 20px !important;
+            grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)) !important;
+            gap: 16px !important;
+            align-items: start !important;
+        }
+        .az-anime-grid .anime-card {
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
         }
         .anime-row {
-            gap: 20px !important;
+            gap: 16px !important;
         }
-        .anime-card {
-            width: 180px !important; 
-            min-width: 180px !important;
+        .anime-row .anime-card {
+            width: 145px !important; 
+            min-width: 145px !important;
+            max-width: 145px !important;
+            flex: 0 0 145px !important;
         }
         .anime-card-image-wrapper {
-            height: 260px !important; 
-            border-radius: 12px !important;
+            height: auto !important;
+            aspect-ratio: 2 / 3 !important;
+            border-radius: 10px !important;
         }
         .anime-title {
-            font-size: 14px !important;
+            font-size: 13px !important;
             margin-top: 8px !important;
             font-weight: 600 !important;
         }
         .anime-meta .rating {
-            font-size: 13px !important;
+            font-size: 12px !important;
             color: #fbbf24 !important;
         }
         .seo-text-section h1 {
@@ -261,7 +270,7 @@ Watch {{ page_title }} online free on AnimeNest. Stream high-quality anime episo
         {% endfor %}
         <div class="hero-dots" id="hero-dots">
             {% for anime in hero_anime_list %}
-            <span class="dot {% if loop.first %}active{% endif %}" onclick="currentSlide({{ loop.index }})"></span>
+            <span class="dot {% if loop.first %}active{% endif %}" data-slide="{{ loop.index }}" onclick="currentSlide(Number(this.dataset.slide))"></span>
             {% endfor %}
         </div>
     </div>
@@ -397,9 +406,10 @@ Watch {{ page_title }} online free on AnimeNest. Stream high-quality anime episo
             </div>
 
             {% if current_page is defined and total_pages > 1 %}
+            {% set safe_letter = '%23' if current_letter == '#' else current_letter %}
             <div class="pagination-wrapper">
                 {% if current_page > 1 %}
-                <a href="/az/{{ current_letter }}?page=1" class="page-btn arrow">«</a>
+                <a href="/az/{{ safe_letter }}?page=1" class="page-btn arrow">«</a>
                 {% else %}
                 <span class="page-btn arrow disabled">«</span>
                 {% endif %}
@@ -414,11 +424,11 @@ Watch {{ page_title }} online free on AnimeNest. Stream high-quality anime episo
                 {% endif %}
 
                 {% for p in range(start_page, end_page + 1) %}
-                    <a href="/az/{{ current_letter }}?page={{ p }}" class="page-btn {% if p == current_page %}active{% endif %}">{{ p }}</a>
+                    <a href="/az/{{ safe_letter }}?page={{ p }}" class="page-btn {% if p == current_page %}active{% endif %}">{{ p }}</a>
                 {% endfor %}
 
                 {% if current_page < total_pages %}
-                <a href="/az/{{ current_letter }}?page={{ total_pages }}" class="page-btn arrow">»</a>
+                <a href="/az/{{ safe_letter }}?page={{ total_pages }}" class="page-btn arrow">»</a>
                 {% else %}
                 <span class="page-btn arrow disabled">»</span>
                 {% endif %}
