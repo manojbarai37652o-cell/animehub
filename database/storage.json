@@ -57983,6 +57983,18 @@
                                     "url": "https://ravok.buzz/video/048517851c55e77cf9daf170c6fdd7ab"
                                 }
                             ]
+                        },
+                        {
+                            "title": "2x11",
+                            "ep_num": "11",
+                            "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-2x11/",
+                            "video_url": "https://ravok.buzz/video/fc095b4f8d0d50d30b1afedbf74fcff1",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://ravok.buzz/video/fc095b4f8d0d50d30b1afedbf74fcff1"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -58277,6 +58289,18 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvV3VRZkVRN09ZIn0seyJsYW5ndWFnZSI6IlRhbWlsIiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9VSWl0MWRCSEgifSx7Imxhbmd1YWdlIjoiVGVsdWd1IiwibGluayI6Imh0dHBzOlwvXC9wbGF5ZXIuYWJ5c3NwbGF5ZXIuY29tXC9CUjFYcTRqc08ifSx7Imxhbmd1YWdlIjoiSmFwYW5lc2UiLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cLzRMN2tXMGVzUyJ9XQ%3D%3D"
+                        }
+                    ]
+                },
+                {
+                    "title": "2x11",
+                    "ep_num": "11",
+                    "url": "https://animesalt.cx/episode/a-wild-last-boss-appeared-2x11/",
+                    "video_url": "https://ravok.buzz/video/fc095b4f8d0d50d30b1afedbf74fcff1",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://ravok.buzz/video/fc095b4f8d0d50d30b1afedbf74fcff1"
                         }
                     ]
                 },
@@ -469143,6 +469167,21 @@
                                     "url": "https://filesforever.link/embed/ups0vy4"
                                 }
                             ]
+                        },
+                        {
+                            "title": "1x12",
+                            "url": "https://toonstream.us/episode/the-seven-knights-of-the-marronnier-kingdom-1x12/",
+                            "video_url": "https://rubystm.com/e/h736o6e29ezf.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/h736o6e29ezf.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesunny-play.com/5jhi"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -469360,6 +469399,21 @@
                         {
                             "server": "Server 2",
                             "url": "https://filesforever.link/embed/ups0vy4"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x12",
+                    "url": "https://toonstream.us/episode/the-seven-knights-of-the-marronnier-kingdom-1x12/",
+                    "video_url": "https://rubystm.com/e/h736o6e29ezf.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/h736o6e29ezf.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesunny-play.com/5jhi"
                         }
                     ]
                 }
@@ -716900,6 +716954,22 @@
                                     "url": "https://filesforever.link/embed/pp183ql"
                                 }
                             ]
+                        },
+                        {
+                            "title": "1x5",
+                            "ep_num": "5",
+                            "url": "https://toonstream.us/episode/love-unseen-beneath-the-clear-night-sky-1x5/",
+                            "video_url": "https://rubystm.com/e/gyo2rmqm3l76.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/gyo2rmqm3l76.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesunny-play.com/d3un"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -716962,6 +717032,22 @@
                         {
                             "server": "Server 2",
                             "url": "https://filesforever.link/embed/pp183ql"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x5",
+                    "ep_num": "5",
+                    "url": "https://toonstream.us/episode/love-unseen-beneath-the-clear-night-sky-1x5/",
+                    "video_url": "https://rubystm.com/e/gyo2rmqm3l76.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/gyo2rmqm3l76.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesunny-play.com/d3un"
                         }
                     ]
                 }
