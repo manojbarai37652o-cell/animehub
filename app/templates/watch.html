@@ -744,10 +744,10 @@
                     pendingSeekTime = (videoEl && videoEl.currentTime) ? videoEl.currentTime : (activeArtPlayer ? activeArtPlayer.currentTime : 0);
                     pendingAutoPlay = videoEl ? !videoEl.paused : true;
                     art.switchUrl(nextManifestUrl);
-                    art.notice.show = 'स्ट्रीम रिफ्रेश हो गया';
+                    art.notice.show = 'স্ট्रीम রিফ্রেশ হয়ে গেছে';
                     if (hasStreamExpiryMeta(freshData)) schedule60sEarlyRefresh(freshData);
                 } catch (_) {
-                    art.notice.show = 'स्ट्रीम रिफ्रेश नहीं हो पाया';
+                    art.notice.show = 'স্ট्रीम রিফ্রেশ করা যায়নি';
                 } finally { isRefreshingM3u8 = false; }
             }
 
@@ -768,13 +768,28 @@
                         if (Hls.isSupported()) {
                             if (art.hls) { art.hls.destroy(); art.hls = null; }
                             const hls = new Hls({
-                                maxBufferLength: 90, maxMaxBufferLength: 600, maxBufferSize: 100 * 1000 * 1000,
-                                maxBufferHole: 0.5, backBufferLength: 30, startLevel: -1, testBandwidth: true,
-                                startFragPrefetch: true, abrEwmaDefaultEstimate: 1000000, abrEwmaFastVoD: 3.0, abrEwmaSlowVoD: 9.0,
-                                abrBandWidthFactor: 0.7, abrBandWidthUpFactor: 0.7, manifestLoadingTimeOut: 20000,
-                                manifestLoadingMaxRetry: 4, levelLoadingMaxRetry: 4, fragLoadingMaxRetry: 8,
-                                fragLoadingRetryDelay: 500, fragLoadingMaxRetryTimeout: 30000, enableWorker: true,
-                                lowLatencyMode: false, progressive: false
+                                maxBufferLength: 20,
+                                maxMaxBufferLength: 45,
+                                maxBufferSize: 30 * 1000 * 1000,
+                                maxBufferHole: 0.5,
+                                backBufferLength: 15,
+                                startLevel: -1,
+                                testBandwidth: true,
+                                startFragPrefetch: true,
+                                abrEwmaDefaultEstimate: 350000,
+                                abrEwmaFastVoD: 3.0,
+                                abrEwmaSlowVoD: 9.0,
+                                abrBandWidthFactor: 0.5,
+                                abrBandWidthUpFactor: 0.35,
+                                manifestLoadingTimeOut: 20000,
+                                manifestLoadingMaxRetry: 5,
+                                levelLoadingMaxRetry: 5,
+                                fragLoadingMaxRetry: 10,
+                                fragLoadingRetryDelay: 700,
+                                fragLoadingMaxRetryTimeout: 30000,
+                                enableWorker: true,
+                                lowLatencyMode: false,
+                                progressive: false
                             });
                             hls.loadSource(url);
                             hls.attachMedia(video);
@@ -788,12 +803,12 @@
                                     if (!art._netRetryCount) art._netRetryCount = 0;
                                     if (isAuthExpired || art._netRetryCount >= 2) {
                                         art._netRetryCount = 0;
-                                        art.notice.show = 'स्ट्रीम लिंक रिफ्रेश हो रहा है...';
+                                        art.notice.show = 'স্ট्रीम লিংক রিফ্রেশ হচ্ছে...';
                                         recoverStream(art, video);
                                     } else {
                                         art._netRetryCount++;
                                         try {
-                                            art.notice.show = 'नेटवर्क स्लो है, दोबारा कोशिश कर रहे हैं...';
+                                            art.notice.show = 'নেটওয়ার্ক স্লো, আবার চেষ্টা করা হচ্ছে...';
                                             setTimeout(() => { try { hls.startLoad(); } catch (_) {} }, 700);
                                         } catch (_) {}
                                     }
@@ -801,7 +816,7 @@
                                 }
                                 if (errData.type === Hls.ErrorTypes.MEDIA_ERROR) { try { hls.recoverMediaError(); } catch (_) {} return; }
                                 const codeStr = errData.response ? ` (HTTP ${errData.response.code})` : '';
-                                showPlayerError(artBox, `वीडियो स्ट्रीम लोड नहीं हो सकी: ${errData.details}${codeStr}`);
+                                showPlayerError(artBox, `ভিডিও স্ট्रीम লোড করা যায়নি: ${errData.details}${codeStr}`);
                             });
 
                             hls.on(Hls.Events.FRAG_LOADED, function () { art._netRetryCount = 0; });
@@ -897,7 +912,7 @@
                 clearM3u8RefreshTimer();
                 localStorage.removeItem(resumeKey);
                 if (nextEpNum) {
-                    activeArtPlayer.notice.show = '⏭️ Next Episode 3 सेकंड में चल रहा है...';
+                    activeArtPlayer.notice.show = '⏭️ Next Episode ৩ সেকেন্ডে শুরু হচ্ছে...';
                     setTimeout(() => { window.location.href = `/watch/${animeId}/${currentSeason}/${nextEpNum}`; }, 3000);
                 }
             });
@@ -970,7 +985,7 @@
             if (activeArtPlayer) { activeArtPlayer.destroy(false); activeArtPlayer = null; }
 
             artBox.style.display = 'block';
-            artBox.innerHTML = `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0f19;color:#e9d5ff;gap:10px;padding:16px;text-align:center;font-size:14px;"><i class="fas fa-spinner fa-spin" style="font-size:28px;color:#a855f7;"></i><span style="color:#e9d5ff;font-weight:600;">⚡ Server 3 (Ad-Free) लोड हो रहा है...</span></div>`;
+            artBox.innerHTML = `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0f19;color:#e9d5ff;gap:10px;padding:16px;text-align:center;font-size:14px;"><i class="fas fa-spinner fa-spin" style="font-size:28px;color:#a855f7;"></i><span style="color:#e9d5ff;font-weight:600;">⚡ Server 3 (Ad-Free) লোড হচ্ছে...</span></div>`;
 
             const rawSources = [];
             document.querySelectorAll('.server-btn[data-server-url]').forEach(el => {
