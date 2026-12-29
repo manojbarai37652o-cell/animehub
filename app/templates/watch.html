@@ -8,7 +8,6 @@
 {% set seo_ep_parsed_num = seo_ep_x_sub if ('x' in seo_ep_raw_title and seo_ep_x_sub.isdigit()) else '' %}
 {% set seo_active_ep = ep_number if ep_number is not none else (seo_ep_obj_num if seo_ep_obj_num else (seo_ep_parsed_num if seo_ep_parsed_num else 1)) %}
 
-{# 🛠️ NEW: हर सीज़न के continuous (global) एपिसोड नंबर और range निकालो #}
 {% set off_ns = namespace(running_max=0, cur_offset=0, cur_g_min=0, cur_g_max=0) %}
 {% for season in seasons|sort(attribute='season_number') %}
     {% set s_ns = namespace(raw_min=999999, raw_max=0, count=0) %}
@@ -46,6 +45,12 @@
 {% if display_active_ep < 1 %}{% set display_active_ep = 1 %}{% endif %}
 
 {% set seo_clean_desc = (description or '')|striptags|trim %}
+{% if 'Language:' in seo_clean_desc %}
+    {% set seo_clean_desc = seo_clean_desc.split('Language:')[0]|trim %}
+{% endif %}
+{% if 'Quality:' in seo_clean_desc %}
+    {% set seo_clean_desc = seo_clean_desc.split('Quality:')[0]|trim %}
+{% endif %}
 
 {% block title %}{{ anime.title }} Season {{ cur_season_num }} Episode {{ display_active_ep }} Hindi Dub & English Sub - AnimeNest{% endblock %}
 {% block description %}{% if seo_clean_desc and seo_clean_desc != 'No description available.' and seo_clean_desc|length > 40 %}{{ seo_clean_desc|truncate(95, True, '') }} — {% endif %}Watch {{ anime.title }} Season {{ cur_season_num }} Episode {{ display_active_ep }} online free in HD on AnimeNest with Hindi Dub, English Sub and multi-audio support.{% endblock %}
@@ -60,7 +65,6 @@
 {% endblock %}
 
 {% block content %}
-<!-- 🚀 ARTPLAYER & HLS.JS -->
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.7/dist/hls.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/artplayer/dist/artplayer.js"></script>
 <style>
@@ -83,47 +87,72 @@
     }
     @keyframes ytRingSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-    /* 🎯 NATIVE BANNER AD WRAPPER (BELOW SERVERS, ABOVE EPISODE TABS) */
-    .native-banner-wrapper {
-        max-width: 1100px;
-        margin: 12px auto 14px;
-        padding: 10px 12px;
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.09);
-        border-radius: 12px;
-        overflow: hidden;
-    }
-    .native-banner-label {
-        display: inline-block;
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: 0.4px;
-        color: #94a3b8;
-        background: rgba(148, 163, 184, 0.12);
-        padding: 2px 7px;
-        border-radius: 999px;
-        margin-bottom: 6px;
-    }
+    .native-banner-wrapper { max-width: 1100px; margin: 12px auto 14px; padding: 10px 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; overflow: hidden; }
+    .native-banner-label { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.4px; color: #94a3b8; background: rgba(148,163,184,0.12); padding: 2px 7px; border-radius: 999px; margin-bottom: 6px; }
 
-    /* 🛠️ FIX: HERO DESCRIPTION CLIPPING / SCROLL ISSUE */
+    /* 🛠️ HERO BANNER: 1 नंबर फोटो (Hunter x Hunter) जैसा क्लीन लुक */
     .watch-page .hero-detail {
-        min-height: 380px !important;
-        height: auto !important;
-        overflow: visible !important;
+        position: relative !important;
         display: flex !important;
         align-items: flex-end !important;
-        position: relative !important;
+        min-height: 360px !important;
+        height: auto !important;
+        overflow: hidden !important;
+        border-radius: 16px !important;
+        background: #0b0f19 !important;
+        margin-bottom: 16px !important;
+    }
+    .watch-page .hero-bg-image {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: top center !important;
+        filter: brightness(0.75) !important;
+        z-index: 0 !important;
+    }
+    .watch-page .hero-detail-overlay {
+        position: absolute !important;
+        inset: 0 !important;
+        background: linear-gradient(to top, rgba(11,15,25,0.98) 0%, rgba(11,15,25,0.65) 50%, rgba(11,15,25,0.3) 100%) !important;
+        z-index: 1 !important;
     }
     .watch-page .hero-detail-content {
         position: relative !important;
         z-index: 3 !important;
-        max-height: none !important;
-        overflow: visible !important;
-        padding-bottom: 22px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        text-align: center !important;
         width: 100% !important;
+        max-width: 900px !important;
+        margin: 0 auto !important;
+        padding: 24px 18px 26px 18px !important;
+        box-sizing: border-box !important;
+    }
+    .watch-page .hero-anime-title {
+        font-size: 28px !important;
+        font-weight: 800 !important;
+        color: #fff !important;
+        margin: 8px 0 10px 0 !important;
+        line-height: 1.2 !important;
+        text-align: center !important;
+    }
+    .watch-page .hero-meta-row {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 8px 12px !important;
+        margin: 0 0 12px 0 !important;
     }
     .watch-page .hero-description {
         display: block !important;
+        max-width: 680px !important;
+        width: 100% !important;
         -webkit-line-clamp: unset !important;
         line-clamp: unset !important;
         overflow: visible !important;
@@ -131,15 +160,19 @@
         height: auto !important;
         white-space: normal !important;
         word-break: break-word !important;
-        font-size: 13px !important;
-        line-height: 1.45 !important;
-        margin-bottom: 14px !important;
+        font-size: 14px !important;
+        line-height: 1.5 !important;
+        color: #e5e7eb !important;
+        margin: 0 auto 18px auto !important;
+        text-align: center !important;
     }
     .watch-page .hero-action-buttons {
         display: flex !important;
+        flex-direction: row !important;
         flex-wrap: wrap !important;
-        gap: 10px !important;
-        margin-top: 10px !important;
+        justify-content: center !important;
+        gap: 12px !important;
+        margin-top: 4px !important;
     }
 </style>
 
@@ -211,7 +244,6 @@
         </button>
     </div>
 
-    <!-- 🎯 NATIVE BANNER AD: BELOW SERVERS, ABOVE EPISODE TABS -->
     <div class="native-banner-wrapper" id="nativeBannerSection">
         <span class="native-banner-label">SPONSORED</span>
         <script async fetchpriority="high" data-cfasync="false" src="https://bancadeltempoidea.org/21/c175b497adc51883a26cf85545acb2f8"></script>
@@ -234,7 +266,7 @@
                 <span class="genre-text">{{ genres_text }}</span>
             </div>
 
-            <p class="hero-description">{{ description }}</p>
+            <p class="hero-description">{{ seo_clean_desc }}</p>
 
             <div class="hero-action-buttons">
                 <a href="/watch/{{ anime.id }}/{{ cur_season_num }}/1" class="btn-watch-hero">
@@ -274,7 +306,6 @@
                 <div class="dropdown-header">
                     <i class="fas fa-layer-group"></i> Select Season
                 </div>
-                {# 🛠️ Season dropdown: har season ke aage continuous episode range #}
                 {% set dd_ns = namespace(running_max=0) %}
                 {% for season in seasons|sort(attribute='season_number') %}
                     {% set dd_s_ns = namespace(raw_min=999999, raw_max=0, count=0) %}
@@ -330,9 +361,7 @@
             {% set x_parts = raw_title.split('x') %}
             {% set x_sub = (x_parts[1]|trim) if (x_parts|length == 2) else '' %}
             {% set parsed_x_num = x_sub if ('x' in raw_title and x_sub.isdigit()) else '' %}
-            {# raw (local/DB) episode number for URL lookup #}
             {% set raw_ep_num_str = (episode.ep_num|string|trim) if (episode.ep_num is defined and episode.ep_num) else (parsed_x_num if parsed_x_num else ep_index_num|string) %}
-            {# global continuous number for display #}
             {% set global_ep_num = (raw_ep_num_str|int) + off_ns.cur_offset %}
             {% if global_ep_num < 1 %}{% set global_ep_num = ep_index_num %}{% endif %}
             {% set target_ep_num = raw_ep_num_str %}
@@ -342,11 +371,8 @@
             <div class="ep-card-new {% if is_current_ep %}active{% endif %}">
                 <div class="ep-thumb-new">
                     <img src="{{ anime.image }}" alt="Episode {{ display_ep_label }}">
-                    <div class="play-overlay-new">
-                        <i class="fas fa-play"></i>
-                    </div>
+                    <div class="play-overlay-new"><i class="fas fa-play"></i></div>
                 </div>
-
                 <div class="ep-details-new">
                     <div class="ep-title-row-new">
                         <span class="ep-num-new">{{ display_ep_label }}.</span>
@@ -357,11 +383,8 @@
                         <span class="meta-divider">|</span>
                         <span>Season {{ cur_season_num }}</span>
                     </div>
-                    <div class="ep-tag-new">
-                        <i class="fas fa-language"></i> Multi Audio
-                    </div>
+                    <div class="ep-tag-new"><i class="fas fa-language"></i> Multi Audio</div>
                 </div>
-
                 <div class="ep-action-new">
                     <a href="/watch/{{ anime.id }}/{{ cur_season_num }}/{{ target_ep_num }}" class="play-btn-new">
                         <i class="fas fa-play"></i>
@@ -386,9 +409,7 @@
             {% else %}
             <span class="nav-btn-bottom disabled">« Previous</span>
             {% endif %}
-
             <span class="current-ep-label">Episode {{ display_active_ep }}</span>
-
             {% if resolved_next_ep %}
             <a href="/watch/{{ anime.id }}/{{ cur_season_num }}/{{ resolved_next_ep }}" class="nav-btn-bottom">Next »</a>
             {% else %}
@@ -400,13 +421,11 @@
             <div class="comments-header">
                 <h3><i class="fas fa-comment-dots"></i> Comments</h3>
             </div>
-            
             <div class="add-comment-box">
                 <img src="" alt="User" class="comment-avatar" id="currentUserAvatar">
                 <input type="text" placeholder="Add a comment..." class="comment-input" id="commentInput">
                 <button class="comment-submit-btn" id="commentSubmitBtn"><i class="fas fa-paper-plane"></i></button>
             </div>
-            
             <div class="comment-list" id="commentsList">
                 <p style="color: #888; font-size: 13px; text-align: center; padding: 10px;">Loading comments...</p>
             </div>
@@ -432,7 +451,7 @@
     <div id="tab-details" class="tab-content">
         <div class="details-box">
             <h3>About {{ anime.title }}</h3>
-            <p>{{ description }}</p>
+            <p>{{ seo_clean_desc }}</p>
             <div class="details-meta">
                 <div><strong>Genres:</strong> {{ genres_text }}</div>
                 <div><strong>Total Episodes:</strong> 
@@ -441,7 +460,6 @@
                     {{ total.count }}
                 </div>
             </div>
-            
             <div class="rating-section" id="rating-section">
                 <h3>Rate this Anime</h3>
                 <div class="stars" id="star-rating">
@@ -481,10 +499,7 @@
         let isRefreshingM3u8 = false;
 
         function clearM3u8RefreshTimer() {
-            if (m3u8RefreshTimer) {
-                clearTimeout(m3u8RefreshTimer);
-                m3u8RefreshTimer = null;
-            }
+            if (m3u8RefreshTimer) { clearTimeout(m3u8RefreshTimer); m3u8RefreshTimer = null; }
             isRefreshingM3u8 = false;
         }
 
@@ -496,9 +511,7 @@
                     : Date.parse(data.expires_at);
                 if (!Number.isNaN(expMs) && expMs > now) return expMs;
             }
-            if (data && Number(data.expires_in) > 0) {
-                return now + Number(data.expires_in) * 1000;
-            }
+            if (data && Number(data.expires_in) > 0) return now + Number(data.expires_in) * 1000;
             try {
                 const rawUrl = data && data.m3u8_url ? data.m3u8_url : '';
                 const parsed = new URL(rawUrl);
@@ -517,9 +530,7 @@
             try {
                 const p = new URL(data.m3u8_url || '');
                 return !!(p.searchParams.get('expires') || p.searchParams.get('exp') || p.searchParams.get('e'));
-            } catch (_) {
-                return false;
-            }
+            } catch (_) { return false; }
         }
 
         async function fetchFreshStreamFromWorker() {
@@ -528,60 +539,37 @@
                 const u = (el.getAttribute('data-server-url') || '').trim();
                 if (u && !rawSources.includes(u)) rawSources.push(u);
             });
-            if (epPageUrl && !rawSources.includes(epPageUrl)) {
-                rawSources.push(epPageUrl);
-            }
-
+            if (epPageUrl && !rawSources.includes(epPageUrl)) rawSources.push(epPageUrl);
             const isDirectHost = (u) => /rubystm|nuvorel|streamruby|rubyvid|ravok\.buzz/i.test(u);
-            const epSources = [
-                ...rawSources.filter(isDirectHost),
-                ...rawSources.filter(u => !isDirectHost(u))
-            ];
-
+            const epSources = [...rawSources.filter(isDirectHost), ...rawSources.filter(u => !isDirectHost(u))];
             const workerBase = CF_WORKER_URL.replace(/\/$/, '');
             const wRes = await fetch(`${workerBase}/extract`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ urls: epSources })
             });
             const wJson = await wRes.json();
-            if (!wJson || !wJson.ok || !wJson.m3u8_url) {
-                throw new Error('Fresh m3u8 not received from worker');
-            }
+            if (!wJson || !wJson.ok || !wJson.m3u8_url) throw new Error('Fresh m3u8 not received from worker');
             return wJson;
         }
 
         document.addEventListener('click', function(e) {
             const target = e.target;
             if (!target || typeof target.closest !== 'function') return;
-
             if (target.closest('.nav-btn-bottom.disabled')) return;
-
             const epClickable = target.closest('.play-btn-new, .nav-btn-bottom, .season-option, .ep-card-new, .btn-watch-hero:not(.btn-outline-hero):not(#watchlist-btn)');
             if (!epClickable) return;
-
             const now = Date.now();
             if (now - lastEpisodeAdTs > 400) {
                 lastEpisodeAdTs = now;
                 window.open(SMART_LINK_URL, '_blank', 'noopener,noreferrer');
             }
-
             if (epClickable.classList.contains('ep-card-new') && !target.closest('a, button')) {
                 const playLink = epClickable.querySelector('a.play-btn-new');
-                if (playLink && playLink.getAttribute('href')) {
-                    window.location.href = playLink.getAttribute('href');
-                }
+                if (playLink && playLink.getAttribute('href')) window.location.href = playLink.getAttribute('href');
             }
         }, true);
 
-        const AUDIO_LANG_ICON = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;">
-            <path d="M5 8l6 6"/>
-            <path d="M4 14l6-6 2-3"/>
-            <path d="M2 5h12"/>
-            <path d="M7 2h1"/>
-            <path d="M22 22l-5-10-5 10"/>
-            <path d="M14 18h6"/>
-        </svg>`;
+        const AUDIO_LANG_ICON = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>`;
 
         window.triggerAdAndReport = function() {
             const adsterraDirectLink = "https://directyp.org/4/d2b39fbde15d7b68b44abb33ed83e114"; 
@@ -592,20 +580,11 @@
         const metaData = document.getElementById('animeMetaData');
         if (!metaData) return;
 
-        const animeData = {
-            id: metaData.dataset.id,
-            title: metaData.dataset.title,
-            image: metaData.dataset.image
-        };
-
+        const animeData = { id: metaData.dataset.id, title: metaData.dataset.title, image: metaData.dataset.image };
         const epNumFromUrl = metaData.dataset.epNum || '1';
         const nextEpNum = metaData.dataset.nextEp || '';
         const epPageUrl = (metaData.dataset.epUrl || '').trim();
-        const currentEp = {
-            title: metaData.dataset.epTitle,
-            num: epNumFromUrl
-        };
-
+        const currentEp = { title: metaData.dataset.epTitle, num: epNumFromUrl };
         const animeId = metaData.dataset.id;
         const currentSeason = metaData.dataset.season;
         const animeGenres = metaData.dataset.genres;
@@ -629,89 +608,46 @@
 
         function showPlayerError(artBox, message) {
             clearM3u8RefreshTimer();
-            if (activeArtPlayer) {
-                activeArtPlayer.destroy(false);
-                activeArtPlayer = null;
-            }
+            if (activeArtPlayer) { activeArtPlayer.destroy(false); activeArtPlayer = null; }
             artBox.style.display = 'block';
-            artBox.innerHTML = `
-                <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0f19;color:#fff;gap:10px;padding:16px;text-align:center;font-size:14px;">
-                    <i class="fas fa-exclamation-circle" style="font-size:28px;color:#f87171;"></i>
-                    <span style="color:#fca5a5;font-weight:600;max-width:90%;">${message}</span>
-                </div>
-            `;
+            artBox.innerHTML = `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0f19;color:#fff;gap:10px;padding:16px;text-align:center;font-size:14px;"><i class="fas fa-exclamation-circle" style="font-size:28px;color:#f87171;"></i><span style="color:#fca5a5;font-weight:600;max-width:90%;">${message}</span></div>`;
         }
 
         function setAudioLanguageButton(art, selectorList, onSelectHandler) {
             if (!art || !selectorList || selectorList.length === 0) return;
-            try {
-                if (art.controls['audio-lang']) {
-                    art.controls.remove('audio-lang');
-                }
-            } catch (_) {}
-
+            try { if (art.controls['audio-lang']) art.controls.remove('audio-lang'); } catch (_) {}
             art.controls.add({
-                name: 'audio-lang',
-                position: 'right',
-                index: 35,
-                html: AUDIO_LANG_ICON,
-                tooltip: 'Audio Language',
+                name: 'audio-lang', position: 'right', index: 35, html: AUDIO_LANG_ICON, tooltip: 'Audio Language',
                 selector: selectorList,
-                onSelect: function (item) {
-                    if (typeof onSelectHandler === 'function') {
-                        onSelectHandler(item);
-                    }
-                    return AUDIO_LANG_ICON;
-                },
+                onSelect: function (item) { if (typeof onSelectHandler === 'function') onSelectHandler(item); return AUDIO_LANG_ICON; },
             });
         }
 
         function attachInsideDoubleTap(art, container) {
-            let lastTapTime = 0;
-            let lastTapX = 0;
-            let badgeTimer = null;
-
+            let lastTapTime = 0, lastTapX = 0, badgeTimer = null;
             const badge = document.createElement('div');
             badge.className = 'yt-dtap-badge';
             container.appendChild(badge);
-
             function showBadge(text, zone) {
                 badge.textContent = text;
                 badge.classList.remove('left', 'center', 'right');
                 badge.classList.add(zone, 'show');
                 clearTimeout(badgeTimer);
-                badgeTimer = setTimeout(() => {
-                    badge.classList.remove('show');
-                }, 550);
+                badgeTimer = setTimeout(() => { badge.classList.remove('show'); }, 550);
             }
-
             container.addEventListener('pointerup', (e) => {
-                if (e.target.closest('.art-controls, .art-setting, .art-layer, .skip-song-floating, button')) {
-                    return;
-                }
+                if (e.target.closest('.art-controls, .art-setting, .art-layer, .skip-song-floating, button')) return;
                 const rect = container.getBoundingClientRect();
                 const x = e.clientX - rect.left;
                 const now = Date.now();
                 const isDoubleTap = (now - lastTapTime < 300) && (Math.abs(x - lastTapX) < 90);
-
                 if (isDoubleTap) {
                     const ratio = x / rect.width;
-                    if (ratio < 0.35) {
-                        art.seek = Math.max(0, art.currentTime - 10);
-                        showBadge('⏪ -10s', 'left');
-                    } else if (ratio > 0.65) {
-                        const maxDur = art.duration > 0 ? art.duration : art.currentTime + 10;
-                        art.seek = Math.min(maxDur, art.currentTime + 10);
-                        showBadge('⏩ +10s', 'right');
-                    } else {
-                        art.toggle();
-                        showBadge(art.playing ? '⏸ Pause' : '▶ Play', 'center');
-                    }
+                    if (ratio < 0.35) { art.seek = Math.max(0, art.currentTime - 10); showBadge('⏪ -10s', 'left'); }
+                    else if (ratio > 0.65) { const maxDur = art.duration > 0 ? art.duration : art.currentTime + 10; art.seek = Math.min(maxDur, art.currentTime + 10); showBadge('⏩ +10s', 'right'); }
+                    else { art.toggle(); showBadge(art.playing ? '⏸ Pause' : '▶ Play', 'center'); }
                     lastTapTime = 0;
-                } else {
-                    lastTapTime = now;
-                    lastTapX = x;
-                }
+                } else { lastTapTime = now; lastTapX = x; }
             });
         }
 
@@ -725,15 +661,11 @@
 
             const workerAudioTracks = Array.isArray(streamData.audio_tracks) ? streamData.audio_tracks : [];
             const prefLang = (localStorage.getItem('animeNestPrefAudio') || '').toLowerCase();
-
             let initialStreamUrl = buildManifestUrl(streamData.m3u8_url, streamData);
             let defaultWorkerIdx = 0;
-
             if (workerAudioTracks.length > 1) {
                 if (prefLang) {
-                    const matched = workerAudioTracks.findIndex(t =>
-                        (t.name || '').toLowerCase().includes(prefLang)
-                    );
+                    const matched = workerAudioTracks.findIndex(t => (t.name || '').toLowerCase().includes(prefLang));
                     if (matched !== -1) defaultWorkerIdx = matched;
                 }
                 if (workerAudioTracks[defaultWorkerIdx] && workerAudioTracks[defaultWorkerIdx].url) {
@@ -743,40 +675,27 @@
 
             let pendingSeekTime = 0;
             let pendingAutoPlay = true;
-
             artBox.innerHTML = '';
 
             const ts = streamData.timestamps || {};
             const hasCustomEd = ts.outro_start !== undefined || ts.ed_start !== undefined;
-
             const opStart = Number(ts.intro_start ?? ts.op_start ?? 0);
             const opEnd = Number(ts.intro_end ?? ts.op_end ?? 90);
             const edStartRaw = Number(ts.outro_start ?? ts.ed_start ?? -1);
             const edEndRaw = Number(ts.outro_end ?? ts.ed_end ?? -1);
 
             let autoSkipSongs = localStorage.getItem('animeNestAutoSkipSongs') === '1';
-
             const skipSongBtn = document.createElement('button');
             skipSongBtn.className = 'skip-song-floating';
             artBox.appendChild(skipSongBtn);
-
             let activeSkipTarget = null;
 
             function getActiveSongSkip(curTime, duration) {
-                if (opEnd > opStart && curTime >= opStart && curTime < opEnd) {
-                    return { label: 'Skip OP', targetTime: opEnd, notice: '⏭️ Opening Song Skipped' };
-                }
-                let edStart = edStartRaw;
-                let edEnd = edEndRaw;
-                if (!hasCustomEd && duration > 150) {
-                    edStart = Math.max(opEnd + 10, duration - 90);
-                    edEnd = duration;
-                } else if (hasCustomEd && edStart >= 0 && (edEnd <= edStart) && duration > edStart) {
-                    edEnd = duration;
-                }
-                if (edStart >= 0 && edEnd > edStart && curTime >= edStart && curTime < edEnd) {
-                    return { label: 'Skip ED', targetTime: edEnd, notice: '⏭️ Ending Song Skipped' };
-                }
+                if (opEnd > opStart && curTime >= opStart && curTime < opEnd) return { label: 'Skip OP', targetTime: opEnd, notice: '⏭️ Opening Song Skipped' };
+                let edStart = edStartRaw, edEnd = edEndRaw;
+                if (!hasCustomEd && duration > 150) { edStart = Math.max(opEnd + 10, duration - 90); edEnd = duration; }
+                else if (hasCustomEd && edStart >= 0 && (edEnd <= edStart) && duration > edStart) { edEnd = duration; }
+                if (edStart >= 0 && edEnd > edStart && curTime >= edStart && curTime < edEnd) return { label: 'Skip ED', targetTime: edEnd, notice: '⏭️ Ending Song Skipped' };
                 return null;
             }
 
@@ -789,19 +708,10 @@
                 if (tracks.length > 1) {
                     let matchedIdx = hls.audioTrack >= 0 ? hls.audioTrack : 0;
                     if (prefLang) {
-                        const found = tracks.findIndex(t =>
-                            ((t.name || '') + ' ' + (t.lang || '')).toLowerCase().includes(prefLang)
-                        );
-                        if (found !== -1) {
-                            hls.audioTrack = found;
-                            matchedIdx = found;
-                        }
+                        const found = tracks.findIndex(t => ((t.name || '') + ' ' + (t.lang || '')).toLowerCase().includes(prefLang));
+                        if (found !== -1) { hls.audioTrack = found; matchedIdx = found; }
                     }
-                    const audios = tracks.map((track, idx) => ({
-                        default: idx === matchedIdx,
-                        html: track.name || track.lang || `Audio ${idx + 1}`,
-                        trackId: idx,
-                    }));
+                    const audios = tracks.map((track, idx) => ({ default: idx === matchedIdx, html: track.name || track.lang || `Audio ${idx + 1}`, trackId: idx }));
                     setAudioLanguageButton(art, audios, function (item) {
                         hls.audioTrack = item.trackId;
                         localStorage.setItem('animeNestPrefAudio', item.html.toLowerCase());
@@ -809,13 +719,7 @@
                     });
                 } else if (!art.controls['audio-lang']) {
                     const singleLabel = (tracks[0] && (tracks[0].name || tracks[0].lang)) || 'Default Audio';
-                    setAudioLanguageButton(
-                        art,
-                        [{ default: true, html: singleLabel }],
-                        function (item) {
-                            art.notice.show = `Audio: ${item.html}`;
-                        }
-                    );
+                    setAudioLanguageButton(art, [{ default: true, html: singleLabel }], function (item) { art.notice.show = `Audio: ${item.html}`; });
                 }
             }
 
@@ -841,72 +745,36 @@
                     pendingAutoPlay = videoEl ? !videoEl.paused : true;
                     art.switchUrl(nextManifestUrl);
                     art.notice.show = 'स्ट्रीम रिफ्रेश हो गया';
-                    if (hasStreamExpiryMeta(freshData)) {
-                        schedule60sEarlyRefresh(freshData);
-                    }
+                    if (hasStreamExpiryMeta(freshData)) schedule60sEarlyRefresh(freshData);
                 } catch (_) {
                     art.notice.show = 'स्ट्रीम रिफ्रेश नहीं हो पाया';
-                } finally {
-                    isRefreshingM3u8 = false;
-                }
+                } finally { isRefreshingM3u8 = false; }
             }
 
             activeArtPlayer = new Artplayer({
-                container: artBox,
-                url: initialStreamUrl,
-                type: 'm3u8',
-                poster: animeData.image,
-                autoplay: true,
-                setting: true,
-                playbackRate: false,
-                aspectRatio: false,
-                fullscreen: true,
-                fullscreenWeb: true,
-                pip: false,
-                fastForward: false,
-                lock: false,
-                theme: '#a855f7',
-                settings: [
-                    {
-                        html: 'Auto Skip OP/ED',
-                        switch: autoSkipSongs,
-                        onSwitch: function (item) {
-                            autoSkipSongs = !item.switch;
-                            localStorage.setItem('animeNestAutoSkipSongs', autoSkipSongs ? '1' : '0');
-                            return autoSkipSongs;
-                        },
+                container: artBox, url: initialStreamUrl, type: 'm3u8', poster: animeData.image,
+                autoplay: true, setting: true, playbackRate: false, aspectRatio: false,
+                fullscreen: true, fullscreenWeb: true, pip: false, fastForward: false, lock: false, theme: '#a855f7',
+                settings: [{
+                    html: 'Auto Skip OP/ED', switch: autoSkipSongs,
+                    onSwitch: function (item) {
+                        autoSkipSongs = !item.switch;
+                        localStorage.setItem('animeNestAutoSkipSongs', autoSkipSongs ? '1' : '0');
+                        return autoSkipSongs;
                     },
-                ],
+                }],
                 customType: {
                     m3u8: function (video, url, art) {
                         if (Hls.isSupported()) {
-                            if (art.hls) {
-                                art.hls.destroy();
-                                art.hls = null;
-                            }
+                            if (art.hls) { art.hls.destroy(); art.hls = null; }
                             const hls = new Hls({
-                                maxBufferLength: 90,
-                                maxMaxBufferLength: 600,
-                                maxBufferSize: 100 * 1000 * 1000,
-                                maxBufferHole: 0.5,
-                                backBufferLength: 30,
-                                startLevel: -1,
-                                testBandwidth: true,
-                                startFragPrefetch: true,
-                                abrEwmaDefaultEstimate: 1000000,
-                                abrEwmaFastVoD: 3.0,
-                                abrEwmaSlowVoD: 9.0,
-                                abrBandWidthFactor: 0.7,
-                                abrBandWidthUpFactor: 0.7,
-                                manifestLoadingTimeOut: 20000,
-                                manifestLoadingMaxRetry: 4,
-                                levelLoadingMaxRetry: 4,
-                                fragLoadingMaxRetry: 8,
-                                fragLoadingRetryDelay: 500,
-                                fragLoadingMaxRetryTimeout: 30000,
-                                enableWorker: true,
-                                lowLatencyMode: false,
-                                progressive: false
+                                maxBufferLength: 90, maxMaxBufferLength: 600, maxBufferSize: 100 * 1000 * 1000,
+                                maxBufferHole: 0.5, backBufferLength: 30, startLevel: -1, testBandwidth: true,
+                                startFragPrefetch: true, abrEwmaDefaultEstimate: 1000000, abrEwmaFastVoD: 3.0, abrEwmaSlowVoD: 9.0,
+                                abrBandWidthFactor: 0.7, abrBandWidthUpFactor: 0.7, manifestLoadingTimeOut: 20000,
+                                manifestLoadingMaxRetry: 4, levelLoadingMaxRetry: 4, fragLoadingMaxRetry: 8,
+                                fragLoadingRetryDelay: 500, fragLoadingMaxRetryTimeout: 30000, enableWorker: true,
+                                lowLatencyMode: false, progressive: false
                             });
                             hls.loadSource(url);
                             hls.attachMedia(video);
@@ -926,64 +794,37 @@
                                         art._netRetryCount++;
                                         try {
                                             art.notice.show = 'नेटवर्क स्लो है, दोबारा कोशिश कर रहे हैं...';
-                                            setTimeout(() => {
-                                                try { hls.startLoad(); } catch (_) {}
-                                            }, 700);
+                                            setTimeout(() => { try { hls.startLoad(); } catch (_) {} }, 700);
                                         } catch (_) {}
                                     }
                                     return;
                                 }
-                                if (errData.type === Hls.ErrorTypes.MEDIA_ERROR) {
-                                    try { hls.recoverMediaError(); } catch (_) {}
-                                    return;
-                                }
+                                if (errData.type === Hls.ErrorTypes.MEDIA_ERROR) { try { hls.recoverMediaError(); } catch (_) {} return; }
                                 const codeStr = errData.response ? ` (HTTP ${errData.response.code})` : '';
                                 showPlayerError(artBox, `वीडियो स्ट्रीम लोड नहीं हो सकी: ${errData.details}${codeStr}`);
                             });
 
-                            hls.on(Hls.Events.FRAG_LOADED, function () {
-                                art._netRetryCount = 0;
-                            });
-
-                            hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, function () {
-                                syncHlsAudioTracks(hls, art);
-                            });
-
+                            hls.on(Hls.Events.FRAG_LOADED, function () { art._netRetryCount = 0; });
+                            hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, function () { syncHlsAudioTracks(hls, art); });
                             hls.on(Hls.Events.MANIFEST_PARSED, function () {
                                 if (pendingSeekTime > 0) {
-                                    video.currentTime = pendingSeekTime;
-                                    pendingSeekTime = 0;
+                                    video.currentTime = pendingSeekTime; pendingSeekTime = 0;
                                     if (pendingAutoPlay) video.play().catch(() => {});
                                 }
                                 if (hls.levels && hls.levels.length > 1) {
-                                    const qualities = hls.levels.map((lvl, idx) => ({
-                                        html: lvl.height ? `${lvl.height}p` : `Level ${idx + 1}`,
-                                        level: idx,
-                                    }));
+                                    const qualities = hls.levels.map((lvl, idx) => ({ html: lvl.height ? `${lvl.height}p` : `Level ${idx + 1}`, level: idx }));
                                     qualities.unshift({ default: true, html: 'Auto', level: -1 });
                                     try { art.setting.remove('quality'); } catch (_) {}
                                     art.setting.add({
-                                        name: 'quality',
-                                        html: 'Quality',
-                                        tooltip: 'Auto',
-                                        selector: qualities,
+                                        name: 'quality', html: 'Quality', tooltip: 'Auto', selector: qualities,
                                         onSelect: function (item) {
                                             const targetLevel = item.level;
                                             const curTime = video.currentTime;
                                             const wasPlaying = !video.paused;
-
-                                            if (targetLevel === -1) {
-                                                hls.currentLevel = -1;
-                                                hls.loadLevel = -1;
-                                                art.notice.show = 'Quality: Auto';
-                                            } else {
-                                                hls.currentLevel = targetLevel;
-                                                hls.loadLevel = targetLevel;
-                                                try {
-                                                    hls.stopLoad();
-                                                    hls.startLoad(curTime);
-                                                    if (wasPlaying) video.play().catch(() => {});
-                                                } catch (_) {}
+                                            if (targetLevel === -1) { hls.currentLevel = -1; hls.loadLevel = -1; art.notice.show = 'Quality: Auto'; }
+                                            else {
+                                                hls.currentLevel = targetLevel; hls.loadLevel = targetLevel;
+                                                try { hls.stopLoad(); hls.startLoad(curTime); if (wasPlaying) video.play().catch(() => {}); } catch (_) {}
                                                 art.notice.show = `Quality: ${item.html}`;
                                             }
                                             return item.html;
@@ -1007,7 +848,6 @@
                     html: track.name || `Audio ${idx + 1}`,
                     streamUrl: buildManifestUrl(track.url, streamData),
                 }));
-
                 setAudioLanguageButton(activeArtPlayer, langSelector, function (item) {
                     pendingSeekTime = activeArtPlayer.currentTime;
                     pendingAutoPlay = activeArtPlayer.playing;
@@ -1028,10 +868,7 @@
             activeArtPlayer.on('video:timeupdate', () => {
                 const cur = activeArtPlayer.currentTime;
                 const dur = activeArtPlayer.duration || 0;
-                if (Math.abs(cur - lastSaved) >= 5) {
-                    lastSaved = cur;
-                    localStorage.setItem(resumeKey, String(cur));
-                }
+                if (Math.abs(cur - lastSaved) >= 5) { lastSaved = cur; localStorage.setItem(resumeKey, String(cur)); }
                 const songSkip = getActiveSongSkip(cur, dur);
                 activeSkipTarget = songSkip;
                 if (songSkip) {
@@ -1043,9 +880,7 @@
                         skipSongBtn.innerHTML = `<i class="fas fa-forward"></i> ${songSkip.label}`;
                         skipSongBtn.style.display = 'inline-flex';
                     }
-                } else {
-                    skipSongBtn.style.display = 'none';
-                }
+                } else { skipSongBtn.style.display = 'none'; }
             });
 
             skipSongBtn.onclick = () => {
@@ -1063,25 +898,17 @@
                 localStorage.removeItem(resumeKey);
                 if (nextEpNum) {
                     activeArtPlayer.notice.show = '⏭️ Next Episode 3 सेकंड में चल रहा है...';
-                    setTimeout(() => {
-                        window.location.href = `/watch/${animeId}/${currentSeason}/${nextEpNum}`;
-                    }, 3000);
+                    setTimeout(() => { window.location.href = `/watch/${animeId}/${currentSeason}/${nextEpNum}`; }, 3000);
                 }
             });
 
-            activeArtPlayer.on('destroy', () => {
-                clearM3u8RefreshTimer();
-            });
+            activeArtPlayer.on('destroy', () => { clearM3u8RefreshTimer(); });
 
             function schedule60sEarlyRefresh(dataObj) {
-                if (m3u8RefreshTimer) {
-                    clearTimeout(m3u8RefreshTimer);
-                    m3u8RefreshTimer = null;
-                }
+                if (m3u8RefreshTimer) { clearTimeout(m3u8RefreshTimer); m3u8RefreshTimer = null; }
                 const expiryMs = getStreamExpiryMs(dataObj);
                 const leadTimeMs = 60 * 1000;
                 const delayMs = Math.max(5000, (expiryMs - leadTimeMs) - Date.now());
-
                 m3u8RefreshTimer = setTimeout(async () => {
                     if (isRefreshingM3u8 || !activeArtPlayer) return;
                     isRefreshingM3u8 = true;
@@ -1089,7 +916,6 @@
                         const freshData = await fetchFreshStreamFromWorker();
                         if (!activeArtPlayer) return;
                         currentStreamData = freshData;
-
                         let targetRawM3u8 = freshData.m3u8_url;
                         const freshTracks = Array.isArray(freshData.audio_tracks) ? freshData.audio_tracks : [];
                         const activePref = (localStorage.getItem('animeNestPrefAudio') || '').toLowerCase();
@@ -1097,26 +923,20 @@
                             const matched = freshTracks.find(t => (t.name || '').toLowerCase().includes(activePref));
                             if (matched && matched.url) targetRawM3u8 = matched.url;
                         }
-
                         const nextManifestUrl = buildManifestUrl(targetRawM3u8, freshData);
                         pendingSeekTime = activeArtPlayer.currentTime || 0;
                         pendingAutoPlay = !activeArtPlayer.video.paused;
                         activeArtPlayer.switchUrl(nextManifestUrl);
                         schedule60sEarlyRefresh(freshData);
                     } catch (_) {
-                        m3u8RefreshTimer = setTimeout(() => {
-                            isRefreshingM3u8 = false;
-                            schedule60sEarlyRefresh(dataObj);
-                        }, 15000);
+                        m3u8RefreshTimer = setTimeout(() => { isRefreshingM3u8 = false; schedule60sEarlyRefresh(dataObj); }, 15000);
                         return;
                     }
                     isRefreshingM3u8 = false;
                 }, delayMs);
             }
 
-            if (hasStreamExpiryMeta(streamData)) {
-                schedule60sEarlyRefresh(streamData);
-            }
+            if (hasStreamExpiryMeta(streamData)) schedule60sEarlyRefresh(streamData);
         }
 
         window.changeServer = function(url, btn) {
@@ -1124,14 +944,10 @@
             const iframe = document.getElementById('videoIframe');
             const artBox = document.getElementById('artplayerContainer');
             const cleanUrl = (url || '').trim();
-
             highlightServerBtn(btn);
 
             if (/\.m3u8($|\?)/i.test(cleanUrl)) {
-                if (iframe) {
-                    iframe.src = 'about:blank';
-                    iframe.style.display = 'none';
-                }
+                if (iframe) { iframe.src = 'about:blank'; iframe.style.display = 'none'; }
                 if (artBox) {
                     artBox.style.display = 'block';
                     launchM3u8InArtPlayer(artBox, { m3u8_url: cleanUrl, embed_url: epPageUrl || cleanUrl }, epPageUrl || cleanUrl);
@@ -1139,18 +955,9 @@
                 return;
             }
 
-            if (activeArtPlayer) {
-                activeArtPlayer.destroy(false);
-                activeArtPlayer = null;
-            }
-            if (artBox) {
-                artBox.style.display = 'none';
-                artBox.innerHTML = '';
-            }
-            if (iframe) {
-                iframe.style.display = 'block';
-                iframe.src = cleanUrl;
-            }
+            if (activeArtPlayer) { activeArtPlayer.destroy(false); activeArtPlayer = null; }
+            if (artBox) { artBox.style.display = 'none'; artBox.innerHTML = ''; }
+            if (iframe) { iframe.style.display = 'block'; iframe.src = cleanUrl; }
         };
 
         window.activateServer3 = async function(btn) {
@@ -1158,53 +965,30 @@
             const iframe = document.getElementById('videoIframe');
             const artBox = document.getElementById('artplayerContainer');
             if (!artBox) return;
-
             highlightServerBtn(btn);
-
-            if (iframe) {
-                iframe.src = 'about:blank';
-                iframe.style.display = 'none';
-            }
-            if (activeArtPlayer) {
-                activeArtPlayer.destroy(false);
-                activeArtPlayer = null;
-            }
+            if (iframe) { iframe.src = 'about:blank'; iframe.style.display = 'none'; }
+            if (activeArtPlayer) { activeArtPlayer.destroy(false); activeArtPlayer = null; }
 
             artBox.style.display = 'block';
-            artBox.innerHTML = `
-                <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0f19;color:#e9d5ff;gap:10px;padding:16px;text-align:center;font-size:14px;">
-                    <i class="fas fa-spinner fa-spin" style="font-size:28px;color:#a855f7;"></i>
-                    <span style="color:#e9d5ff;font-weight:600;">⚡ Server 3 (Ad-Free) लोड हो रहा है...</span>
-                </div>
-            `;
+            artBox.innerHTML = `<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0f19;color:#e9d5ff;gap:10px;padding:16px;text-align:center;font-size:14px;"><i class="fas fa-spinner fa-spin" style="font-size:28px;color:#a855f7;"></i><span style="color:#e9d5ff;font-weight:600;">⚡ Server 3 (Ad-Free) लोड हो रहा है...</span></div>`;
 
             const rawSources = [];
             document.querySelectorAll('.server-btn[data-server-url]').forEach(el => {
                 const u = (el.getAttribute('data-server-url') || '').trim();
                 if (u && !rawSources.includes(u)) rawSources.push(u);
             });
-            if (epPageUrl && !rawSources.includes(epPageUrl)) {
-                rawSources.push(epPageUrl);
-            }
+            if (epPageUrl && !rawSources.includes(epPageUrl)) rawSources.push(epPageUrl);
 
             const isDirectHost = (u) => /rubystm|nuvorel|streamruby|rubyvid|ravok\.buzz/i.test(u);
-            const epSources = [
-                ...rawSources.filter(isDirectHost),
-                ...rawSources.filter(u => !isDirectHost(u))
-            ];
+            const epSources = [...rawSources.filter(isDirectHost), ...rawSources.filter(u => !isDirectHost(u))];
 
             try {
-                if (typeof Artplayer === 'undefined' || typeof Hls === 'undefined') {
-                    throw new Error('Player script load nahi hui. Page refresh karein.');
-                }
-
+                if (typeof Artplayer === 'undefined' || typeof Hls === 'undefined') throw new Error('Player script load nahi hui. Page refresh karein.');
                 const workerBase = CF_WORKER_URL.replace(/\/$/, '');
                 let data = null;
-
                 try {
                     const wRes = await fetch(`${workerBase}/extract`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
+                        method: 'POST', headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ urls: epSources })
                     });
                     const wJson = await wRes.json();
@@ -1213,33 +997,21 @@
 
                 if (!data) {
                     const res = await fetch('/api/stream', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
+                        method: 'POST', headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ urls: epSources })
                     });
                     const rawText = await res.text();
-                    try {
-                        data = JSON.parse(rawText);
-                    } catch (e) {
-                        throw new Error(`Server API error (${res.status})`);
-                    }
+                    try { data = JSON.parse(rawText); } catch (e) { throw new Error(`Server API error (${res.status})`); }
                 }
 
-                if (!data || !data.ok || !data.m3u8_url) {
-                    throw new Error((data && data.error) || 'Server 3 stream उपलब्ध नहीं है');
-                }
-
+                if (!data || !data.ok || !data.m3u8_url) throw new Error((data && data.error) || 'Server 3 stream उपलब्ध नहीं है');
                 launchM3u8InArtPlayer(artBox, data, epSources[0]);
-            } catch (err) {
-                showPlayerError(artBox, err.message);
-            }
+            } catch (err) { showPlayerError(artBox, err.message); }
         };
 
         const localGuestName = localStorage.getItem('animeNestUser') || "Guest" + Math.floor(Math.random() * 10000);
         const avatarEl = document.getElementById('currentUserAvatar');
-        if (avatarEl) {
-            avatarEl.src = `https://ui-avatars.com/api/?name=${localGuestName}&background=a855f7&color=fff`;
-        }
+        if (avatarEl) avatarEl.src = `https://ui-avatars.com/api/?name=${localGuestName}&background=a855f7&color=fff`;
 
         async function loadComments() {
             const list = document.getElementById('commentsList');
@@ -1280,17 +1052,13 @@
             btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
             try {
                 await fetch(`/api/comments/${animeId}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ text: text, username: localGuestName, avatar_color: 'a855f7' })
                 });
                 input.value = '';
                 await loadComments();
-            } catch(e) {
-                alert("Error posting comment!");
-            } finally {
-                btn.innerHTML = '<i class="fas fa-paper-plane"></i>';
-            }
+            } catch(e) { alert("Error posting comment!"); }
+            finally { btn.innerHTML = '<i class="fas fa-paper-plane"></i>'; }
         }
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -1298,33 +1066,23 @@
             const submitBtn = document.getElementById('commentSubmitBtn');
             const inputEl = document.getElementById('commentInput');
             if (submitBtn) submitBtn.addEventListener('click', submitComment);
-            if (inputEl) {
-                inputEl.addEventListener('keypress', (e) => {
-                    if(e.key === 'Enter') submitComment();
-                });
-            }
+            if (inputEl) inputEl.addEventListener('keypress', (e) => { if(e.key === 'Enter') submitComment(); });
         });
 
         window.toggleSeasonDropdown = function() {
             const menu = document.getElementById('season-dropdown-menu');
-            if (menu) {
-                menu.style.display = (menu.style.display === 'none' || menu.style.display === '') ? 'block' : 'none';
-            }
+            if (menu) menu.style.display = (menu.style.display === 'none' || menu.style.display === '') ? 'block' : 'none';
         };
 
         document.addEventListener('click', function(e) {
             const wrapper = document.getElementById('seasonWrapper');
             const menu = document.getElementById('season-dropdown-menu');
-            if (wrapper && menu && !wrapper.contains(e.target)) {
-                menu.style.display = 'none';
-            }
+            if (wrapper && menu && !wrapper.contains(e.target)) menu.style.display = 'none';
         });
 
         document.addEventListener('DOMContentLoaded', function() {
             const firstBtn = document.querySelector('.server-btn[data-server-url]');
-            if (firstBtn) {
-                highlightServerBtn(firstBtn);
-            }
+            if (firstBtn) highlightServerBtn(firstBtn);
         });
 
         window.switchTab = function(tabName, btn) {
@@ -1338,25 +1096,15 @@
         let watchlist = JSON.parse(localStorage.getItem('animeWatchlist')) || [];
         const wlBtn = document.getElementById('watchlist-btn');
         const inList = watchlist.some(item => item.id === animeData.id);
-        if (wlBtn && inList) {
-            wlBtn.innerHTML = '<i class="fas fa-check"></i> In My List';
-            wlBtn.classList.add('active');
-        }
+        if (wlBtn && inList) { wlBtn.innerHTML = '<i class="fas fa-check"></i> In My List'; wlBtn.classList.add('active'); }
 
         window.toggleWatchlist = function() {
             let list = JSON.parse(localStorage.getItem('animeWatchlist')) || [];
             const index = list.findIndex(item => item.id === animeData.id);
             const b = document.getElementById('watchlist-btn');
             if (!b) return;
-            if (index > -1) {
-                list.splice(index, 1);
-                b.innerHTML = '<i class="fas fa-plus"></i> My List';
-                b.classList.remove('active');
-            } else {
-                list.push({ id: animeData.id, title: animeData.title, image: animeData.image });
-                b.innerHTML = '<i class="fas fa-check"></i> In My List';
-                b.classList.add('active');
-            }
+            if (index > -1) { list.splice(index, 1); b.innerHTML = '<i class="fas fa-plus"></i> My List'; b.classList.remove('active'); }
+            else { list.push({ id: animeData.id, title: animeData.title, image: animeData.image }); b.innerHTML = '<i class="fas fa-check"></i> In My List'; b.classList.add('active'); }
             localStorage.setItem('animeWatchlist', JSON.stringify(list));
         };
 
@@ -1365,15 +1113,9 @@
         const starElements = document.querySelectorAll('#star-rating i');
 
         function renderStars(rating) {
-            starElements.forEach((s, i) => {
-                if (i < rating) s.className = 'fas fa-star';
-                else s.className = 'far fa-star';
-            });
+            starElements.forEach((s, i) => { if (i < rating) s.className = 'fas fa-star'; else s.className = 'far fa-star'; });
             const text = document.getElementById('rating-text');
-            if (text) {
-                if (rating > 0) text.innerText = 'You rated this ' + rating + '/5';
-                else text.innerText = 'Click on a star to rate';
-            }
+            if (text) { if (rating > 0) text.innerText = 'You rated this ' + rating + '/5'; else text.innerText = 'Click on a star to rate'; }
         }
         if(starElements.length > 0) {
             renderStars(currentRating);
@@ -1382,44 +1124,29 @@
                     const rating = parseInt(this.getAttribute('data-rating'));
                     ratings[animeData.id] = rating;
                     localStorage.setItem('animeRatings', JSON.stringify(ratings));
-                    currentRating = rating;
-                    renderStars(rating);
+                    currentRating = rating; renderStars(rating);
                 });
                 star.addEventListener('mouseover', function() {
                     const rating = parseInt(this.getAttribute('data-rating'));
-                    starElements.forEach((s, i) => {
-                        if (i < rating) s.className = 'fas fa-star';
-                        else s.className = 'far fa-star';
-                    });
+                    starElements.forEach((s, i) => { if (i < rating) s.className = 'fas fa-star'; else s.className = 'far fa-star'; });
                 });
             });
             const sr = document.getElementById('star-rating');
-            if (sr) {
-                sr.addEventListener('mouseleave', function() {
-                    renderStars(currentRating);
-                });
-            }
+            if (sr) sr.addEventListener('mouseleave', function() { renderStars(currentRating); });
         }
 
         if (animeGenres) {
             let userPrefs = JSON.parse(localStorage.getItem('userGenrePrefs')) || {};
             let genresArray = animeGenres.split('•').map(g => g.trim());
-            genresArray.forEach(genre => {
-                userPrefs[genre] = (userPrefs[genre] || 0) + 1;
-            });
+            genresArray.forEach(genre => { userPrefs[genre] = (userPrefs[genre] || 0) + 1; });
             localStorage.setItem('userGenrePrefs', JSON.stringify(userPrefs));
         }
 
         const currentEpData = { 
-            id: animeData.id, 
-            title: animeData.title, 
-            image: animeData.image,
-            season: currentSeason,
-            ep_num: currentEp.num,
-            ep_url: window.location.pathname, 
-            timestamp: new Date().getTime() 
+            id: animeData.id, title: animeData.title, image: animeData.image,
+            season: currentSeason, ep_num: currentEp.num,
+            ep_url: window.location.pathname, timestamp: new Date().getTime() 
         };
-        
         let animeHistory = JSON.parse(localStorage.getItem('animeHistory')) || [];
         animeHistory = animeHistory.filter(item => item.id !== currentEpData.id);
         animeHistory.unshift(currentEpData);
@@ -1430,7 +1157,6 @@
             const btn = document.getElementById('reportBrokenBtn');
             const statusMsg = document.getElementById('reportStatusMsg');
             if (!btn || !metaData) return;
-
             const cooldownKey = `report_cd_${metaData.dataset.id}_${metaData.dataset.season}_${metaData.dataset.epNum}`;
             const lastReport = parseInt(localStorage.getItem(cooldownKey) || '0', 10);
             const now = Date.now();
@@ -1438,8 +1164,7 @@
 
             if (now - lastReport < fiveMins) {
                 const minsLeft = Math.ceil((fiveMins - (now - lastReport)) / 60000);
-                statusMsg.style.display = 'block';
-                statusMsg.style.color = '#fbbf24';
+                statusMsg.style.display = 'block'; statusMsg.style.color = '#fbbf24';
                 statusMsg.textContent = `⏳ Report already sent! Please wait ${minsLeft} min(s).`;
                 return;
             }
@@ -1449,13 +1174,10 @@
 
             try {
                 const res = await fetch('/api/telegram-alert', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        type: 'broken_video',
-                        title: metaData.dataset.title,
-                        season: metaData.dataset.season,
-                        episode: metaData.dataset.epNum,
+                        type: 'broken_video', title: metaData.dataset.title,
+                        season: metaData.dataset.season, episode: metaData.dataset.epNum,
                         url: window.location.href
                     })
                 });
@@ -1463,20 +1185,15 @@
                 if (data.ok) {
                     localStorage.setItem(cooldownKey, String(now));
                     btn.innerHTML = '<i class="fas fa-check"></i> Reported';
-                    btn.style.background = 'rgba(34, 197, 94, 0.15)';
-                    btn.style.color = '#4ade80';
+                    btn.style.background = 'rgba(34, 197, 94, 0.15)'; btn.style.color = '#4ade80';
                     btn.style.borderColor = 'rgba(34, 197, 94, 0.4)';
-                    statusMsg.style.display = 'block';
-                    statusMsg.style.color = '#4ade80';
+                    statusMsg.style.display = 'block'; statusMsg.style.color = '#4ade80';
                     statusMsg.textContent = '✅ Thanks! Report sent to Admin.';
-                } else {
-                    throw new Error(data.error || 'Failed');
-                }
+                } else throw new Error(data.error || 'Failed');
             } catch (err) {
                 btn.disabled = false;
                 btn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Video not working? Report';
-                statusMsg.style.display = 'block';
-                statusMsg.style.color = '#f87171';
+                statusMsg.style.display = 'block'; statusMsg.style.color = '#f87171';
                 statusMsg.textContent = '❌ Failed to send report. Try again.';
             }
         };
