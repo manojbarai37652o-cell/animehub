@@ -1,18 +1,56 @@
 {% extends 'base.html' %}
 
-{% set seo_season_num = current_season.season_number if current_season else 1 %}
+{% set cur_season_num = current_season.season_number if current_season else 1 %}
 {% set seo_ep_obj_num = (current_ep.ep_num if current_ep and current_ep.ep_num else '')|string|trim %}
 {% set seo_ep_raw_title = (current_ep.title or '')|string %}
 {% set seo_ep_x_parts = seo_ep_raw_title.split('x') %}
 {% set seo_ep_x_sub = (seo_ep_x_parts[1]|trim) if (seo_ep_x_parts|length == 2) else '' %}
 {% set seo_ep_parsed_num = seo_ep_x_sub if ('x' in seo_ep_raw_title and seo_ep_x_sub.isdigit()) else '' %}
 {% set seo_active_ep = ep_number if ep_number is not none else (seo_ep_obj_num if seo_ep_obj_num else (seo_ep_parsed_num if seo_ep_parsed_num else 1)) %}
+
+{# 🛠️ NEW: हर सीज़न के continuous (global) एपिसोड नंबर और range निकालो #}
+{% set off_ns = namespace(running_max=0, cur_offset=0, cur_g_min=0, cur_g_max=0) %}
+{% for season in seasons|sort(attribute='season_number') %}
+    {% set s_ns = namespace(raw_min=999999, raw_max=0, count=0) %}
+    {% for ep in season.episodes %}
+        {% set n_str = (ep.ep_num|string|trim) if (ep.ep_num is defined and ep.ep_num) else '' %}
+        {% if not n_str.isdigit() %}
+            {% set rt = (ep.title or '')|string %}
+            {% set xp = rt.split('x') %}
+            {% if xp|length == 2 and xp[1]|trim|string|int > 0 %}
+                {% set n_str = xp[1]|trim %}
+            {% else %}
+                {% set n_str = loop.index|string %}
+            {% endif %}
+        {% endif %}
+        {% set n = n_str|int %}
+        {% if n > 0 %}
+            {% if n < s_ns.raw_min %}{% set s_ns.raw_min = n %}{% endif %}
+            {% if n > s_ns.raw_max %}{% set s_ns.raw_max = n %}{% endif %}
+        {% endif %}
+        {% set s_ns.count = s_ns.count + 1 %}
+    {% endfor %}
+    {% set is_reset = (off_ns.running_max > 0 and s_ns.raw_min <= off_ns.running_max and s_ns.raw_max <= s_ns.count + 2) %}
+    {% set this_offset = off_ns.running_max if is_reset else 0 %}
+    {% set g_min = (s_ns.raw_min + this_offset) if s_ns.raw_min < 999999 else 0 %}
+    {% set g_max = (s_ns.raw_max + this_offset) if s_ns.raw_max > 0 else 0 %}
+    {% if cur_season_num is defined and cur_season_num|string == season.season_number|string %}
+        {% set off_ns.cur_offset = this_offset %}
+        {% set off_ns.cur_g_min = g_min %}
+        {% set off_ns.cur_g_max = g_max %}
+    {% endif %}
+    {% if g_max > off_ns.running_max %}{% set off_ns.running_max = g_max %}{% endif %}
+{% endfor %}
+
+{% set display_active_ep = (seo_active_ep|string|trim|int) + off_ns.cur_offset %}
+{% if display_active_ep < 1 %}{% set display_active_ep = 1 %}{% endif %}
+
 {% set seo_clean_desc = (description or '')|striptags|trim %}
 
-{% block title %}{{ anime.title }} Season {{ seo_season_num }} Episode {{ seo_active_ep }} Hindi Dub & English Sub - AnimeNest{% endblock %}
-{% block description %}{% if seo_clean_desc and seo_clean_desc != 'No description available.' and seo_clean_desc|length > 40 %}{{ seo_clean_desc|truncate(95, True, '') }} — {% endif %}Watch {{ anime.title }} Season {{ seo_season_num }} Episode {{ seo_active_ep }} online free in HD on AnimeNest with Hindi Dub, English Sub and multi-audio support.{% endblock %}
-{% block og_title %}{{ anime.title }} Season {{ seo_season_num }} Episode {{ seo_active_ep }} - Watch Online Free | AnimeNest{% endblock %}
-{% block og_description %}{% if seo_clean_desc and seo_clean_desc != 'No description available.' %}{{ seo_clean_desc|truncate(140, True, '') }}{% else %}Watch {{ anime.title }} Season {{ seo_season_num }} Episode {{ seo_active_ep }} online free in Hindi Dub & English Sub HD on AnimeNest.{% endif %}{% endblock %}
+{% block title %}{{ anime.title }} Season {{ cur_season_num }} Episode {{ display_active_ep }} Hindi Dub & English Sub - AnimeNest{% endblock %}
+{% block description %}{% if seo_clean_desc and seo_clean_desc != 'No description available.' and seo_clean_desc|length > 40 %}{{ seo_clean_desc|truncate(95, True, '') }} — {% endif %}Watch {{ anime.title }} Season {{ cur_season_num }} Episode {{ display_active_ep }} online free in HD on AnimeNest with Hindi Dub, English Sub and multi-audio support.{% endblock %}
+{% block og_title %}{{ anime.title }} Season {{ cur_season_num }} Episode {{ display_active_ep }} - Watch Online Free | AnimeNest{% endblock %}
+{% block og_description %}{% if seo_clean_desc and seo_clean_desc != 'No description available.' %}{{ seo_clean_desc|truncate(140, True, '') }}{% else %}Watch {{ anime.title }} Season {{ cur_season_num }} Episode {{ display_active_ep }} online free in Hindi Dub & English Sub HD on AnimeNest.{% endif %}{% endblock %}
 
 {% block head %}
 <meta name="referrer" content="no-referrer">
@@ -105,12 +143,11 @@
     }
 </style>
 
-{% set cur_season_num = current_season.season_number if current_season else 1 %}
 {% set cur_ep_raw_title = (current_ep.title or '')|string %}
 {% set cur_ep_x_parts = cur_ep_raw_title.split('x') %}
 {% set cur_ep_x_sub = (cur_ep_x_parts[1]|trim) if (cur_ep_x_parts|length == 2) else '' %}
 {% set cur_ep_parsed_num = cur_ep_x_sub if ('x' in cur_ep_raw_title and cur_ep_x_sub.isdigit()) else '' %}
-{% set active_ep_num = ep_number if ep_number is not none else (current_ep.ep_num if current_ep and current_ep.ep_num else (cur_ep_parsed_num if cur_ep_parsed_num else 1)) %}
+{% set active_ep_num = display_active_ep %}
 
 <div class="watch-page">
 
@@ -119,10 +156,10 @@
          data-title="{{ anime.title }}"
          data-image="{{ anime.image }}"
          data-genres="{{ genres_text }}" 
-         data-ep-title="{{ current_ep.title if current_ep and current_ep.title else 'Episode ' ~ active_ep_num }}"
+         data-ep-title="{{ current_ep.title if current_ep and current_ep.title else 'Episode ' ~ display_active_ep }}"
          data-ep-url="{{ current_ep.url if current_ep and current_ep.url else '' }}"
          data-season="{{ cur_season_num }}"
-         data-ep-num="{{ active_ep_num }}"
+         data-ep-num="{{ display_active_ep }}"
          data-next-ep="{{ next_ep_num if next_ep_num is not none else '' }}">
     </div>
 
@@ -143,7 +180,7 @@
         </div>
         <div class="video-info-bar">
             <span class="video-info-title">{{ anime.title }}</span>
-            <span class="video-info-meta">Season {{ cur_season_num }} • Episode {{ active_ep_num }}</span>
+            <span class="video-info-meta">Season {{ cur_season_num }} • Episode {{ display_active_ep }}</span>
         </div>
     </div>
 
@@ -225,18 +262,56 @@
                 <span>Season {{ cur_season_num }}</span>
                 <i class="fas fa-chevron-down"></i>
             </button>
-            <span class="total-eps-label">Total {{ current_season.episodes|length if current_season else 0 }} Episodes</span>
+            <span class="total-eps-label">
+                {% if off_ns.cur_g_min > 0 and off_ns.cur_g_max >= off_ns.cur_g_min %}
+                    {% if off_ns.cur_g_min == off_ns.cur_g_max %}Ep {{ off_ns.cur_g_min }}{% else %}Ep {{ off_ns.cur_g_min }} - {{ off_ns.cur_g_max }}{% endif %}
+                {% else %}
+                    Total {{ current_season.episodes|length if current_season else 0 }} Episodes
+                {% endif %}
+            </span>
             
             <div id="season-dropdown-menu" class="season-dropdown-menu" style="display: none;">
                 <div class="dropdown-header">
                     <i class="fas fa-layer-group"></i> Select Season
                 </div>
-                {% for season in seasons %}
+                {# 🛠️ Season dropdown: har season ke aage continuous episode range #}
+                {% set dd_ns = namespace(running_max=0) %}
+                {% for season in seasons|sort(attribute='season_number') %}
+                    {% set dd_s_ns = namespace(raw_min=999999, raw_max=0, count=0) %}
+                    {% for ep in season.episodes %}
+                        {% set n_str = (ep.ep_num|string|trim) if (ep.ep_num is defined and ep.ep_num) else '' %}
+                        {% if not n_str.isdigit() %}
+                            {% set rt = (ep.title or '')|string %}
+                            {% set xp = rt.split('x') %}
+                            {% if xp|length == 2 and xp[1]|trim|string|int > 0 %}
+                                {% set n_str = xp[1]|trim %}
+                            {% else %}
+                                {% set n_str = loop.index|string %}
+                            {% endif %}
+                        {% endif %}
+                        {% set n = n_str|int %}
+                        {% if n > 0 %}
+                            {% if n < dd_s_ns.raw_min %}{% set dd_s_ns.raw_min = n %}{% endif %}
+                            {% if n > dd_s_ns.raw_max %}{% set dd_s_ns.raw_max = n %}{% endif %}
+                        {% endif %}
+                        {% set dd_s_ns.count = dd_s_ns.count + 1 %}
+                    {% endfor %}
+                    {% set dd_is_reset = (dd_ns.running_max > 0 and dd_s_ns.raw_min <= dd_ns.running_max and dd_s_ns.raw_max <= dd_s_ns.count + 2) %}
+                    {% set dd_off = dd_ns.running_max if dd_is_reset else 0 %}
+                    {% set dd_g_min = (dd_s_ns.raw_min + dd_off) if dd_s_ns.raw_min < 999999 else 0 %}
+                    {% set dd_g_max = (dd_s_ns.raw_max + dd_off) if dd_s_ns.raw_max > 0 else 0 %}
+                    {% if dd_g_max > dd_ns.running_max %}{% set dd_ns.running_max = dd_g_max %}{% endif %}
                 <a href="/watch/{{ anime.id }}/{{ season.season_number }}" class="season-option">
                     <img src="{{ anime.image }}" alt="Season {{ season.season_number }}" class="season-thumb">
                     <div class="season-option-info">
                         <strong>Season {{ season.season_number }}</strong>
-                        <span>{{ season.episodes|length }} Episodes</span>
+                        <span>
+                            {% if dd_g_min > 0 and dd_g_max >= dd_g_min %}
+                                {% if dd_g_min == dd_g_max %}Ep {{ dd_g_min }}{% else %}Ep {{ dd_g_min }} - {{ dd_g_max }}{% endif %}
+                            {% else %}
+                                {{ season.episodes|length }} Episodes
+                            {% endif %}
+                        </span>
                     </div>
                     {% if cur_season_num|string == season.season_number|string %}
                     <i class="fas fa-check check-icon"></i>
@@ -255,9 +330,14 @@
             {% set x_parts = raw_title.split('x') %}
             {% set x_sub = (x_parts[1]|trim) if (x_parts|length == 2) else '' %}
             {% set parsed_x_num = x_sub if ('x' in raw_title and x_sub.isdigit()) else '' %}
-            {% set target_ep_num = episode.ep_num if episode.ep_num else (parsed_x_num if parsed_x_num else ep_index_num) %}
-            {% set display_ep_label = parsed_x_num if parsed_x_num else (episode.ep_num if episode.ep_num else ep_index_num) %}
-            {% set is_current_ep = (active_ep_num|string == target_ep_num|string) or (current_ep and current_ep.url and episode.url and current_ep.url == episode.url) %}
+            {# raw (local/DB) episode number for URL lookup #}
+            {% set raw_ep_num_str = (episode.ep_num|string|trim) if (episode.ep_num is defined and episode.ep_num) else (parsed_x_num if parsed_x_num else ep_index_num|string) %}
+            {# global continuous number for display #}
+            {% set global_ep_num = (raw_ep_num_str|int) + off_ns.cur_offset %}
+            {% if global_ep_num < 1 %}{% set global_ep_num = ep_index_num %}{% endif %}
+            {% set target_ep_num = raw_ep_num_str %}
+            {% set display_ep_label = global_ep_num %}
+            {% set is_current_ep = (display_active_ep|string == global_ep_num|string) or (current_ep and current_ep.url and episode.url and current_ep.url == episode.url) %}
             
             <div class="ep-card-new {% if is_current_ep %}active{% endif %}">
                 <div class="ep-thumb-new">
@@ -307,7 +387,7 @@
             <span class="nav-btn-bottom disabled">« Previous</span>
             {% endif %}
 
-            <span class="current-ep-label">Episode {{ active_ep_num }}</span>
+            <span class="current-ep-label">Episode {{ display_active_ep }}</span>
 
             {% if resolved_next_ep %}
             <a href="/watch/{{ anime.id }}/{{ cur_season_num }}/{{ resolved_next_ep }}" class="nav-btn-bottom">Next »</a>
@@ -428,11 +508,9 @@
                     if (pMs > now) return pMs;
                 }
             } catch (_) {}
-            // 🛠️ FIX: pehle 300s (5 min) tha -> har 4 min me bekar refresh/stall.
             return now + 3600 * 1000;
         }
 
-        // 🛠️ NEW: expiry meta hai ya nahi — tabhi refresh schedule karo
         function hasStreamExpiryMeta(data) {
             if (!data) return false;
             if (data.expires_at || Number(data.expires_in) > 0) return true;
@@ -741,7 +819,6 @@
                 }
             }
 
-            // 🛠️ NEW: auto recovery — 401/403/410 ya 2 retry fail par Worker se fresh stream leke continue
             let lastRecoveryTs = 0;
             async function recoverStream(art, videoEl) {
                 if (isRefreshingM3u8) return;
@@ -808,7 +885,6 @@
                                 art.hls = null;
                             }
                             const hls = new Hls({
-                                // 🛠️ FIX: bada buffer, tez ABR ramp-up (smooth streaming)
                                 maxBufferLength: 90,
                                 maxMaxBufferLength: 600,
                                 maxBufferSize: 100 * 1000 * 1000,
@@ -997,7 +1073,6 @@
                 clearM3u8RefreshTimer();
             });
 
-            // 🔄 60-SECOND EARLY REFRESH FOR M3U8 STREAM FROM CLOUDFLARE WORKER
             function schedule60sEarlyRefresh(dataObj) {
                 if (m3u8RefreshTimer) {
                     clearTimeout(m3u8RefreshTimer);
@@ -1039,7 +1114,6 @@
                 }, delayMs);
             }
 
-            // 🛠️ FIX: sirf tab schedule karo jab sach me expiry meta ho
             if (hasStreamExpiryMeta(streamData)) {
                 schedule60sEarlyRefresh(streamData);
             }
