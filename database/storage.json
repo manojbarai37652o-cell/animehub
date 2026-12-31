@@ -429071,6 +429071,18 @@
                                     "url": "https://ravok.buzz/video/e082709f3e06a243b4722c670f8edcdf"
                                 }
                             ]
+                        },
+                        {
+                            "title": "2x10",
+                            "ep_num": "10",
+                            "url": "https://animesalt.pw/episode/the-detective-is-already-dead-2x10/",
+                            "video_url": "https://ravok.buzz/video/ef9ffa986fa98b2485fe6b57ac0c6b1b",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://ravok.buzz/video/ef9ffa986fa98b2485fe6b57ac0c6b1b"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -429356,6 +429368,18 @@
                         {
                             "name": "Server 2",
                             "url": "https://animesalt.cx/wp-content/themes/torofilm/public/plyr/player.php?data=W3sibGFuZ3VhZ2UiOiJIaW5kaSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvN3B4dDcwUkJnIn0seyJsYW5ndWFnZSI6IkVuZ2xpc2giLCJsaW5rIjoiaHR0cHM6XC9cL3BsYXllci5hYnlzc3BsYXllci5jb21cL1p0UjFYLXRpeiJ9LHsibGFuZ3VhZ2UiOiJKYXBhbmVzZSIsImxpbmsiOiJodHRwczpcL1wvcGxheWVyLmFieXNzcGxheWVyLmNvbVwvQ2xrbVZFaWxTIn1d"
+                        }
+                    ]
+                },
+                {
+                    "title": "2x10",
+                    "ep_num": "10",
+                    "url": "https://animesalt.pw/episode/the-detective-is-already-dead-2x10/",
+                    "video_url": "https://ravok.buzz/video/ef9ffa986fa98b2485fe6b57ac0c6b1b",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://ravok.buzz/video/ef9ffa986fa98b2485fe6b57ac0c6b1b"
                         }
                     ]
                 },
