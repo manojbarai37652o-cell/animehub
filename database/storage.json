@@ -425400,6 +425400,22 @@
                                     "url": "https://filesforever.link/embed/oj7kgdi"
                                 }
                             ]
+                        },
+                        {
+                            "title": "3x11",
+                            "ep_num": "11",
+                            "url": "https://toonstream.us/episode/the-apothecary-diaries-3x11/",
+                            "video_url": "https://rubystm.com/e/thzecl7cc9b3.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/thzecl7cc9b3.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesforever.link/embed/var3b3j"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -627858,6 +627874,22 @@
                                     "url": "https://filesforever.link/embed/ddu6qkm"
                                 }
                             ]
+                        },
+                        {
+                            "title": "1x10",
+                            "ep_num": "10",
+                            "url": "https://toonstream.us/episode/firefly-wedding-1x10/",
+                            "video_url": "https://rubystm.com/e/s3vga2ugqf5y.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/s3vga2ugqf5y.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesforever.link/embed/gi2f2if"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -627986,6 +628018,22 @@
                         {
                             "server": "Server 2",
                             "url": "https://filesforever.link/embed/ddu6qkm"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x10",
+                    "ep_num": "10",
+                    "url": "https://toonstream.us/episode/firefly-wedding-1x10/",
+                    "video_url": "https://rubystm.com/e/s3vga2ugqf5y.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/s3vga2ugqf5y.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/gi2f2if"
                         }
                     ]
                 }
@@ -663491,6 +663539,22 @@
                                     "url": "https://filesforever.link/embed/cto1egm"
                                 }
                             ]
+                        },
+                        {
+                            "title": "1x10",
+                            "ep_num": "10",
+                            "url": "https://toonstream.us/episode/devils'-crest-1x10/",
+                            "video_url": "https://rubystm.com/e/6a0ehczpa18z.html",
+                            "servers": [
+                                {
+                                    "server": "Server 1",
+                                    "url": "https://rubystm.com/e/6a0ehczpa18z.html"
+                                },
+                                {
+                                    "server": "Server 2",
+                                    "url": "https://filesforever.link/embed/i5s0260"
+                                }
+                            ]
                         }
                     ]
                 }
@@ -663619,6 +663683,22 @@
                         {
                             "server": "Server 2",
                             "url": "https://filesforever.link/embed/cto1egm"
+                        }
+                    ]
+                },
+                {
+                    "title": "1x10",
+                    "ep_num": "10",
+                    "url": "https://toonstream.us/episode/devils'-crest-1x10/",
+                    "video_url": "https://rubystm.com/e/6a0ehczpa18z.html",
+                    "servers": [
+                        {
+                            "server": "Server 1",
+                            "url": "https://rubystm.com/e/6a0ehczpa18z.html"
+                        },
+                        {
+                            "server": "Server 2",
+                            "url": "https://filesforever.link/embed/i5s0260"
                         }
                     ]
                 }
